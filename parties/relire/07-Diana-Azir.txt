@@ -1,0 +1,291 @@
+Diana : mulligan de 2 carte(s). Main : Stupefy, Bedeviling Stranger, Fizz, Trickster, Temporal Breach.
+Azir : mulligan de 2 carte(s). Main : Back Off, Soul Sword, Discipline, Eye of the Herald.
+===== Tour 1 : Diana (0-0) =====
+Diana pioche [Soulgorger].
+   runes 2 | main : Stupefy, Bedeviling Stranger, Fizz, Trickster, Temporal Breach, Soulgorger
+   plateau Diana : 
+   plateau Azir : 
+Diana joue Bedeviling Stranger → base de Diana [coût 2].
+Déclencheur de Bedeviling Stranger (Diana) sur Ripper's Bay.
+===== Tour 2 : Azir (0-0) =====
+Azir pioche [Arise!].
+   runes 3 | main : Back Off, Soul Sword, Discipline, Eye of the Herald, Arise!
+   plateau Azir : 
+   plateau Diana : Bedeviling Stranger 2@base*
+Azir joue Soul Sword → base de Azir [coût 1].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Soul Sword (Azir, base de Azir).
+Soul Sword est attaché à Sand Soldier (3).
+Azir joue Eye of the Herald → base de Azir [coût 1].
+===== Tour 3 : Diana (0-0) =====
+Diana pioche [Gust].
+   runes 4 | main : Stupefy, Fizz, Trickster, Temporal Breach, Soulgorger, Gust
+   plateau Diana : Bedeviling Stranger 2@base
+   plateau Azir : Sand Soldier 3@base*, Eye of the Herald@base
+Diana déplace Bedeviling Stranger vers Ripper's Bay.
+Bedeviling Stranger → Ripper's Bay.
+-- Affrontement à Ripper's Bay.
+Diana prend le contrôle de Ripper's Bay.
+Diana conquiert : 1-0.
+Diana joue Diana, Lunari (champion) → Ripper's Bay [coût 3].
+===== Tour 4 : Azir (1-0) =====
+Azir pioche [Guards!].
+   runes 5 | main : Back Off, Discipline, Arise!, Guards!
+   plateau Azir : Sand Soldier 3@base, Eye of the Herald@base
+   plateau Diana : Bedeviling Stranger 2@A*, Diana, Lunari 3@A*
+Azir active Eye of the Herald sur Sand Soldier (Azir, base de Azir).
+Diana joue Stupefy sur Sand Soldier (Azir, base de Azir) [coût 1].
+Sand Soldier -1 (2).
+Diana pioche [Retreat].
+Eye of the Herald est attaché à Sand Soldier (2).
+Azir joue Azir, Sovereign (champion) → base de Azir [coût 4].
+Azir déplace Sand Soldier vers Hall of Legends.
+Sand Soldier → Hall of Legends.
+Déclencheur de Eye of the Herald (Azir).
+Azir crée un jeton Recruit (Hall of Legends).
+-- Affrontement à Hall of Legends.
+Azir prend le contrôle de Hall of Legends.
+Azir conquiert : 1-1.
+===== Tour 5 : Diana (1-1) =====
+Diana tient Ripper's Bay : 2-1.
+Diana pioche [Soulgorger].
+   runes 6 | main : Fizz, Trickster, Temporal Breach, Soulgorger, Gust, Retreat, Soulgorger
+   plateau Diana : Bedeviling Stranger 2@A, Diana, Lunari 3@A
+   plateau Azir : Sand Soldier 3@B*, Azir, Sovereign 4@base*, Recruit 1@B*
+Diana déplace Bedeviling Stranger vers base de Diana.
+Diana joue Fizz, Trickster → Ripper's Bay [coût 3+1P].
+Déclencheur de Fizz, Trickster (Diana) sur Stupefy.
+Diana joue Stupefy (depuis la défausse) sur Sand Soldier (Azir, Hall of Legends) [coût 0].
+Sand Soldier -1 (2).
+Diana pioche [Bedeviling Stranger].
+Diana joue Bedeviling Stranger → base de Diana [coût 2].
+Déclencheur de Bedeviling Stranger (Diana) sur Hall of Legends, Sand Soldier (Azir, Hall of Legends).
+Diana joue Gust sur Sand Soldier (Azir, Hall of Legends) [coût 1].
+Sand Soldier retourne en main.
+===== Tour 6 : Azir (2-1) =====
+Azir tient Hall of Legends : 2-2.
+Azir pioche [Hand Hammer].
+   runes 6 | main : Back Off, Discipline, Arise!, Guards!, Hand Hammer
+   plateau Azir : Soul Sword@base, Eye of the Herald@base, Azir, Sovereign 4@base, Recruit 1@B
+   plateau Diana : Bedeviling Stranger 2@base*, Diana, Lunari 3@A, Fizz, Trickster 3@A*, Bedeviling Stranger 2@base*
+Azir déplace Recruit vers base de Azir.
+Azir perd le contrôle de Hall of Legends.
+Azir joue Hand Hammer → base de Azir [coût 2].
+Azir active Eye of the Herald sur Azir, Sovereign (Azir, base de Azir).
+Eye of the Herald est attaché à Azir, Sovereign (4).
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Hand Hammer (Azir, base de Azir).
+Hand Hammer est attaché à Sand Soldier (3).
+Azir joue Guards! [coût 3].
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Soul Sword (Azir, base de Azir).
+Soul Sword est attaché à Sand Soldier (3).
+Azir déplace Azir, Sovereign vers Hall of Legends.
+Azir, Sovereign → Hall of Legends.
+Déclencheur de Eye of the Herald (Azir).
+Azir crée un jeton Recruit (Hall of Legends).
+-- Affrontement à Hall of Legends.
+Diana joue Retreat sur Diana, Lunari (Diana, Ripper's Bay) [coût 1].
+Diana épuise sa légende (1 énergie).
+Diana, Lunari retourne en main.
+Azir prend le contrôle de Hall of Legends.
+===== Tour 7 : Diana (2-2) =====
+Diana tient Ripper's Bay : 3-2.
+Diana pioche [Abandon].
+   runes 8 | main : Temporal Breach, Soulgorger, Soulgorger, Diana, Lunari, Abandon
+   plateau Diana : Bedeviling Stranger 2@base, Fizz, Trickster 3@A, Bedeviling Stranger 2@base
+   plateau Azir : Azir, Sovereign 4@B*, Recruit 1@base*, Sand Soldier 3@base*, Sand Soldier 3@base*, Recruit 1@B*
+Diana joue Temporal Breach sur Sand Soldier (Azir, base de Azir) [coût 2+1P].
+Sand Soldier est banni.
+Diana joue Diana, Lunari → Ripper's Bay [coût 3].
+===== Tour 8 : Azir (3-2) =====
+Azir tient Hall of Legends : 3-3.
+Azir pioche [Deathgrip].
+   runes 7 | main : Back Off, Discipline, Arise!, Deathgrip
+   plateau Azir : Azir, Sovereign 4@B, Recruit 1@base, Hand Hammer@base, Sand Soldier 3@base, Recruit 1@B
+   plateau Diana : Bedeviling Stranger 2@base, Fizz, Trickster 3@A, Bedeviling Stranger 2@base, Diana, Lunari 3@A*
+Azir déplace Azir, Sovereign vers base de Azir.
+Déclencheur de Eye of the Herald (Azir).
+Azir crée un jeton Recruit (base de Azir).
+Azir joue Arise! [coût 6+1P].
+Diana joue Abandon sur Arise! [coût 2].
+Arise! est contré.
+Azir déplace Recruit vers base de Azir.
+Azir perd le contrôle de Hall of Legends.
+Azir déplace Recruit, Sand Soldier vers Hall of Legends.
+Recruit, Sand Soldier → Hall of Legends.
+-- Affrontement à Hall of Legends.
+Azir prend le contrôle de Hall of Legends.
+Azir active Hand Hammer sur Recruit (Azir, Hall of Legends).
+Hand Hammer est attaché à Recruit (4).
+===== Tour 9 : Diana (3-3) =====
+Diana tient Ripper's Bay : 4-3.
+Diana pioche [Tideturner].
+   runes 9 | main : Soulgorger, Soulgorger, Tideturner
+   plateau Diana : Bedeviling Stranger 2@base, Fizz, Trickster 3@A, Bedeviling Stranger 2@base, Diana, Lunari 3@A
+   plateau Azir : Azir, Sovereign 4@base*, Recruit 4@B*, Sand Soldier 3@B*, Recruit 1@base*, Recruit 1@base*
+Diana déplace Fizz, Trickster vers base de Diana.
+Diana joue Soulgorger → Ripper's Bay [coût 8+2P].
+===== Tour 10 : Azir (4-3) =====
+Azir tient Hall of Legends : 4-4.
+Azir pioche [Arise!].
+   runes 7 | main : Back Off, Discipline, Deathgrip, Arise!, Arise!
+   plateau Azir : Azir, Sovereign 4@base, Recruit 4@B, Sand Soldier 3@B, Recruit 1@base, Recruit 1@base
+   plateau Diana : Bedeviling Stranger 2@base, Fizz, Trickster 3@base*, Bedeviling Stranger 2@base, Diana, Lunari 3@A, Soulgorger 5@A*
+Azir joue Arise! [coût 6+1P].
+Azir crée un jeton Sand Soldier (Hall of Legends).
+Azir crée un jeton Sand Soldier (Hall of Legends).
+Azir crée un jeton Sand Soldier (Hall of Legends).
+Déclencheur de Arise! (Azir) sur Sand Soldier (Azir, Hall of Legends), Sand Soldier (Azir, Hall of Legends).
+Azir déplace Azir, Sovereign, Recruit, Recruit vers Ripper's Bay.
+Azir, Sovereign, Recruit, Recruit → Ripper's Bay.
+Déclencheur de Eye of the Herald (Azir).
+Azir crée un jeton Recruit (Ripper's Bay).
+-- Affrontement à Ripper's Bay.
+-- Combat à Ripper's Bay : Azir attaque.
+Déclencheur de Diana, Lunari (Diana).
+Diana épuise sa légende (1 énergie).
+Déclencheur de Azir, Sovereign (Azir) sur Sand Soldier (Azir, Hall of Legends), Recruit (Azir, Hall of Legends), Sand Soldier (Azir, Hall of Legends), Sand Soldier (Azir, Hall of Legends), Sand Soldier (Azir, Hall of Legends).
+Sand Soldier, Recruit, Sand Soldier, Sand Soldier, Sand Soldier → Ripper's Bay.
+Diana révèle Maddened Marauder.
+Azir perd le contrôle de Hall of Legends.
+Dégâts : attaque 18, défense 8.
+Azir, Sovereign (Azir) meurt.
+Sand Soldier (Azir) meurt.
+Recruit (Azir) meurt.
+Diana, Lunari (Diana) meurt.
+Soulgorger (Diana) meurt.
+Azir gagne le combat à Ripper's Bay.
+Azir prend le contrôle de Ripper's Bay.
+Azir conquiert : 4-5.
+Azir déplace Recruit, Sand Soldier vers base de Azir.
+===== Tour 11 : Diana (4-5) =====
+Diana pioche [Maddened Marauder].
+   runes 9 | main : Soulgorger, Tideturner, Maddened Marauder
+   plateau Diana : Bedeviling Stranger 2@base, Fizz, Trickster 3@base, Bedeviling Stranger 2@base
+   plateau Azir : Soul Sword@base, Eye of the Herald@base, Recruit 2@base*, Recruit 1@A*, Sand Soldier 2@base*, Sand Soldier 2@A, Sand Soldier 2@A*, Recruit 1@A*
+Diana déplace Bedeviling Stranger, Fizz, Trickster, Bedeviling Stranger vers Ripper's Bay.
+Bedeviling Stranger, Fizz, Trickster, Bedeviling Stranger → Ripper's Bay.
+-- Affrontement à Ripper's Bay.
+-- Combat à Ripper's Bay : Diana attaque.
+Dégâts : attaque 7, défense 6.
+Bedeviling Stranger (Diana) meurt.
+Fizz, Trickster (Diana) meurt.
+Recruit (Azir) meurt.
+Sand Soldier (Azir) meurt.
+Sand Soldier (Azir) meurt.
+Recruit (Azir) meurt.
+Diana gagne le combat à Ripper's Bay.
+Diana prend le contrôle de Ripper's Bay.
+Diana conquiert : 5-5.
+Diana joue Soulgorger → Ripper's Bay [coût 8+2P].
+Déclencheur de Soulgorger (Diana) sur Fizz, Trickster.
+Diana joue Fizz, Trickster (depuis la défausse) → base de Diana [coût 0+1P].
+Déclencheur de Fizz, Trickster (Diana) sur Temporal Breach.
+Diana joue Temporal Breach (depuis la défausse) sur Soulgorger (Diana, Ripper's Bay) [coût 0+1P].
+Soulgorger est banni.
+Diana joue Soulgorger (depuis le bannissement) → Ripper's Bay [coût 0].
+Déclencheur de Soulgorger (Diana) sur Soulgorger.
+Diana joue Soulgorger (depuis la défausse) → base de Diana [coût 0+2P].
+Déclencheur de Soulgorger (Diana) sur Bedeviling Stranger.
+Diana joue Bedeviling Stranger (depuis la défausse) → base de Diana [coût 0].
+Déclencheur de Bedeviling Stranger (Diana) sur Ripper's Bay.
+Diana cache une carte à Ripper's Bay [Tideturner].
+===== Tour 12 : Azir (5-5) =====
+Azir pioche [Eye of the Herald].
+   runes 8 | main : Back Off, Discipline, Deathgrip, Arise!, Eye of the Herald
+   plateau Azir : Soul Sword@base, Eye of the Herald@base, Recruit 2@base, Sand Soldier 2@base
+   plateau Diana : Bedeviling Stranger 2@A*, Fizz, Trickster 3@base*, Soulgorger 5@A*, Soulgorger 5@base*, Bedeviling Stranger 2@base*
+Azir déplace Recruit vers Hall of Legends.
+Recruit → Hall of Legends.
+-- Affrontement à Hall of Legends.
+Diana joue Tideturner (carte cachée) → Ripper's Bay [coût 0].
+Déclencheur de Tideturner (Diana) sur Bedeviling Stranger (Diana, base de Diana).
+Bedeviling Stranger → Ripper's Bay.
+Azir prend le contrôle de Hall of Legends.
+Azir conquiert : 5-6.
+Azir déplace Sand Soldier vers Hall of Legends.
+Sand Soldier → Hall of Legends.
+Azir joue Eye of the Herald → base de Azir [coût 1].
+Azir cache une carte à Hall of Legends [Back Off].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Soul Sword (Azir, base de Azir).
+Soul Sword est attaché à Sand Soldier (3).
+Azir joue Arise! [coût 6+1P].
+Azir crée un jeton Sand Soldier (Hall of Legends).
+Azir crée un jeton Sand Soldier (base de Azir).
+Azir crée un jeton Sand Soldier (base de Azir).
+Azir crée un jeton Sand Soldier (Hall of Legends).
+Déclencheur de Sand Soldier (Azir) sur Soul Sword (Azir, base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Soul Sword (Azir, base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Soul Sword (Azir, base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Hand Hammer (Azir, Hall of Legends).
+Déclencheur de Arise! (Azir) sur Sand Soldier (Azir, Hall of Legends), Sand Soldier (Azir, base de Azir).
+Hand Hammer est attaché à Sand Soldier (3).
+Soul Sword est attaché à Sand Soldier (3).
+Soul Sword est attaché à Sand Soldier (3).
+Soul Sword est attaché à Sand Soldier (3).
+Azir déplace Sand Soldier vers Ripper's Bay.
+Sand Soldier → Ripper's Bay.
+-- Affrontement à Ripper's Bay.
+-- Combat à Ripper's Bay : Azir attaque.
+Dégâts : attaque 2, défense 9.
+Bedeviling Stranger (Diana) meurt.
+Sand Soldier (Azir) meurt.
+Diana gagne le combat à Ripper's Bay.
+===== Tour 13 : Diana (5-6) =====
+Diana tient Ripper's Bay : 6-6.
+Diana pioche [Soulgorger].
+   runes 4 | main : Maddened Marauder, Soulgorger
+   plateau Diana : Fizz, Trickster 3@base, Soulgorger 5@A, Soulgorger 5@base, Bedeviling Stranger 2@A, Tideturner 2@base
+   plateau Azir : Eye of the Herald@base, Recruit 1@B*, Sand Soldier 2@B*, Eye of the Herald@base, Sand Soldier 2@base*, Sand Soldier 3@B, Sand Soldier 2@base*, Sand Soldier 3@B*
+Diana déplace Fizz, Trickster, Soulgorger vers Hall of Legends.
+Fizz, Trickster, Soulgorger → Hall of Legends.
+-- Affrontement à Hall of Legends.
+-- Combat à Hall of Legends : Diana attaque.
+Azir joue Back Off (carte cachée) sur Soulgorger (Diana, Hall of Legends) [coût 0].
+Soulgorger est étourdi.
+Dégâts : attaque 3, défense 9.
+Fizz, Trickster (Diana) meurt.
+Soulgorger (Diana) meurt.
+Sand Soldier (Azir) meurt.
+Azir gagne le combat à Hall of Legends.
+===== Tour 14 : Azir (6-6) =====
+Azir tient Hall of Legends : 6-7.
+Azir pioche [Defy].
+   runes 8 | main : Discipline, Deathgrip, Defy
+   plateau Azir : Soul Sword@base, Eye of the Herald@base, Recruit 1@B, Sand Soldier 2@B, Eye of the Herald@base, Sand Soldier 2@base, Sand Soldier 2@base, Sand Soldier 3@B
+   plateau Diana : Soulgorger 5@A, Bedeviling Stranger 2@A, Tideturner 2@base
+===== Tour 15 : Diana (6-7) =====
+Diana tient Ripper's Bay : 7-7.
+Diana pioche [The Empyrean].
+   runes 6 | main : Maddened Marauder, Soulgorger, The Empyrean
+   plateau Diana : Soulgorger 5@A, Bedeviling Stranger 2@A, Tideturner 2@base
+   plateau Azir : Soul Sword@base, Eye of the Herald@base, Recruit 1@B, Sand Soldier 2@B, Eye of the Herald@base, Sand Soldier 2@base, Sand Soldier 2@base, Sand Soldier 3@B
+Diana joue Maddened Marauder → base de Diana [coût 5].
+Déclencheur de Maddened Marauder (Diana) sur Soulgorger (Diana, Ripper's Bay).
+Diana déplace Soulgorger vers Hall of Legends.
+Soulgorger → Hall of Legends.
+-- Affrontement à Hall of Legends.
+-- Combat à Hall of Legends : Diana attaque.
+Dégâts : attaque 5, défense 6.
+Sand Soldier (Azir) meurt.
+Soulgorger (Diana) meurt.
+Sand Soldier (Azir) meurt.
+Azir gagne le combat à Hall of Legends.
+Diana déplace Tideturner vers Hall of Legends.
+Tideturner → Hall of Legends.
+-- Affrontement à Hall of Legends.
+-- Combat à Hall of Legends : Diana attaque.
+Azir joue Discipline sur Recruit (Azir, Hall of Legends) [coût 2].
+Recruit +2 (3).
+Azir pioche [Brutalizer].
+Dégâts : attaque 2, défense 3.
+Tideturner (Diana) meurt.
+Azir gagne le combat à Hall of Legends.
+===== Tour 16 : Azir (7-7) =====
+Azir tient Hall of Legends : 7-8.
+*** Azir gagne (points) 7-8 ***

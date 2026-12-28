@@ -1,0 +1,180 @@
+Draven : mulligan de 2 carte(s). Main : Gust, Kai'Sa, Survivor, Ferrous Forerunner, Bedeviling Stranger.
+Fiora : mulligan de 2 carte(s). Main : Mordekaiser, Dominating, Kayle, Justified, First Mate, Rift Herald.
+===== Tour 1 : Draven (0-0) =====
+Draven pioche [Edge of Night].
+   runes 2 | main : Gust, Kai'Sa, Survivor, Ferrous Forerunner, Bedeviling Stranger, Edge of Night
+   plateau Draven : 
+   plateau Fiora : 
+Draven joue Bedeviling Stranger → base de Draven [coût 2].
+Déclencheur de Bedeviling Stranger (Draven) sur Black Rose Sanctum.
+===== Tour 2 : Fiora (0-0) =====
+Fiora pioche [Rift Herald].
+   runes 3 | main : Mordekaiser, Dominating, Kayle, Justified, First Mate, Rift Herald, Rift Herald
+   plateau Fiora : 
+   plateau Draven : Bedeviling Stranger 2@base*
+Fiora joue Kayle, Justified → base de Fiora [coût 3].
+===== Tour 3 : Draven (0-0) =====
+Draven pioche [Evelynn, Entrancing].
+   runes 4 | main : Gust, Kai'Sa, Survivor, Ferrous Forerunner, Edge of Night, Evelynn, Entrancing
+   plateau Draven : Bedeviling Stranger 2@base
+   plateau Fiora : Kayle, Justified 3@base*
+Draven joue Edge of Night → base de Draven [coût 3].
+Draven active Edge of Night sur Bedeviling Stranger (Draven, base de Draven).
+Edge of Night est attaché à Bedeviling Stranger (4).
+Draven déplace Bedeviling Stranger vers Black Rose Sanctum.
+Bedeviling Stranger → Black Rose Sanctum.
+-- Affrontement à Black Rose Sanctum.
+Draven prend le contrôle de Black Rose Sanctum.
+Draven conquiert : 1-0.
+Draven cache une carte à Black Rose Sanctum [Evelynn, Entrancing].
+===== Tour 4 : Fiora (1-0) =====
+Fiora pioche [Pit Rookie].
+   runes 5 | main : Mordekaiser, Dominating, First Mate, Rift Herald, Rift Herald, Pit Rookie
+   plateau Fiora : Kayle, Justified 3@base
+   plateau Draven : Bedeviling Stranger 4@A*
+Fiora déplace Kayle, Justified vers Sunken Temple.
+Kayle, Justified → Sunken Temple.
+-- Affrontement à Sunken Temple.
+Draven joue Gust sur Kayle, Justified (Fiora, Sunken Temple) [coût 1].
+Kayle, Justified retourne en main.
+Draven joue Evelynn, Entrancing (carte cachée) → Black Rose Sanctum [coût 0].
+Fiora joue Kayle, Justified → base de Fiora [coût 3].
+Fiora joue Pit Rookie → base de Fiora [coût 2].
+Déclencheur de Pit Rookie (Fiora) sur Kayle, Justified (Fiora, base de Fiora).
+Kayle, Justified reçoit un buff (4).
+===== Tour 5 : Draven (1-0) =====
+Draven tient Black Rose Sanctum : 2-0.
+Draven pioche [Rengar, Pouncing].
+   runes 4 | main : Kai'Sa, Survivor, Ferrous Forerunner, Rengar, Pouncing
+   plateau Draven : Bedeviling Stranger 4@A, Evelynn, Entrancing 2@A
+   plateau Fiora : Kayle, Justified 4@base*, Pit Rookie 2@base*
+Draven déplace Bedeviling Stranger vers base de Draven.
+Draven déplace Evelynn, Entrancing vers base de Draven.
+Draven perd le contrôle de Black Rose Sanctum.
+Draven joue Kai'Sa, Survivor → base de Draven [coût 4].
+===== Tour 6 : Fiora (2-0) =====
+Fiora pioche [Sacrifice].
+   runes 7 | main : Mordekaiser, Dominating, First Mate, Rift Herald, Rift Herald, Sacrifice
+   plateau Fiora : Kayle, Justified 4@base, Pit Rookie 2@base
+   plateau Draven : Bedeviling Stranger 4@base*, Evelynn, Entrancing 2@base*, Kai'Sa, Survivor 4@base*
+Fiora active Kayle, Justified.
+Kayle, Justified est renforcé (1/3).
+Déclencheur de Grand Duelist (Fiora).
+Fiora déplace Kayle, Justified, Pit Rookie vers Sunken Temple.
+Kayle, Justified, Pit Rookie → Sunken Temple.
+-- Affrontement à Sunken Temple.
+Fiora prend le contrôle de Sunken Temple.
+Fiora conquiert : 2-1.
+Déclencheur de Sunken Temple (Fiora).
+Fiora pioche [Punch First].
+Fiora active Kayle, Justified.
+Kayle, Justified est renforcé (2/3).
+===== Tour 7 : Draven (2-1) =====
+Draven pioche [Bedeviling Stranger].
+   runes 6 | main : Ferrous Forerunner, Rengar, Pouncing, Bedeviling Stranger
+   plateau Draven : Bedeviling Stranger 4@base, Evelynn, Entrancing 2@base, Kai'Sa, Survivor 4@base
+   plateau Fiora : Kayle, Justified 8@B*, Pit Rookie 2@B*
+Draven déplace Evelynn, Entrancing, Kai'Sa, Survivor vers Sunken Temple.
+Evelynn, Entrancing, Kai'Sa, Survivor → Sunken Temple.
+-- Affrontement à Sunken Temple.
+-- Combat à Sunken Temple : Draven attaque.
+Draven joue Rengar, Pouncing → Sunken Temple [coût 3+1P].
+Dégâts : attaque 11, défense 10.
+Kayle, Justified (Fiora) meurt.
+Pit Rookie (Fiora) meurt.
+Kai'Sa, Survivor (Draven) meurt.
+Rengar, Pouncing (Draven) meurt.
+Draven gagne le combat à Sunken Temple.
+Déclencheur de Glorious Executioner (Draven).
+Draven pioche [Tideturner].
+Draven prend le contrôle de Sunken Temple.
+Draven conquiert : 3-1.
+Draven cache une carte à Sunken Temple [Bedeviling Stranger].
+Draven déplace Bedeviling Stranger vers Black Rose Sanctum.
+Bedeviling Stranger → Black Rose Sanctum.
+-- Affrontement à Black Rose Sanctum.
+Draven prend le contrôle de Black Rose Sanctum.
+Draven conquiert : 4-1.
+Draven joue Tideturner → base de Draven [coût 2].
+Déclencheur de Tideturner (Draven) sur Bedeviling Stranger (Draven, Black Rose Sanctum).
+Tideturner → Black Rose Sanctum.
+===== Tour 8 : Fiora (4-1) =====
+Fiora pioche [First Mate].
+   runes 10 | main : Mordekaiser, Dominating, First Mate, Rift Herald, Rift Herald, Sacrifice, Punch First, First Mate
+   plateau Fiora : 
+   plateau Draven : Bedeviling Stranger 4@base*, Evelynn, Entrancing 2@B*, Tideturner 2@A*
+Fiora joue Mordekaiser, Dominating → base de Fiora [coût 9+2P].
+Déclencheur de Mordekaiser, Dominating (Fiora) sur Evelynn, Entrancing (Draven, Sunken Temple).
+Fiora défausse Sacrifice.
+Draven joue Bedeviling Stranger (carte cachée) → Sunken Temple [coût 0].
+Déclencheur de Bedeviling Stranger (Draven) sur Sunken Temple.
+Evelynn, Entrancing (Draven) meurt.
+===== Tour 9 : Draven (4-1) =====
+Draven tient Black Rose Sanctum, Sunken Temple : 6-1.
+Draven pioche [Reckless Innovator].
+   runes 6 | main : Ferrous Forerunner, Reckless Innovator
+   plateau Draven : Bedeviling Stranger 4@base, Tideturner 2@A, Bedeviling Stranger 2@B
+   plateau Fiora : Mordekaiser, Dominating 8@base*
+Draven joue Ferrous Forerunner → Sunken Temple [coût 6+1P].
+===== Tour 10 : Fiora (6-1) =====
+Fiora pioche [Trifarian Captain].
+   runes 10 | main : First Mate, Rift Herald, Rift Herald, Punch First, First Mate, Trifarian Captain
+   plateau Fiora : Mordekaiser, Dominating 8@base
+   plateau Draven : Bedeviling Stranger 4@base, Tideturner 2@A, Bedeviling Stranger 2@B, Ferrous Forerunner 6@B*
+Fiora joue Fiora, Victorious (champion) → base de Fiora [coût 4].
+Fiora déplace Mordekaiser, Dominating vers Black Rose Sanctum.
+Mordekaiser, Dominating → Black Rose Sanctum.
+-- Affrontement à Black Rose Sanctum.
+-- Combat à Black Rose Sanctum : Fiora attaque.
+Déclencheur de Mordekaiser, Dominating (Fiora) sur Bedeviling Stranger (Draven, base de Draven).
+Fiora défausse Trifarian Captain.
+Bedeviling Stranger (Draven) meurt.
+Dégâts : attaque 8, défense 2.
+Tideturner (Draven) meurt.
+Déclencheur de Black Rose Sanctum (Draven).
+Draven crée un jeton Recruit (base de Draven).
+Fiora gagne le combat à Black Rose Sanctum.
+Fiora prend le contrôle de Black Rose Sanctum.
+Fiora conquiert : 6-2.
+Fiora joue First Mate → Black Rose Sanctum [coût 3].
+Déclencheur de First Mate (Fiora) sur Mordekaiser, Dominating (Fiora, Black Rose Sanctum).
+Mordekaiser, Dominating est redressé.
+Fiora joue First Mate → base de Fiora [coût 3].
+Déclencheur de First Mate (Fiora) sur Fiora, Victorious (Fiora, base de Fiora).
+Fiora, Victorious est redressé.
+===== Tour 11 : Draven (6-2) =====
+Draven tient Sunken Temple : 7-2.
+Draven pioche [Ferrous Forerunner].
+   runes 7 | main : Reckless Innovator, Ferrous Forerunner
+   plateau Draven : Edge of Night@base, Bedeviling Stranger 2@B, Ferrous Forerunner 6@B, Recruit 1@base
+   plateau Fiora : Mordekaiser, Dominating 8@A, Fiora, Victorious 4@base, First Mate 3@A*, First Mate 3@base*
+Draven joue Ferrous Forerunner → Sunken Temple [coût 6+1P].
+Draven active Edge of Night sur Bedeviling Stranger (Draven, Sunken Temple).
+Edge of Night est attaché à Bedeviling Stranger (4).
+===== Tour 12 : Fiora (7-2) =====
+Fiora tient Black Rose Sanctum : 7-3.
+Fiora pioche [Pillaged Armory].
+   runes 12 | main : Rift Herald, Rift Herald, Punch First, Pillaged Armory
+   plateau Fiora : Mordekaiser, Dominating 8@A, Fiora, Victorious 4@base, First Mate 3@A, First Mate 3@base
+   plateau Draven : Bedeviling Stranger 4@B, Ferrous Forerunner 6@B, Recruit 1@base, Ferrous Forerunner 6@B*
+Fiora joue Rift Herald → base de Fiora [coût 8+1P].
+Fiora joue Pillaged Armory → Black Rose Sanctum [coût 1].
+Déclencheur de Pillaged Armory (Fiora) sur Mordekaiser, Dominating (Fiora, Black Rose Sanctum).
+Mordekaiser, Dominating reçoit un buff (9).
+Fiora déplace Fiora, Victorious, First Mate vers Sunken Temple.
+Fiora, Victorious, First Mate → Sunken Temple.
+-- Affrontement à Sunken Temple.
+-- Combat à Sunken Temple : Fiora attaque.
+Dégâts : attaque 7, défense 16.
+Ferrous Forerunner (Draven) meurt.
+Fiora, Victorious (Fiora) meurt.
+First Mate (Fiora) meurt.
+Déclencheur de Ferrous Forerunner (Draven).
+Draven crée un jeton Mech (base de Draven).
+Draven crée un jeton Mech (base de Draven).
+Draven gagne le combat à Sunken Temple.
+Déclencheur de Glorious Executioner (Draven).
+Draven pioche [Kai'Sa, Survivor].
+===== Tour 13 : Draven (7-3) =====
+Draven tient Sunken Temple : 8-3.
+*** Draven gagne (points) 8-3 ***

@@ -1,0 +1,185 @@
+Vex : mulligan de 2 carte(s). Main : Charm, Tideturner, Astral Heron, Boots of Swiftness.
+Azir : mulligan de 1 carte(s). Main : Arise!, B.F. Sword, Hand Hammer, Hidden Blade.
+===== Tour 1 : Vex (0-0) =====
+Vex pioche [Evelynn, Entrancing].
+   runes 2 | main : Charm, Tideturner, Astral Heron, Boots of Swiftness, Evelynn, Entrancing
+   plateau Vex : 
+   plateau Azir : 
+Vex joue Tideturner → base de Vex [coût 2].
+===== Tour 2 : Azir (0-0) =====
+Azir pioche [Defy].
+   runes 3 | main : Arise!, B.F. Sword, Hand Hammer, Hidden Blade, Defy
+   plateau Azir : 
+   plateau Vex : Tideturner 2@base*
+Azir joue Hand Hammer → base de Azir [coût 2].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Hand Hammer (Azir, base de Azir).
+Hand Hammer est attaché à Sand Soldier (3).
+===== Tour 3 : Vex (0-0) =====
+Vex pioche [An Offer You Can't Refuse].
+   runes 4 | main : Charm, Astral Heron, Boots of Swiftness, Evelynn, Entrancing, An Offer You Can't Refuse
+   plateau Vex : Tideturner 2@base
+   plateau Azir : Sand Soldier 3@base*
+Vex déplace Tideturner vers Fortified Position.
+Tideturner → Fortified Position.
+-- Affrontement à Fortified Position.
+Vex prend le contrôle de Fortified Position.
+Vex conquiert : 0-1.
+Vex joue Vex, Apathetic (champion) → Fortified Position [coût 4].
+===== Tour 4 : Azir (0-1) =====
+Azir pioche [Battle Preparations].
+   runes 5 | main : Arise!, B.F. Sword, Hidden Blade, Defy, Battle Preparations
+   plateau Azir : Sand Soldier 3@base
+   plateau Vex : Tideturner 2@B*, Vex, Apathetic 4@B*
+Azir joue B.F. Sword → base de Azir [coût 4].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur B.F. Sword (Azir, base de Azir).
+Déclencheur de Vex, Apathetic (Vex).
+Sand Soldier est étourdi.
+B.F. Sword est attaché à Sand Soldier (5).
+Azir déplace Sand Soldier vers Trifarian War Camp.
+Sand Soldier → Trifarian War Camp.
+-- Affrontement à Trifarian War Camp.
+Azir prend le contrôle de Trifarian War Camp.
+Azir conquiert : 1-1.
+===== Tour 5 : Vex (1-1) =====
+Vex tient Fortified Position : 1-2.
+Déclencheur de Gloomist (Vex).
+Vex pioche [Gutter Guardian].
+Vex pioche [Defy].
+   runes 6 | main : Charm, Astral Heron, Boots of Swiftness, Evelynn, Entrancing, An Offer You Can't Refuse, Gutter Guardian, Defy
+   plateau Vex : Tideturner 2@B, Vex, Apathetic 4@B
+   plateau Azir : Sand Soldier 4@A*, Sand Soldier 5@base*
+Vex joue An Offer You Can't Refuse sur B.F. Sword (Azir, base de Azir) [coût 2].
+B.F. Sword (Azir) meurt.
+Azir crée un jeton Gold.
+Vex joue Boots of Swiftness → base de Vex [coût 3].
+Vex cache une carte à Fortified Position [Evelynn, Entrancing].
+Vex active Boots of Swiftness sur Vex, Apathetic (Vex, Fortified Position).
+Boots of Swiftness est attaché à Vex, Apathetic (6).
+Vex déplace Vex, Apathetic vers Trifarian War Camp.
+Vex, Apathetic → Trifarian War Camp.
+-- Affrontement à Trifarian War Camp.
+-- Combat à Trifarian War Camp : Vex attaque.
+Dégâts : attaque 7, défense 4.
+Sand Soldier (Azir) meurt.
+Vex gagne le combat à Trifarian War Camp.
+Vex prend le contrôle de Trifarian War Camp.
+Vex conquiert : 1-3.
+Vex cache une carte à Trifarian War Camp [Gutter Guardian].
+===== Tour 6 : Azir (1-3) =====
+Azir pioche [Arise!].
+   runes 7 | main : Arise!, Hidden Blade, Defy, Battle Preparations, Arise!
+   plateau Azir : Hand Hammer@base, Sand Soldier 2@base, Gold@base
+   plateau Vex : Tideturner 2@B, Vex, Apathetic 7@A*
+Gold (Azir) meurt.
+Azir active Hand Hammer sur Sand Soldier (Azir, base de Azir).
+Vex joue Evelynn, Entrancing (carte cachée) → Fortified Position [coût 0].
+Vex joue Gutter Guardian (carte cachée) → Trifarian War Camp +Show Off [coût 0].
+Vex gagne 1 puissance libre.
+Hand Hammer est attaché à Sand Soldier (3).
+Azir joue Battle Preparations +Show Off sur Sand Soldier (Azir, base de Azir) [coût 2].
+Vex joue Defy sur Battle Preparations [coût 1+1P].
+Azir joue Defy sur Defy [coût 1+1P].
+Defy est contré.
+Sand Soldier +2 (5).
+Azir déplace Sand Soldier vers Fortified Position.
+Sand Soldier → Fortified Position.
+-- Affrontement à Fortified Position.
+-- Combat à Fortified Position : Azir attaque.
+Déclencheur de Fortified Position (Vex) sur Evelynn, Entrancing (Vex, Fortified Position).
+Evelynn, Entrancing gagne Shield 2 pour ce combat.
+Azir joue Hidden Blade sur Vex, Apathetic (Vex, Trifarian War Camp) [coût 2+2P].
+Vex, Apathetic (Vex) meurt.
+Vex pioche [The Good Stuff].
+Vex pioche [Hunting Blind].
+Dégâts : attaque 5, défense 6.
+Tideturner (Vex) meurt.
+Sand Soldier (Azir) meurt.
+Vex gagne le combat à Fortified Position.
+Azir joue Azir, Sovereign (champion) → base de Azir [coût 4].
+===== Tour 7 : Vex (1-3) =====
+Vex tient Trifarian War Camp, Fortified Position : 1-5.
+Déclencheur de Gloomist (Vex).
+Vex pioche [Boots of Swiftness].
+Vex pioche [Edge of Night].
+   runes 5 | main : Charm, Astral Heron, The Good Stuff, Hunting Blind, Boots of Swiftness, Edge of Night
+   plateau Vex : Boots of Swiftness@base, Evelynn, Entrancing 2@B, Gutter Guardian 4@A
+   plateau Azir : Hand Hammer@base, Azir, Sovereign 4@base*
+Vex déplace Evelynn, Entrancing vers base de Vex.
+Vex perd le contrôle de Fortified Position.
+Vex active Boots of Swiftness sur Gutter Guardian (Vex, Trifarian War Camp).
+Boots of Swiftness est attaché à Gutter Guardian (6).
+Vex joue Boots of Swiftness → base de Vex [coût 3].
+Vex active Boots of Swiftness sur Gutter Guardian (Vex, Trifarian War Camp).
+Boots of Swiftness est attaché à Gutter Guardian (8).
+Vex déplace Gutter Guardian vers Fortified Position.
+Gutter Guardian → Fortified Position.
+Vex perd le contrôle de Trifarian War Camp.
+-- Affrontement à Fortified Position.
+Vex prend le contrôle de Fortified Position.
+Vex cache une carte à Fortified Position [Edge of Night].
+===== Tour 8 : Azir (1-5) =====
+Azir pioche [Discipline].
+   runes 6 | main : Arise!, Arise!, Discipline
+   plateau Azir : Hand Hammer@base, Azir, Sovereign 4@base
+   plateau Vex : Evelynn, Entrancing 2@base*, Gutter Guardian 7@B*
+Azir déplace Azir, Sovereign vers Trifarian War Camp.
+Azir, Sovereign → Trifarian War Camp.
+-- Affrontement à Trifarian War Camp.
+Azir joue Discipline sur Azir, Sovereign (Azir, Trifarian War Camp) [coût 2].
+Azir, Sovereign +2 (7).
+Azir pioche [Soul Sword].
+Azir prend le contrôle de Trifarian War Camp.
+Azir conquiert : 2-5.
+Azir joue Soul Sword → base de Azir [coût 1].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Hand Hammer (Azir, base de Azir).
+Hand Hammer est attaché à Sand Soldier (3).
+Azir active Soul Sword sur Azir, Sovereign (Azir, Trifarian War Camp).
+Soul Sword est attaché à Azir, Sovereign (8).
+===== Tour 9 : Vex (2-5) =====
+Vex tient Fortified Position : 2-6.
+Déclencheur de Gloomist (Vex).
+Vex pioche [Hunting Blind].
+Vex pioche [En Garde].
+   runes 4 | main : Charm, Astral Heron, The Good Stuff, Hunting Blind, Hunting Blind, En Garde
+   plateau Vex : Evelynn, Entrancing 2@base, Gutter Guardian 7@B
+   plateau Azir : Azir, Sovereign 6@A*, Sand Soldier 3@base*
+Vex déplace Evelynn, Entrancing, Gutter Guardian vers Trifarian War Camp.
+Evelynn, Entrancing, Gutter Guardian → Trifarian War Camp.
+Vex perd le contrôle de Fortified Position.
+La carte cachée à Fortified Position est perdue.
+-- Affrontement à Trifarian War Camp.
+-- Combat à Trifarian War Camp : Vex attaque.
+Dégâts : attaque 11, défense 6.
+Azir, Sovereign (Azir) meurt.
+Vex gagne le combat à Trifarian War Camp.
+Vex prend le contrôle de Trifarian War Camp.
+Vex conquiert : 2-7.
+Vex joue Hunting Blind → Trifarian War Camp [coût 4+2P].
+Déclencheur de Hunting Blind (Vex) sur Sand Soldier (Azir, base de Azir).
+Sand Soldier → Trifarian War Camp.
+-- Affrontement à Trifarian War Camp.
+-- Combat à Trifarian War Camp : Azir attaque.
+Dégâts : attaque 4, défense 15.
+Sand Soldier (Azir) meurt.
+Vex gagne le combat à Trifarian War Camp.
+===== Tour 10 : Azir (2-7) =====
+Azir pioche [Eye of the Herald].
+   runes 7 | main : Arise!, Arise!, Eye of the Herald
+   plateau Azir : Hand Hammer@base, Soul Sword@base
+   plateau Vex : Evelynn, Entrancing 3@A*, Gutter Guardian 8@A*, Hunting Blind@A
+Azir joue Eye of the Herald → base de Azir [coût 1].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Hand Hammer (Azir, base de Azir).
+Hand Hammer est attaché à Sand Soldier (3).
+Azir active Soul Sword sur Sand Soldier (Azir, base de Azir).
+Soul Sword est attaché à Sand Soldier (4).
+===== Tour 11 : Vex (2-7) =====
+Vex tient Trifarian War Camp : 2-8.
+*** Vex gagne (points) 2-8 ***

@@ -33,5 +33,7 @@ Ce que les réglages par deck ont appris (sens des changements) :
 | Poids réappris avec ce joueur | 51,6 % ± 4,3 | oui |
 | Mulligan par la table plutôt que par simulation en début de partie | 50,3 % ± 5,0 : égal, mais plus rapide et facile à suivre pour vous | oui |
 | Trois fois plus de simulations par coup | 58,1 % ± 7,6 | utile, mais 5 fois plus lent |
+| Poids réappris sur 4 100 parties entre joueurs avancés | 53,7 % ± 4,3 | oui |
+| Encore une fois, sur 7 100 parties | 52,9 % ± 4,3 | oui, puis joueurs gelés |
 
 Contrôle : l'avancé bat le simple **87,9 % ± 4,0** (256 parties), alors que le simple est lui-même bien plus fort qu'au début.

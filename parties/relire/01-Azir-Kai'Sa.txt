@@ -1,0 +1,240 @@
+Azir : mulligan de 2 carte(s). Main : Eye of the Herald, Discipline, Back Off, Battle Preparations.
+Kai'Sa : mulligan de 0 carte(s). Main : Hextech Ray, Plundering Poro, Thousand-Tailed Watcher, Thousand-Tailed Watcher.
+===== Tour 1 : Azir (0-0) =====
+Azir pioche [Guards!].
+   runes 2 | main : Eye of the Herald, Discipline, Back Off, Battle Preparations, Guards!
+   plateau Azir : 
+   plateau Kai'Sa : 
+Azir joue Eye of the Herald → base de Azir [coût 1].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Eye of the Herald (Azir, base de Azir).
+Eye of the Herald est attaché à Sand Soldier (2).
+===== Tour 2 : Kai'Sa (0-0) =====
+Kai'Sa pioche [The Empyrean].
+   runes 3 | main : Hextech Ray, Plundering Poro, Thousand-Tailed Watcher, Thousand-Tailed Watcher, The Empyrean
+   plateau Kai'Sa : 
+   plateau Azir : Sand Soldier 2@base*
+Kai'Sa joue Plundering Poro → base de Kai'Sa [coût 2].
+===== Tour 3 : Azir (0-0) =====
+Azir pioche [Brutalizer].
+   runes 4 | main : Discipline, Back Off, Battle Preparations, Guards!, Brutalizer
+   plateau Azir : Sand Soldier 2@base
+   plateau Kai'Sa : Plundering Poro 2@base*
+Azir déplace Sand Soldier vers Seat of Power.
+Sand Soldier → Seat of Power.
+Déclencheur de Eye of the Herald (Azir).
+Azir joue Discipline sur Sand Soldier (Azir, Seat of Power) [coût 2].
+Sand Soldier +2 (4).
+Azir pioche [Guards!].
+Azir crée un jeton Recruit (Seat of Power).
+-- Affrontement à Seat of Power.
+Azir prend le contrôle de Seat of Power.
+Azir conquiert : 1-0.
+Déclencheur de Seat of Power (Azir).
+===== Tour 4 : Kai'Sa (1-0) =====
+Kai'Sa pioche [Lecturing Yordle].
+   runes 5 | main : Hextech Ray, Thousand-Tailed Watcher, Thousand-Tailed Watcher, The Empyrean, Lecturing Yordle
+   plateau Kai'Sa : Plundering Poro 2@base
+   plateau Azir : Sand Soldier 2@A*, Recruit 1@A*
+Kai'Sa joue Hextech Ray sur Sand Soldier (Azir, Seat of Power) [coût 1+1P].
+Kai'Sa épuise sa légende (1 puissance).
+Sand Soldier (Azir) meurt.
+Kai'Sa déplace Plundering Poro vers Rockfall Path.
+Plundering Poro → Rockfall Path.
+-- Affrontement à Rockfall Path.
+Kai'Sa prend le contrôle de Rockfall Path.
+Kai'Sa conquiert : 1-1.
+Déclencheur de Plundering Poro (Kai'Sa).
+Kai'Sa crée un jeton Gold.
+Kai'Sa joue Kai'Sa, Survivor (champion) → base de Kai'Sa [coût 4].
+===== Tour 5 : Azir (1-1) =====
+Azir tient Seat of Power : 2-1.
+Azir pioche [Soul Sword].
+   runes 6 | main : Back Off, Battle Preparations, Guards!, Brutalizer, Guards!, Soul Sword
+   plateau Azir : Eye of the Herald@base, Recruit 1@A
+   plateau Kai'Sa : Plundering Poro 2@B*, Gold@base*, Kai'Sa, Survivor 4@base*
+Azir joue Guards! [coût 3].
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Eye of the Herald (Azir, base de Azir).
+Eye of the Herald est attaché à Sand Soldier (2).
+Azir déplace Recruit vers base de Azir.
+Azir perd le contrôle de Seat of Power.
+Azir joue Brutalizer → base de Azir [coût 2].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Brutalizer (Azir, base de Azir).
+Brutalizer est attaché à Sand Soldier (5).
+===== Tour 6 : Kai'Sa (2-1) =====
+Kai'Sa tient Rockfall Path : 2-2.
+Kai'Sa pioche [The Empyrean].
+   runes 7 | main : Thousand-Tailed Watcher, Thousand-Tailed Watcher, The Empyrean, Lecturing Yordle, The Empyrean
+   plateau Kai'Sa : Plundering Poro 2@B, Gold@base, Kai'Sa, Survivor 4@base
+   plateau Azir : Recruit 1@base*, Sand Soldier 2@base*, Sand Soldier 3@base*
+Kai'Sa joue Lecturing Yordle → base de Kai'Sa [coût 3].
+Déclencheur de Lecturing Yordle (Kai'Sa).
+Kai'Sa pioche [Stupefy].
+Kai'Sa déplace Kai'Sa, Survivor vers Seat of Power.
+Kai'Sa, Survivor → Seat of Power.
+-- Affrontement à Seat of Power.
+Kai'Sa prend le contrôle de Seat of Power.
+Kai'Sa conquiert : 2-3.
+Déclencheur de Seat of Power (Kai'Sa).
+Déclencheur de Kai'Sa, Survivor (Kai'Sa).
+Kai'Sa pioche [Bilgewater Tracker].
+Kai'Sa pioche [Thousand-Tailed Watcher].
+Kai'Sa joue Bilgewater Tracker → Seat of Power [coût 3].
+Déclencheur de Bilgewater Tracker (Kai'Sa) sur Recruit (Azir, base de Azir), Sand Soldier (Azir, base de Azir).
+Recruit (Azir) meurt.
+===== Tour 7 : Azir (2-3) =====
+Azir pioche [Doran's Shield].
+   runes 8 | main : Back Off, Battle Preparations, Guards!, Soul Sword, Doran's Shield
+   plateau Azir : Sand Soldier 2@base, Sand Soldier 3@base
+   plateau Kai'Sa : Plundering Poro 2@B, Gold@base, Kai'Sa, Survivor 4@A*, Lecturing Yordle 2@base*, Bilgewater Tracker 3@A*
+Azir déplace Sand Soldier vers Rockfall Path.
+Sand Soldier → Rockfall Path.
+-- Affrontement à Rockfall Path.
+-- Combat à Rockfall Path : Azir attaque.
+Kai'Sa joue Stupefy sur Sand Soldier (Azir, Rockfall Path) [coût 1].
+Azir joue Battle Preparations +Show Off sur Sand Soldier (Azir, Rockfall Path) [coût 2].
+Sand Soldier +2 (5).
+Sand Soldier -1 (4).
+Kai'Sa pioche [Bilgewater Tracker].
+Dégâts : attaque 4, défense 2.
+Plundering Poro (Kai'Sa) meurt.
+Azir gagne le combat à Rockfall Path.
+Azir prend le contrôle de Rockfall Path.
+Azir conquiert : 3-3.
+Azir joue Azir, Sovereign (champion) → base de Azir [coût 4].
+Azir joue Doran's Shield → base de Azir [coût 1].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Brutalizer (Azir, Rockfall Path).
+Brutalizer est attaché à Sand Soldier (5).
+Azir active Doran's Shield sur Sand Soldier (Azir, base de Azir).
+Doran's Shield est attaché à Sand Soldier (3).
+Azir déplace Sand Soldier vers Seat of Power.
+Sand Soldier → Seat of Power.
+Déclencheur de Eye of the Herald (Azir).
+Azir crée un jeton Recruit (Seat of Power).
+-- Affrontement à Seat of Power.
+-- Combat à Seat of Power : Azir attaque.
+Dégâts : attaque 4, défense 7.
+Kai'Sa, Survivor (Kai'Sa) meurt.
+Sand Soldier (Azir) meurt.
+Recruit (Azir) meurt.
+Kai'Sa gagne le combat à Seat of Power.
+Azir active Doran's Shield sur Azir, Sovereign (Azir, base de Azir).
+Doran's Shield est attaché à Azir, Sovereign (5).
+===== Tour 8 : Kai'Sa (3-3) =====
+Kai'Sa tient Seat of Power : 3-4.
+Kai'Sa pioche [Falling Star].
+   runes 9 | main : Thousand-Tailed Watcher, Thousand-Tailed Watcher, The Empyrean, The Empyrean, Thousand-Tailed Watcher, Bilgewater Tracker, Falling Star
+   plateau Kai'Sa : Gold@base, Lecturing Yordle 2@base, Bilgewater Tracker 3@A
+   plateau Azir : Eye of the Herald@base, Sand Soldier 2@B*, Azir, Sovereign 5@base*, Sand Soldier 3@base*
+Kai'Sa joue Falling Star sur Azir, Sovereign (Azir, base de Azir), Azir, Sovereign (Azir, base de Azir) [coût 2+2P].
+Kai'Sa épuise sa légende (1 puissance).
+Gold (Kai'Sa) meurt.
+Azir, Sovereign (Azir) meurt.
+Kai'Sa joue Thousand-Tailed Watcher → Seat of Power [coût 7+1P].
+Déclencheur de Thousand-Tailed Watcher (Kai'Sa).
+Sand Soldier -1 (1).
+Sand Soldier -2 (1).
+Kai'Sa déplace Lecturing Yordle vers Rockfall Path.
+Lecturing Yordle → Rockfall Path.
+-- Affrontement à Rockfall Path.
+-- Combat à Rockfall Path : Kai'Sa attaque.
+Dégâts : attaque 2, défense 1.
+Sand Soldier (Azir) meurt.
+Kai'Sa gagne le combat à Rockfall Path.
+Kai'Sa prend le contrôle de Rockfall Path.
+Kai'Sa conquiert : 3-5.
+===== Tour 9 : Azir (3-5) =====
+Azir pioche [Discipline].
+   runes 8 | main : Back Off, Guards!, Soul Sword, Discipline
+   plateau Azir : Eye of the Herald@base, Doran's Shield@base, Sand Soldier 3@base
+   plateau Kai'Sa : Lecturing Yordle 2@B*, Bilgewater Tracker 3@A, Thousand-Tailed Watcher 7@A*
+Azir déplace Sand Soldier vers Rockfall Path.
+Sand Soldier → Rockfall Path.
+-- Affrontement à Rockfall Path.
+-- Combat à Rockfall Path : Azir attaque.
+Dégâts : attaque 3, défense 2.
+Lecturing Yordle (Kai'Sa) meurt.
+Azir gagne le combat à Rockfall Path.
+Azir prend le contrôle de Rockfall Path.
+Azir conquiert : 4-5.
+Azir joue Soul Sword → base de Azir [coût 1].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Brutalizer (Azir, Rockfall Path).
+Brutalizer est attaché à Sand Soldier (5).
+Azir joue Guards! [coût 3].
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Brutalizer (Azir, base de Azir).
+Brutalizer est attaché à Sand Soldier (5).
+Azir active Doran's Shield sur Sand Soldier (Azir, Rockfall Path).
+Doran's Shield est attaché à Sand Soldier (3).
+Azir active Soul Sword sur Sand Soldier (Azir, Rockfall Path).
+Soul Sword est attaché à Sand Soldier (4).
+===== Tour 10 : Kai'Sa (4-5) =====
+Kai'Sa tient Seat of Power : 4-6.
+Kai'Sa pioche [Piltovan Guidebot].
+   runes 10 | main : Thousand-Tailed Watcher, The Empyrean, The Empyrean, Thousand-Tailed Watcher, Bilgewater Tracker, Piltovan Guidebot
+   plateau Kai'Sa : Bilgewater Tracker 3@A, Thousand-Tailed Watcher 7@A
+   plateau Azir : Eye of the Herald@base, Sand Soldier 4@B*, Sand Soldier 2@base*, Sand Soldier 3@base*
+Kai'Sa joue Thousand-Tailed Watcher → base de Kai'Sa +Accelerate [coût 8+2P].
+Déclencheur de Thousand-Tailed Watcher (Kai'Sa).
+Sand Soldier -3 (1).
+Sand Soldier -1 (1).
+Sand Soldier -2 (1).
+Kai'Sa déplace Thousand-Tailed Watcher vers Rockfall Path.
+Thousand-Tailed Watcher → Rockfall Path.
+-- Affrontement à Rockfall Path.
+-- Combat à Rockfall Path : Kai'Sa attaque.
+Azir joue Back Off sur Thousand-Tailed Watcher (Kai'Sa, Rockfall Path) [coût 3].
+Thousand-Tailed Watcher est étourdi.
+Azir pioche [Guards!].
+Dégâts : attaque 0, défense 1.
+Thousand-Tailed Watcher est rappelé à la base.
+===== Tour 11 : Azir (4-6) =====
+Azir tient Rockfall Path : 5-6.
+Azir pioche [Doran's Shield].
+   runes 8 | main : Discipline, Guards!, Doran's Shield
+   plateau Azir : Eye of the Herald@base, Sand Soldier 4@B, Sand Soldier 2@base, Sand Soldier 3@base
+   plateau Kai'Sa : Bilgewater Tracker 3@A, Thousand-Tailed Watcher 7@A, Thousand-Tailed Watcher 7@base*
+Azir déplace Sand Soldier vers Rockfall Path.
+Sand Soldier → Rockfall Path.
+Azir joue Doran's Shield → base de Azir [coût 1].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Brutalizer (Azir, Rockfall Path).
+Brutalizer est attaché à Sand Soldier (5).
+Azir joue Guards! [coût 3].
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Brutalizer (Azir, base de Azir).
+Brutalizer est attaché à Sand Soldier (5).
+Azir active Doran's Shield sur Sand Soldier (Azir, Rockfall Path).
+Doran's Shield est attaché à Sand Soldier (5).
+===== Tour 12 : Kai'Sa (5-6) =====
+Kai'Sa tient Seat of Power : 5-7.
+Kai'Sa pioche [The Empyrean].
+   runes 10 | main : The Empyrean, The Empyrean, Thousand-Tailed Watcher, Bilgewater Tracker, Piltovan Guidebot, The Empyrean
+   plateau Kai'Sa : Bilgewater Tracker 3@A, Thousand-Tailed Watcher 7@A, Thousand-Tailed Watcher 7@base
+   plateau Azir : Eye of the Herald@base, Sand Soldier 5@B, Sand Soldier 2@base, Sand Soldier 2@B*, Sand Soldier 2@base*, Sand Soldier 3@base*
+Kai'Sa joue The Empyrean → base de Kai'Sa +Show Off [coût 8].
+Déclencheur de The Empyrean (Kai'Sa).
+Kai'Sa pioche [Stupefy].
+Kai'Sa pioche [Falling Star].
+Kai'Sa joue Falling Star sur Sand Soldier (Azir, Rockfall Path), Sand Soldier (Azir, Rockfall Path) [coût 2+2P].
+Kai'Sa épuise sa légende (1 puissance).
+Sand Soldier (Azir) meurt.
+Kai'Sa déplace Thousand-Tailed Watcher vers Rockfall Path.
+Thousand-Tailed Watcher → Rockfall Path.
+-- Affrontement à Rockfall Path.
+-- Combat à Rockfall Path : Kai'Sa attaque.
+Dégâts : attaque 7, défense 2.
+Sand Soldier (Azir) meurt.
+Kai'Sa gagne le combat à Rockfall Path.
+Kai'Sa prend le contrôle de Rockfall Path.
+Kai'Sa conquiert : 5-8.
+*** Kai'Sa gagne (points) 5-8 ***

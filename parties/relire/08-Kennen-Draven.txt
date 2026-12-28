@@ -1,0 +1,277 @@
+Draven : mulligan de 0 carte(s). Main : Noxus Hopeful, Switcheroo, Kai'Sa, Survivor, Tideturner.
+Kennen : mulligan de 2 carte(s). Main : Carrion Dredger, Traveling Merchant, Ride the Wind, Lightning Rush.
+===== Tour 1 : Draven (0-0) =====
+Draven pioche [Vex, Apathetic].
+   runes 2 | main : Noxus Hopeful, Switcheroo, Kai'Sa, Survivor, Tideturner, Vex, Apathetic
+   plateau Draven : 
+   plateau Kennen : 
+Draven joue Tideturner → base de Draven [coût 2].
+===== Tour 2 : Kennen (0-0) =====
+Kennen pioche [Bedeviling Stranger].
+   runes 3 | main : Carrion Dredger, Traveling Merchant, Ride the Wind, Lightning Rush, Bedeviling Stranger
+   plateau Kennen : 
+   plateau Draven : Tideturner 2@base*
+Kennen joue Traveling Merchant → base de Kennen [coût 2].
+Kennen joue Lightning Rush [coût 1].
+Kennen prend [Lightning Rush].
+Vex, Apathetic va à la défausse.
+Up from the Deep va à la défausse.
+===== Tour 3 : Draven (0-0) =====
+Draven pioche [Rengar, Pouncing].
+   runes 4 | main : Noxus Hopeful, Switcheroo, Kai'Sa, Survivor, Vex, Apathetic, Rengar, Pouncing
+   plateau Draven : Tideturner 2@base
+   plateau Kennen : Traveling Merchant 2@base*
+Draven joue Vex, Apathetic → base de Draven [coût 4].
+Draven déplace Tideturner vers Black Rose Sanctum.
+Tideturner → Black Rose Sanctum.
+-- Affrontement à Black Rose Sanctum.
+Draven prend le contrôle de Black Rose Sanctum.
+Draven conquiert : 0-1.
+===== Tour 4 : Kennen (0-1) =====
+Kennen pioche [Hunting Dog].
+   runes 5 | main : Carrion Dredger, Ride the Wind, Bedeviling Stranger, Lightning Rush, Hunting Dog
+   plateau Kennen : Traveling Merchant 2@base
+   plateau Draven : Tideturner 2@B*, Vex, Apathetic 4@base*
+Kennen joue Hunting Dog → base de Kennen [coût 3].
+Kennen déplace Traveling Merchant vers Zaun Warrens.
+Traveling Merchant → Zaun Warrens.
+Déclencheur de Traveling Merchant (Kennen).
+Kennen défausse Carrion Dredger.
+Kennen pioche [Illaoi, Prophet of the Great Kraken].
+-- Affrontement à Zaun Warrens.
+Kennen prend le contrôle de Zaun Warrens.
+Kennen conquiert : 1-1.
+Déclencheur de Zaun Warrens (Kennen).
+Kennen défausse Ride the Wind.
+Kennen pioche [Traveling Merchant].
+Kennen joue Bedeviling Stranger → Zaun Warrens [coût 2].
+Déclencheur de Bedeviling Stranger (Kennen) sur Black Rose Sanctum, Tideturner (Draven, Black Rose Sanctum).
+===== Tour 5 : Draven (1-1) =====
+Draven tient Black Rose Sanctum : 1-2.
+Draven pioche [Rek'Sai, Breacher].
+   runes 6 | main : Noxus Hopeful, Switcheroo, Kai'Sa, Survivor, Rengar, Pouncing, Rek'Sai, Breacher
+   plateau Draven : Tideturner 2@B, Vex, Apathetic 4@base
+   plateau Kennen : Traveling Merchant 2@A*, Hunting Dog 3@base*, Bedeviling Stranger 2@A*
+Draven déplace Tideturner vers base de Draven.
+Draven perd le contrôle de Black Rose Sanctum.
+Draven joue Kai'Sa, Survivor → base de Draven [coût 4].
+Draven joue Noxus Hopeful → base de Draven [coût 2].
+Draven déplace Vex, Apathetic vers Zaun Warrens.
+Vex, Apathetic → Zaun Warrens.
+-- Affrontement à Zaun Warrens.
+-- Combat à Zaun Warrens : Draven attaque.
+Dégâts : attaque 4, défense 4.
+Traveling Merchant (Kennen) meurt.
+Vex, Apathetic (Draven) meurt.
+Bedeviling Stranger (Kennen) meurt.
+===== Tour 6 : Kennen (1-2) =====
+Kennen pioche [Baron Nashor].
+   runes 7 | main : Lightning Rush, Illaoi, Prophet of the Great Kraken, Traveling Merchant, Baron Nashor
+   plateau Kennen : Hunting Dog 3@base
+   plateau Draven : Tideturner 2@base*, Kai'Sa, Survivor 4@base*, Noxus Hopeful 4@base*
+Kennen joue Illaoi, Prophet of the Great Kraken → base de Kennen [coût 6].
+Déclencheur de Illaoi, Prophet of the Great Kraken (Kennen).
+Kennen crée un jeton Tentacle (base de Kennen).
+Kennen déplace Hunting Dog vers Zaun Warrens.
+Hunting Dog → Zaun Warrens.
+-- Affrontement à Zaun Warrens.
+Kennen prend le contrôle de Zaun Warrens.
+Kennen conquiert : 2-2.
+Déclencheur de Zaun Warrens (Kennen).
+Kennen défausse Baron Nashor.
+Kennen pioche [Carrion Dredger].
+Kennen joue Lightning Rush [coût 1].
+Kennen prend [Switcheroo].
+Rebuke va à la défausse.
+Gust va à la défausse.
+Kennen cache une carte à Zaun Warrens [Switcheroo].
+===== Tour 7 : Draven (2-2) =====
+Draven pioche [Kha'Zix, Mutating Horror].
+   runes 8 | main : Switcheroo, Rengar, Pouncing, Rek'Sai, Breacher, Kha'Zix, Mutating Horror
+   plateau Draven : Tideturner 2@base, Kai'Sa, Survivor 4@base, Noxus Hopeful 4@base
+   plateau Kennen : Hunting Dog 3@A*, Illaoi, Prophet of the Great Kraken 5@base*, Tentacle 1@base*
+Draven déplace Noxus Hopeful vers Zaun Warrens.
+Noxus Hopeful → Zaun Warrens.
+-- Affrontement à Zaun Warrens.
+-- Combat à Zaun Warrens : Draven attaque.
+Draven joue Rengar, Pouncing → Zaun Warrens [coût 3+1P].
+Kennen joue Switcheroo (carte cachée) sur Rengar, Pouncing (Draven, Zaun Warrens), Hunting Dog (Kennen, Zaun Warrens) [coût 0].
+Draven joue Kha'Zix, Mutating Horror → Zaun Warrens [coût 4+1P].
+Déclencheur de Kha'Zix, Mutating Horror (Draven).
+Kha'Zix, Mutating Horror +2 (6).
+Échange : Rengar, Pouncing (3), Hunting Dog (5).
+Déclencheur de Heart of the Tempest (Kennen).
+Dégâts : attaque 13, défense 5.
+Hunting Dog (Kennen) meurt.
+Noxus Hopeful (Draven) meurt.
+Déclencheur de Hunting Dog (Kennen).
+Kennen crée un jeton Bird (base de Kennen).
+Draven gagne le combat à Zaun Warrens.
+Déclencheur de Glorious Executioner (Draven).
+Draven pioche [Pyke, Returned].
+Draven prend le contrôle de Zaun Warrens.
+Draven conquiert : 2-3.
+Déclencheur de Zaun Warrens (Draven).
+Draven défausse Switcheroo.
+Draven pioche [Bedeviling Stranger].
+Draven déplace Kai'Sa, Survivor vers Black Rose Sanctum.
+Kai'Sa, Survivor → Black Rose Sanctum.
+-- Affrontement à Black Rose Sanctum.
+Draven prend le contrôle de Black Rose Sanctum.
+Draven conquiert : 2-4.
+Déclencheur de Kai'Sa, Survivor (Draven).
+Draven pioche [Reckless Innovator].
+Draven cache une carte à Zaun Warrens [Bedeviling Stranger].
+Draven cache une carte à Black Rose Sanctum [Pyke, Returned].
+===== Tour 8 : Kennen (2-4) =====
+Kennen pioche [Up from the Deep].
+   runes 8 | main : Traveling Merchant, Carrion Dredger, Up from the Deep
+   plateau Kennen : Illaoi, Prophet of the Great Kraken 6@base, Tentacle 1@base, Bird 1@base
+   plateau Draven : Tideturner 2@base, Kai'Sa, Survivor 4@B*, Rengar, Pouncing 3@A*, Kha'Zix, Mutating Horror 4@A*
+Kennen joue Up from the Deep (depuis la défausse) [coût 3].
+Kennen crée un jeton Tentacle (base de Kennen).
+Kennen crée un jeton Tentacle (base de Kennen).
+Déclencheur de Heart of the Tempest (Kennen).
+Kennen déplace Illaoi, Prophet of the Great Kraken vers Black Rose Sanctum.
+Illaoi, Prophet of the Great Kraken → Black Rose Sanctum.
+-- Affrontement à Black Rose Sanctum.
+-- Combat à Black Rose Sanctum : Kennen attaque.
+Dégâts : attaque 8, défense 4.
+Kai'Sa, Survivor (Draven) meurt.
+Déclencheur de Black Rose Sanctum (Draven).
+Draven crée un jeton Recruit (base de Draven).
+Kennen gagne le combat à Black Rose Sanctum.
+Kennen prend le contrôle de Black Rose Sanctum.
+Kennen conquiert : 3-4.
+La carte cachée à Black Rose Sanctum est perdue.
+Déclencheur de Illaoi, Prophet of the Great Kraken (Kennen).
+Kennen crée un jeton Tentacle (base de Kennen).
+Kennen cache une carte à Black Rose Sanctum [Kennen, Keeper of Balance].
+Kennen joue Up from the Deep [coût 3].
+Kennen crée un jeton Tentacle (base de Kennen).
+Kennen crée un jeton Tentacle (Black Rose Sanctum).
+Kennen joue Traveling Merchant → base de Kennen [coût 2].
+Kennen active Heart of the Tempest sur Bird (Kennen, base de Kennen).
+Bird gagne Assault 2.
+===== Tour 9 : Draven (3-4) =====
+Draven tient Zaun Warrens : 3-5.
+Draven pioche [Spinning Axe].
+   runes 6 | main : Rek'Sai, Breacher, Reckless Innovator, Spinning Axe
+   plateau Draven : Tideturner 2@base, Rengar, Pouncing 3@A, Kha'Zix, Mutating Horror 4@A, Recruit 1@base
+   plateau Kennen : Illaoi, Prophet of the Great Kraken 11@B*, Tentacle 1@base, Bird 1@base, Tentacle 1@base*, Tentacle 1@base*, Tentacle 1@base*, Tentacle 1@base*, Tentacle 1@B*, Traveling Merchant 2@base*
+Draven joue Draven, Showboat (champion) → base de Draven [coût 5+1P].
+===== Tour 10 : Kennen (3-5) =====
+Kennen tient Black Rose Sanctum : 4-5.
+Déclencheur de Illaoi, Prophet of the Great Kraken (Kennen).
+Kennen crée un jeton Tentacle (Black Rose Sanctum).
+Kennen pioche [Soulgorger].
+   runes 9 | main : Carrion Dredger, Soulgorger
+   plateau Kennen : Illaoi, Prophet of the Great Kraken 12@B, Tentacle 1@base, Bird 1@base, Tentacle 1@base, Tentacle 1@base, Tentacle 1@base, Tentacle 1@base, Tentacle 1@B, Traveling Merchant 2@base, Tentacle 1@B*
+   plateau Draven : Tideturner 2@base, Rengar, Pouncing 3@A, Kha'Zix, Mutating Horror 4@A, Recruit 1@base, Draven, Showboat 8@base*
+Kennen joue Soulgorger → base de Kennen [coût 8+2P].
+Déclencheur de Soulgorger (Kennen) sur Baron Nashor.
+Kennen joue Baron Nashor (depuis la défausse) → base de Kennen [coût 0+3P].
+Le Baron Pit apparaît.
+Déclencheur de Heart of the Tempest (Kennen).
+-- Affrontement à Baron Pit.
+Draven joue Bedeviling Stranger (carte cachée) → Zaun Warrens [coût 0].
+Déclencheur de Bedeviling Stranger (Draven) sur Zaun Warrens.
+Kennen prend le contrôle de Baron Pit.
+Kennen conquiert : 5-5.
+Kennen déplace Tentacle, Bird, Traveling Merchant vers Zaun Warrens.
+Tentacle, Bird, Traveling Merchant → Zaun Warrens.
+Déclencheur de Traveling Merchant (Kennen).
+Kennen défausse Carrion Dredger.
+Kennen pioche [Baron Nashor].
+-- Affrontement à Zaun Warrens.
+-- Combat à Zaun Warrens : Kennen attaque.
+Dégâts : attaque 10, défense 9.
+Tentacle (Kennen) meurt.
+Rengar, Pouncing (Draven) meurt.
+Kha'Zix, Mutating Horror (Draven) meurt.
+Traveling Merchant (Kennen) meurt.
+Bedeviling Stranger (Draven) meurt.
+Kennen gagne le combat à Zaun Warrens.
+Kennen prend le contrôle de Zaun Warrens.
+Kennen conquiert : 6-5.
+Déclencheur de Zaun Warrens (Kennen).
+Kennen défausse Baron Nashor.
+Kennen pioche [The Harrowing].
+Kennen joue Kennen, Keeper of Balance (carte cachée) → Black Rose Sanctum [coût 0].
+Déclencheur de Heart of the Tempest (Kennen).
+Kennen active Heart of the Tempest sur Draven, Showboat (Draven, base de Draven).
+Draven, Showboat gagne Assault 2.
+===== Tour 11 : Draven (6-5) =====
+Draven pioche [Noxus Hopeful].
+   runes 7 | main : Rek'Sai, Breacher, Reckless Innovator, Spinning Axe, Noxus Hopeful
+   plateau Draven : Tideturner 2@base, Recruit 1@base, Draven, Showboat 8@base
+   plateau Kennen : Illaoi, Prophet of the Great Kraken 13@B, Bird 3@A*, Tentacle 3@base, Tentacle 3@base, Tentacle 3@base, Tentacle 3@base, Tentacle 3@B, Tentacle 3@B*, Soulgorger 7@base*, Baron Nashor 12@Pit*, Kennen, Keeper of Balance 4@B*
+Draven joue Spinning Axe → base de Draven [coût 2+1P].
+Déclencheur de Spinning Axe (Draven) sur Draven, Showboat (Draven, base de Draven).
+Spinning Axe est attaché à Draven, Showboat (11).
+Draven déplace Tideturner, Draven, Showboat vers Baron Pit.
+Tideturner, Draven, Showboat → Baron Pit.
+-- Affrontement à Baron Pit.
+-- Combat à Baron Pit : Draven attaque.
+Dégâts : attaque 13, défense 12.
+Draven, Showboat (Draven) meurt.
+Baron Nashor (Kennen) meurt.
+Draven gagne le combat à Baron Pit.
+Déclencheur de Glorious Executioner (Draven).
+Draven pioche [Noxus Hopeful].
+Draven prend le contrôle de Baron Pit.
+Draven conquiert : 6-6.
+Draven déplace Recruit vers Baron Pit.
+Recruit → Baron Pit.
+Draven joue Reckless Innovator → base de Draven +Accelerate [coût 4+1P].
+Draven déplace Reckless Innovator vers Zaun Warrens.
+Reckless Innovator → Zaun Warrens.
+Déclencheur de Reckless Innovator (Draven).
+Draven crée un jeton Gold.
+-- Affrontement à Zaun Warrens.
+-- Combat à Zaun Warrens : Draven attaque.
+Dégâts : attaque 3, défense 1.
+Bird (Kennen) meurt.
+Draven gagne le combat à Zaun Warrens.
+Déclencheur de Glorious Executioner (Draven).
+Draven pioche [Ferrous Forerunner].
+Draven prend le contrôle de Zaun Warrens.
+Draven conquiert : 6-7.
+Déclencheur de Zaun Warrens (Draven).
+Draven défausse Rek'Sai, Breacher.
+Draven pioche [Rebuke].
+Draven active Spinning Axe sur Tideturner (Draven, Baron Pit).
+Spinning Axe est attaché à Tideturner (5).
+===== Tour 12 : Kennen (6-7) =====
+Kennen tient Black Rose Sanctum : 7-7.
+Déclencheur de Illaoi, Prophet of the Great Kraken (Kennen).
+Kennen crée un jeton Tentacle (base de Kennen).
+Kennen pioche [Hunting Dog].
+   runes 6 | main : The Harrowing, Hunting Dog
+   plateau Kennen : Illaoi, Prophet of the Great Kraken 11@B, Tentacle 1@base, Tentacle 1@base, Tentacle 1@base, Tentacle 1@base, Tentacle 1@B, Tentacle 1@B, Soulgorger 5@base, Kennen, Keeper of Balance 2@B, Tentacle 1@base*
+   plateau Draven : Tideturner 5@Pit*, Recruit 1@Pit*, Reckless Innovator 3@A*, Gold@base*
+Kennen joue The Harrowing sur Baron Nashor [coût 6+2P].
+Kennen joue Baron Nashor (depuis la défausse) → base de Kennen [coût 0+3P].
+Déclencheur de Heart of the Tempest (Kennen).
+Kennen déplace Soulgorger vers Baron Pit.
+Soulgorger → Baron Pit.
+-- Affrontement à Baron Pit.
+-- Combat à Baron Pit : Kennen attaque.
+Dégâts : attaque 7, défense 6.
+Tideturner (Draven) meurt.
+Recruit (Draven) meurt.
+Kennen gagne le combat à Baron Pit.
+Kennen prend le contrôle de Baron Pit.
+Kennen conquiert mais ne peut pas marquer le dernier point : pioche.
+Kennen pioche [Rebuke].
+Kennen déplace Tentacle, Tentacle vers Zaun Warrens.
+Tentacle, Tentacle → Zaun Warrens.
+-- Affrontement à Zaun Warrens.
+-- Combat à Zaun Warrens : Kennen attaque.
+Dégâts : attaque 6, défense 3.
+Tentacle (Kennen) meurt.
+Reckless Innovator (Draven) meurt.
+Kennen gagne le combat à Zaun Warrens.
+Kennen prend le contrôle de Zaun Warrens.
+Kennen conquiert : 8-7.
+*** Kennen gagne (points) 8-7 ***

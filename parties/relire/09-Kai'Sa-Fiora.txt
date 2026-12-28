@@ -1,0 +1,303 @@
+Kai'Sa : mulligan de 1 carte(s). Main : Noxus Hopeful, Piltovan Guidebot, Time Warp, The Empyrean.
+Fiora : mulligan de 1 carte(s). Main : Punch First, Kayle, Justified, First Mate, Call to Glory.
+===== Tour 1 : Kai'Sa (0-0) =====
+Kai'Sa pioche [Smoke Screen].
+   runes 2 | main : Noxus Hopeful, Piltovan Guidebot, Time Warp, The Empyrean, Smoke Screen
+   plateau Kai'Sa : 
+   plateau Fiora : 
+===== Tour 2 : Fiora (0-0) =====
+Fiora pioche [Punch First].
+   runes 3 | main : Punch First, Kayle, Justified, First Mate, Call to Glory, Punch First
+   plateau Fiora : 
+   plateau Kai'Sa : 
+Fiora joue Kayle, Justified → base de Fiora [coût 3].
+===== Tour 3 : Kai'Sa (0-0) =====
+Kai'Sa pioche [Sky Splitter].
+   runes 4 | main : Noxus Hopeful, Piltovan Guidebot, Time Warp, The Empyrean, Smoke Screen, Sky Splitter
+   plateau Kai'Sa : 
+   plateau Fiora : Kayle, Justified 3@base*
+Kai'Sa joue Kai'Sa, Survivor (champion) → base de Kai'Sa [coût 4].
+===== Tour 4 : Fiora (0-0) =====
+Fiora pioche [Repulse].
+   runes 5 | main : Punch First, First Mate, Call to Glory, Punch First, Repulse
+   plateau Fiora : Kayle, Justified 3@base
+   plateau Kai'Sa : Kai'Sa, Survivor 4@base*
+Fiora déplace Kayle, Justified vers Risen Altar.
+Kayle, Justified → Risen Altar.
+-- Affrontement à Risen Altar.
+Fiora prend le contrôle de Risen Altar.
+Fiora conquiert : 0-1.
+===== Tour 5 : Kai'Sa (0-1) =====
+Kai'Sa pioche [Stupefy].
+   runes 6 | main : Noxus Hopeful, Piltovan Guidebot, Time Warp, The Empyrean, Smoke Screen, Sky Splitter, Stupefy
+   plateau Kai'Sa : Kai'Sa, Survivor 4@base
+   plateau Fiora : Kayle, Justified 3@B*
+Kai'Sa joue Stupefy sur Kayle, Justified (Fiora, Risen Altar) [coût 1].
+Kayle, Justified -1 (2).
+Kai'Sa pioche [The Empyrean].
+Kai'Sa déplace Kai'Sa, Survivor vers Risen Altar.
+Kai'Sa, Survivor → Risen Altar.
+-- Affrontement à Risen Altar.
+-- Combat à Risen Altar : Kai'Sa attaque.
+Fiora joue Call to Glory sur Kayle, Justified (Fiora, Risen Altar) [coût 3].
+Kayle, Justified +3 (5).
+Déclencheur de Grand Duelist (Fiora).
+Kai'Sa joue Smoke Screen sur Kayle, Justified (Fiora, Risen Altar) [coût 2+1P].
+Kai'Sa épuise sa légende (1 puissance).
+Kayle, Justified -4 (1).
+Fiora joue Punch First sur Kayle, Justified (Fiora, Risen Altar) [coût 1+2P].
+Kayle, Justified +5 (6).
+Dégâts : attaque 4, défense 6.
+Kai'Sa, Survivor (Kai'Sa) meurt.
+Fiora gagne le combat à Risen Altar.
+Kai'Sa joue Noxus Hopeful → base de Kai'Sa [coût 2].
+===== Tour 6 : Fiora (0-1) =====
+Fiora tient Risen Altar : 0-2.
+Fiora pioche [Pit Rookie].
+   runes 6 | main : First Mate, Punch First, Repulse, Pit Rookie
+   plateau Fiora : Kayle, Justified 3@B
+   plateau Kai'Sa : Noxus Hopeful 4@base*
+Fiora déplace Kayle, Justified vers base de Fiora.
+Fiora perd le contrôle de Risen Altar.
+Fiora active Kayle, Justified.
+Kayle, Justified est renforcé (1/3).
+Déclencheur de Grand Duelist (Fiora).
+Fiora active Kayle, Justified.
+Kayle, Justified est renforcé (2/3).
+===== Tour 7 : Kai'Sa (0-2) =====
+Kai'Sa pioche [Hextech Ray].
+   runes 8 | main : Piltovan Guidebot, Time Warp, The Empyrean, Sky Splitter, The Empyrean, Hextech Ray
+   plateau Kai'Sa : Noxus Hopeful 4@base
+   plateau Fiora : Kayle, Justified 7@base*
+Kai'Sa montre Time Warp.
+Kai'Sa joue The Empyrean → base de Kai'Sa +Show Off [coût 8].
+Déclencheur de The Empyrean (Kai'Sa).
+Kai'Sa pioche [Bellows Breath].
+Kai'Sa pioche [Stupefy].
+===== Tour 8 : Fiora (0-2) =====
+Fiora pioche [Rift Herald].
+   runes 9 | main : First Mate, Punch First, Repulse, Pit Rookie, Rift Herald
+   plateau Fiora : Kayle, Justified 7@base
+   plateau Kai'Sa : Noxus Hopeful 4@base, The Empyrean 8@base*
+Fiora joue Rift Herald → base de Fiora [coût 8+1P].
+Fiora déplace Kayle, Justified vers Risen Altar.
+Kayle, Justified → Risen Altar.
+-- Affrontement à Risen Altar.
+Fiora prend le contrôle de Risen Altar.
+Fiora conquiert : 0-3.
+===== Tour 9 : Kai'Sa (0-3) =====
+Kai'Sa pioche [The Empyrean].
+   runes 10 | main : Piltovan Guidebot, Time Warp, Sky Splitter, The Empyrean, Hextech Ray, Bellows Breath, Stupefy, The Empyrean
+   plateau Kai'Sa : Noxus Hopeful 4@base, The Empyrean 8@base
+   plateau Fiora : Kayle, Justified 7@B*, Rift Herald 7@base*
+Kai'Sa joue Stupefy sur Kayle, Justified (Fiora, Risen Altar) [coût 1].
+Kayle, Justified -1 (6).
+Kai'Sa pioche [Thousand-Tailed Watcher].
+Kai'Sa montre Time Warp.
+Kai'Sa joue The Empyrean → base de Kai'Sa +Show Off [coût 8].
+Déclencheur de The Empyrean (Kai'Sa).
+Kai'Sa pioche [Noxus Hopeful].
+Kai'Sa pioche [Get Excited!].
+Kai'Sa déplace The Empyrean vers Risen Altar.
+The Empyrean → Risen Altar.
+-- Affrontement à Risen Altar.
+-- Combat à Risen Altar : Kai'Sa attaque.
+Fiora joue Punch First sur Kayle, Justified (Fiora, Risen Altar) [coût 1+2P].
+Kayle, Justified +5 (11).
+Kai'Sa joue Hextech Ray sur Kayle, Justified (Fiora, Risen Altar) [coût 1+1P].
+Kai'Sa épuise sa légende (1 puissance).
+Dégâts : attaque 8, défense 11.
+Kayle, Justified (Fiora) meurt.
+The Empyrean (Kai'Sa) meurt.
+===== Tour 10 : Fiora (0-3) =====
+Fiora pioche [Sacrifice].
+   runes 8 | main : First Mate, Repulse, Pit Rookie, Sacrifice
+   plateau Fiora : Rift Herald 7@base
+   plateau Kai'Sa : Noxus Hopeful 4@base, The Empyrean 8@base*
+Fiora joue Fiora, Victorious (champion) → base de Fiora [coût 4].
+Fiora déplace Rift Herald vers The Candlelit Sanctum.
+Rift Herald → The Candlelit Sanctum.
+Déclencheur de Rift Herald (Fiora).
+-- Affrontement à The Candlelit Sanctum.
+Fiora prend le contrôle de The Candlelit Sanctum.
+Fiora conquiert : 0-4.
+Déclencheur de The Candlelit Sanctum (Fiora).
+Fiora joue First Mate → The Candlelit Sanctum [coût 3].
+Déclencheur de First Mate (Fiora) sur Rift Herald (Fiora, The Candlelit Sanctum).
+Rift Herald est redressé.
+===== Tour 11 : Kai'Sa (0-4) =====
+Kai'Sa pioche [Falling Star].
+   runes 12 | main : Piltovan Guidebot, Time Warp, Sky Splitter, Bellows Breath, The Empyrean, Thousand-Tailed Watcher, Noxus Hopeful, Get Excited!, Falling Star
+   plateau Kai'Sa : Noxus Hopeful 4@base, The Empyrean 8@base
+   plateau Fiora : Rift Herald 7@A, Fiora, Victorious 4@base*, First Mate 3@A*
+Kai'Sa déplace Noxus Hopeful, The Empyrean vers The Candlelit Sanctum.
+Noxus Hopeful, The Empyrean → The Candlelit Sanctum.
+-- Affrontement à The Candlelit Sanctum.
+-- Combat à The Candlelit Sanctum : Kai'Sa attaque.
+Dégâts : attaque 12, défense 10.
+Rift Herald (Fiora) meurt.
+The Empyrean (Kai'Sa) meurt.
+First Mate (Fiora) meurt.
+Déclencheur de Rift Herald (Fiora).
+Fiora joue Pit Rookie → base de Fiora [coût 0].
+Déclencheur de Pit Rookie (Fiora) sur Fiora, Victorious (Fiora, base de Fiora).
+Fiora, Victorious reçoit un buff (5).
+Déclencheur de Grand Duelist (Fiora).
+Kai'Sa gagne le combat à The Candlelit Sanctum.
+Kai'Sa prend le contrôle de The Candlelit Sanctum.
+Kai'Sa conquiert : 1-4.
+Déclencheur de The Candlelit Sanctum (Kai'Sa).
+Kai'Sa montre Time Warp.
+Kai'Sa joue The Empyrean → The Candlelit Sanctum +Show Off [coût 8].
+Déclencheur de The Empyrean (Kai'Sa).
+Kai'Sa pioche [Temporal Breach].
+Kai'Sa pioche [Piltovan Guidebot].
+Kai'Sa joue Noxus Hopeful → base de Kai'Sa [coût 2].
+Kai'Sa joue Temporal Breach sur The Empyrean (Kai'Sa, The Candlelit Sanctum) [coût 2+1P].
+Kai'Sa épuise sa légende (1 puissance).
+The Empyrean est banni.
+Kai'Sa montre Time Warp.
+Kai'Sa joue The Empyrean (depuis le bannissement) → The Candlelit Sanctum +Show Off [coût 0].
+Déclencheur de The Empyrean (Kai'Sa).
+Kai'Sa pioche [Stupefy].
+Kai'Sa pioche [Lecturing Yordle].
+===== Tour 12 : Fiora (1-4) =====
+Fiora pioche [Kayle, Justified].
+   runes 11 | main : Repulse, Sacrifice, Kayle, Justified
+   plateau Fiora : Fiora, Victorious 5@base, Pit Rookie 2@base
+   plateau Kai'Sa : Noxus Hopeful 4@A*, Noxus Hopeful 4@base*, The Empyrean 8@A*
+Fiora déplace Fiora, Victorious vers Risen Altar.
+Fiora, Victorious → Risen Altar.
+-- Affrontement à Risen Altar.
+Kai'Sa joue Sky Splitter sur Fiora, Victorious (Fiora, Risen Altar) [coût 0+2P].
+Fiora joue Repulse sur Fiora, Victorious (Fiora, Risen Altar), Sky Splitter [coût 1+1P].
+Sky Splitter est contré.
+Fiora prend le contrôle de Risen Altar.
+Fiora conquiert : 1-5.
+Fiora joue Kayle, Justified → Risen Altar [coût 3].
+Fiora déplace Pit Rookie vers Risen Altar.
+Pit Rookie → Risen Altar.
+Fiora active Kayle, Justified.
+Fiora joue Sacrifice [coût 1].
+Fiora, Victorious (Fiora) meurt.
+Fiora pioche [Pit Rookie].
+Fiora pioche [Rift Herald].
+Kayle, Justified est renforcé (1/3).
+Déclencheur de Grand Duelist (Fiora).
+Fiora active Kayle, Justified.
+Kayle, Justified est renforcé (2/3).
+Fiora active Kayle, Justified.
+Kayle, Justified est renforcé (3/3).
+===== Tour 13 : Kai'Sa (1-5) =====
+Kai'Sa tient The Candlelit Sanctum : 2-5.
+Kai'Sa pioche [Plundering Poro].
+   runes 12 | main : Piltovan Guidebot, Time Warp, Bellows Breath, Thousand-Tailed Watcher, Get Excited!, Falling Star, Piltovan Guidebot, Stupefy, Lecturing Yordle, Plundering Poro
+   plateau Kai'Sa : Noxus Hopeful 4@A, Noxus Hopeful 4@base, The Empyrean 8@A
+   plateau Fiora : Pit Rookie 2@B*, Kayle, Justified 9@B*
+Kai'Sa joue Get Excited! sur Kayle, Justified (Fiora, Risen Altar) [coût 2+4P].
+Kai'Sa épuise sa légende (1 puissance).
+Kai'Sa défausse Time Warp.
+Kayle, Justified (Fiora) meurt.
+Kai'Sa joue Lecturing Yordle → base de Kai'Sa [coût 3].
+Déclencheur de Lecturing Yordle (Kai'Sa).
+Kai'Sa pioche [Temporal Breach].
+Kai'Sa déplace Noxus Hopeful vers Risen Altar.
+Noxus Hopeful → Risen Altar.
+-- Affrontement à Risen Altar.
+-- Combat à Risen Altar : Kai'Sa attaque.
+Dégâts : attaque 4, défense 2.
+Pit Rookie (Fiora) meurt.
+Kai'Sa gagne le combat à Risen Altar.
+Kai'Sa prend le contrôle de Risen Altar.
+Kai'Sa conquiert : 3-5.
+Kai'Sa joue Piltovan Guidebot → Risen Altar [coût 4].
+Déclencheur de Piltovan Guidebot (Kai'Sa).
+Piltovan Guidebot devient 4.
+Kai'Sa joue Plundering Poro → base de Kai'Sa [coût 2].
+===== Tour 14 : Fiora (3-5) =====
+Fiora pioche [Shepherd's Heirloom].
+   runes 12 | main : Pit Rookie, Rift Herald, Shepherd's Heirloom
+   plateau Fiora : 
+   plateau Kai'Sa : Noxus Hopeful 4@A, Noxus Hopeful 4@B*, The Empyrean 8@A, Lecturing Yordle 2@base*, Piltovan Guidebot 3@B*, Plundering Poro 2@base*
+Fiora joue Rift Herald → base de Fiora [coût 8+1P].
+Fiora joue Shepherd's Heirloom → base de Fiora [coût 2].
+Déclencheur de Shepherd's Heirloom (Fiora).
+Fiora active Shepherd's Heirloom sur Rift Herald (Fiora, base de Fiora).
+Shepherd's Heirloom est attaché à Rift Herald (9).
+Fiora joue Pit Rookie → base de Fiora [coût 2].
+Déclencheur de Pit Rookie (Fiora) sur Rift Herald (Fiora, base de Fiora).
+Rift Herald reçoit un buff (10).
+===== Tour 15 : Kai'Sa (3-5) =====
+Kai'Sa tient The Candlelit Sanctum, Risen Altar : 5-5.
+Kai'Sa pioche [Thousand-Tailed Watcher].
+   runes 11 | main : Bellows Breath, Thousand-Tailed Watcher, Falling Star, Piltovan Guidebot, Stupefy, Temporal Breach, Thousand-Tailed Watcher
+   plateau Kai'Sa : Noxus Hopeful 4@A, Noxus Hopeful 4@B, The Empyrean 8@A, Lecturing Yordle 2@base, Piltovan Guidebot 3@B, Plundering Poro 2@base
+   plateau Fiora : Rift Herald 10@base*, Pit Rookie 2@base*
+Kai'Sa joue Thousand-Tailed Watcher → Risen Altar [coût 7+1P].
+Déclencheur de Thousand-Tailed Watcher (Kai'Sa).
+Déclencheur de Piltovan Guidebot (Kai'Sa).
+Kai'Sa joue Stupefy sur Rift Herald (Fiora, base de Fiora) [coût 1].
+Rift Herald -1 (9).
+Kai'Sa pioche [Lecturing Yordle].
+Piltovan Guidebot devient 7.
+Rift Herald -3 (6).
+Pit Rookie -1 (1).
+Kai'Sa joue Falling Star sur Rift Herald (Fiora, base de Fiora), Rift Herald (Fiora, base de Fiora) [coût 2+2P].
+Kai'Sa épuise sa légende (1 puissance).
+Rift Herald (Fiora) meurt.
+Déclencheur de Rift Herald (Fiora).
+===== Tour 16 : Fiora (5-5) =====
+Fiora pioche [Elder Dragon].
+   runes 12 | main : Elder Dragon
+   plateau Fiora : Shepherd's Heirloom@base, Pit Rookie 2@base
+   plateau Kai'Sa : Noxus Hopeful 4@A, Noxus Hopeful 4@B, The Empyrean 8@A, Lecturing Yordle 2@base, Piltovan Guidebot 3@B, Plundering Poro 2@base, Thousand-Tailed Watcher 7@B*
+Fiora joue Elder Dragon → base de Fiora [coût 12+4P].
+Déclencheur de Elder Dragon (Fiora) sur Lecturing Yordle (Kai'Sa, base de Kai'Sa), The Empyrean (Kai'Sa, The Candlelit Sanctum), Thousand-Tailed Watcher (Kai'Sa, Risen Altar).
+The Empyrean (Kai'Sa) meurt.
+Lecturing Yordle (Kai'Sa) meurt.
+Thousand-Tailed Watcher (Kai'Sa) meurt.
+Fiora déplace Pit Rookie vers Risen Altar.
+Pit Rookie → Risen Altar.
+-- Affrontement à Risen Altar.
+-- Combat à Risen Altar : Fiora attaque.
+Dégâts : attaque 2, défense 7.
+Noxus Hopeful (Kai'Sa) meurt.
+Piltovan Guidebot (Kai'Sa) meurt.
+Pit Rookie (Fiora) meurt.
+===== Tour 17 : Kai'Sa (5-5) =====
+Kai'Sa tient The Candlelit Sanctum : 6-5.
+Kai'Sa pioche [Thousand-Tailed Watcher].
+   runes 11 | main : Bellows Breath, Piltovan Guidebot, Temporal Breach, Thousand-Tailed Watcher, Lecturing Yordle, Thousand-Tailed Watcher
+   plateau Kai'Sa : Noxus Hopeful 4@A, Plundering Poro 2@base
+   plateau Fiora : Shepherd's Heirloom@base, Elder Dragon 10@base*
+Kai'Sa joue Thousand-Tailed Watcher → The Candlelit Sanctum +Accelerate [coût 8+2P].
+Déclencheur de Thousand-Tailed Watcher (Kai'Sa).
+Elder Dragon -3 (7).
+Kai'Sa déplace Plundering Poro vers Risen Altar.
+Plundering Poro → Risen Altar.
+-- Affrontement à Risen Altar.
+Kai'Sa prend le contrôle de Risen Altar.
+Kai'Sa conquiert : 7-5.
+Déclencheur de Plundering Poro (Kai'Sa).
+Kai'Sa crée un jeton Gold.
+Kai'Sa joue Lecturing Yordle → Risen Altar [coût 3].
+Déclencheur de Lecturing Yordle (Kai'Sa).
+Kai'Sa pioche [Bilgewater Tracker].
+===== Tour 18 : Fiora (7-5) =====
+Fiora pioche [Sacrifice].
+   runes 10 | main : Sacrifice
+   plateau Fiora : Shepherd's Heirloom@base, Elder Dragon 10@base
+   plateau Kai'Sa : Noxus Hopeful 4@A, Plundering Poro 2@B*, Thousand-Tailed Watcher 7@A, Gold@base*, Lecturing Yordle 2@B*
+Fiora déplace Elder Dragon vers Risen Altar.
+Elder Dragon → Risen Altar.
+-- Affrontement à Risen Altar.
+-- Combat à Risen Altar : Fiora attaque.
+Dégâts : attaque 10, défense 4.
+Plundering Poro (Kai'Sa) meurt.
+Lecturing Yordle (Kai'Sa) meurt.
+Fiora gagne le combat à Risen Altar.
+Fiora prend le contrôle de Risen Altar.
+Fiora conquiert : 7-6.
+===== Tour 19 : Kai'Sa (7-6) =====
+Kai'Sa tient The Candlelit Sanctum : 8-6.
+*** Kai'Sa gagne (points) 8-6 ***

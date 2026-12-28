@@ -1,0 +1,223 @@
+Vex : mulligan de 1 carte(s). Main : Gust, Astral Heron, Astral Heron, Janna, Savior.
+Fiora : mulligan de 0 carte(s). Main : Elder Dragon, Doran's Blade, First Mate, Pit Rookie.
+===== Tour 1 : Vex (0-0) =====
+Vex pioche [En Garde].
+   runes 2 | main : Gust, Astral Heron, Astral Heron, Janna, Savior, En Garde
+   plateau Vex : 
+   plateau Fiora : 
+===== Tour 2 : Fiora (0-0) =====
+Fiora pioche [Akshan, Mischievous].
+   runes 3 | main : Elder Dragon, Doran's Blade, First Mate, Pit Rookie, Akshan, Mischievous
+   plateau Fiora : 
+   plateau Vex : 
+Fiora joue First Mate → base de Fiora [coût 3].
+===== Tour 3 : Vex (0-0) =====
+Vex pioche [The Good Stuff].
+   runes 4 | main : Gust, Astral Heron, Astral Heron, Janna, Savior, En Garde, The Good Stuff
+   plateau Vex : 
+   plateau Fiora : First Mate 3@base*
+Vex joue Vex, Apathetic (champion) → base de Vex [coût 4].
+===== Tour 4 : Fiora (0-0) =====
+Fiora pioche [Poppy, Paragon].
+   runes 5 | main : Elder Dragon, Doran's Blade, Pit Rookie, Akshan, Mischievous, Poppy, Paragon
+   plateau Fiora : First Mate 3@base
+   plateau Vex : Vex, Apathetic 4@base*
+Fiora déplace First Mate vers Hunters' Circle.
+First Mate → Hunters' Circle.
+-- Affrontement à Hunters' Circle.
+Fiora prend le contrôle de Hunters' Circle.
+Fiora conquiert : 0-1.
+Fiora joue Fiora, Victorious (champion) → Hunters' Circle [coût 3].
+Fiora joue Pit Rookie → base de Fiora [coût 2].
+Déclencheur de Pit Rookie (Fiora) sur Fiora, Victorious (Fiora, Hunters' Circle).
+Fiora, Victorious reçoit un buff (5).
+Déclencheur de Grand Duelist (Fiora).
+===== Tour 5 : Vex (0-1) =====
+Vex pioche [Evelynn, Entrancing].
+   runes 6 | main : Gust, Astral Heron, Astral Heron, Janna, Savior, En Garde, The Good Stuff, Evelynn, Entrancing
+   plateau Vex : Vex, Apathetic 4@base
+   plateau Fiora : First Mate 3@A*, Fiora, Victorious 5@A*, Pit Rookie 2@base*
+Vex déplace Vex, Apathetic vers Risen Altar.
+Vex, Apathetic → Risen Altar.
+-- Affrontement à Risen Altar.
+Vex prend le contrôle de Risen Altar.
+Vex conquiert : 1-1.
+Vex joue Evelynn, Entrancing → Risen Altar [coût 2].
+===== Tour 6 : Fiora (1-1) =====
+Fiora tient Hunters' Circle : 1-2.
+Fiora pioche [Rampage].
+   runes 8 | main : Elder Dragon, Doran's Blade, Akshan, Mischievous, Poppy, Paragon, Rampage
+   plateau Fiora : First Mate 3@A, Fiora, Victorious 5@A, Pit Rookie 2@base
+   plateau Vex : Vex, Apathetic 4@B*, Evelynn, Entrancing 2@B*
+Fiora joue Doran's Blade → base de Fiora [coût 2].
+Fiora déplace Fiora, Victorious, Pit Rookie vers Risen Altar.
+Fiora, Victorious, Pit Rookie → Risen Altar.
+-- Affrontement à Risen Altar.
+-- Combat à Risen Altar : Fiora attaque.
+Vex joue Janna, Savior → Risen Altar [coût 3+1P].
+Déclencheur de Janna, Savior (Vex) sur Fiora, Victorious (Fiora, Risen Altar).
+Dégâts : attaque 2, défense 9.
+Pit Rookie (Fiora) meurt.
+Vex gagne le combat à Risen Altar.
+Fiora joue Poppy, Paragon → base de Fiora [coût 5].
+Déclencheur de Vex, Apathetic (Vex).
+Poppy, Paragon est étourdi.
+Fiora déplace First Mate vers base de Fiora.
+Fiora perd le contrôle de Hunters' Circle.
+Fiora active Doran's Blade sur First Mate (Fiora, base de Fiora).
+Doran's Blade est attaché à First Mate (5).
+Déclencheur de Grand Duelist (Fiora).
+===== Tour 7 : Vex (1-2) =====
+Vex tient Risen Altar : 2-2.
+Déclencheur de Gloomist (Vex).
+Vex pioche [Boots of Swiftness].
+Vex pioche [Mutated Mouser].
+   runes 6 | main : Gust, Astral Heron, Astral Heron, En Garde, The Good Stuff, Boots of Swiftness, Mutated Mouser
+   plateau Vex : Vex, Apathetic 4@B, Evelynn, Entrancing 2@B, Janna, Savior 3@B
+   plateau Fiora : First Mate 5@base*, Fiora, Victorious 5@base*, Poppy, Paragon 5@base*
+Vex joue Boots of Swiftness → base de Vex [coût 3].
+Vex déplace Evelynn, Entrancing vers base de Vex.
+Vex joue Mutated Mouser → Risen Altar [coût 2].
+Vex active Boots of Swiftness sur Vex, Apathetic (Vex, Risen Altar).
+Boots of Swiftness est attaché à Vex, Apathetic (6).
+Vex déplace Vex, Apathetic vers Hunters' Circle.
+Vex, Apathetic → Hunters' Circle.
+-- Affrontement à Hunters' Circle.
+Vex prend le contrôle de Hunters' Circle.
+Vex conquiert : 3-2.
+===== Tour 8 : Fiora (3-2) =====
+Fiora pioche [Call to Glory].
+   runes 10 | main : Elder Dragon, Akshan, Mischievous, Rampage, Call to Glory
+   plateau Fiora : First Mate 5@base, Fiora, Victorious 5@base, Poppy, Paragon 5@base
+   plateau Vex : Vex, Apathetic 6@A*, Evelynn, Entrancing 2@base*, Janna, Savior 3@B, Mutated Mouser 1@B*
+Fiora joue Akshan, Mischievous → base de Fiora +coût optionnel [coût 4+2P].
+Déclencheur de Akshan, Mischievous (Fiora) sur Boots of Swiftness (Vex, Hunters' Circle).
+Déclencheur de Vex, Apathetic (Vex).
+Akshan, Mischievous est étourdi.
+Fiora dépense le buff de Fiora, Victorious.
+Fiora joue Call to Glory sur First Mate (Fiora, base de Fiora) [coût 0].
+First Mate +3 (8).
+Fiora prend le contrôle de Boots of Swiftness.
+Boots of Swiftness est attaché à Akshan, Mischievous (6).
+Déclencheur de Grand Duelist (Fiora).
+Fiora déplace First Mate vers Risen Altar.
+First Mate → Risen Altar.
+-- Affrontement à Risen Altar.
+-- Combat à Risen Altar : Fiora attaque.
+Dégâts : attaque 8, défense 6.
+Janna, Savior (Vex) meurt.
+Mutated Mouser (Vex) meurt.
+Fiora gagne le combat à Risen Altar.
+Fiora prend le contrôle de Risen Altar.
+Fiora conquiert : 3-3.
+Fiora déplace Poppy, Paragon vers Hunters' Circle.
+Poppy, Paragon → Hunters' Circle.
+-- Affrontement à Hunters' Circle.
+-- Combat à Hunters' Circle : Fiora attaque.
+Vex joue En Garde sur Vex, Apathetic (Vex, Hunters' Circle) [coût 1].
+Vex, Apathetic +1 (5).
+Vex, Apathetic +1 (6).
+Dégâts : attaque 5, défense 6.
+Poppy, Paragon (Fiora) meurt.
+Vex gagne le combat à Hunters' Circle.
+Fiora joue Rampage sur First Mate (Fiora, Risen Altar), Vex, Apathetic (Vex, Hunters' Circle) [coût 3+1P].
+Vex, Apathetic (Vex) meurt.
+Vex perd le contrôle de Hunters' Circle.
+Fiora déplace Fiora, Victorious vers Hunters' Circle.
+Fiora, Victorious → Hunters' Circle.
+-- Affrontement à Hunters' Circle.
+Fiora prend le contrôle de Hunters' Circle.
+Fiora conquiert : 3-4.
+===== Tour 9 : Vex (3-4) =====
+Vex pioche [Evelynn, Entrancing].
+   runes 7 | main : Gust, Astral Heron, Astral Heron, The Good Stuff, Evelynn, Entrancing
+   plateau Vex : Evelynn, Entrancing 2@base
+   plateau Fiora : First Mate 5@B*, Fiora, Victorious 4@A*, Akshan, Mischievous 6@base*
+Vex joue Astral Heron → base de Vex [coût 7].
+===== Tour 10 : Fiora (3-4) =====
+Fiora tient Hunters' Circle, Risen Altar : 3-6.
+Fiora pioche [Pillaged Armory].
+   runes 10 | main : Elder Dragon, Pillaged Armory
+   plateau Fiora : First Mate 5@B, Fiora, Victorious 4@A, Akshan, Mischievous 6@base
+   plateau Vex : Evelynn, Entrancing 2@base, Astral Heron 7@base*
+Fiora déplace Akshan, Mischievous vers Risen Altar.
+Akshan, Mischievous → Risen Altar.
+Fiora joue Pillaged Armory → Hunters' Circle [coût 0].
+Déclencheur de Pillaged Armory (Fiora) sur Akshan, Mischievous (Fiora, Risen Altar).
+Akshan, Mischievous reçoit un buff (7).
+===== Tour 11 : Vex (3-6) =====
+Vex pioche [Reckless Innovator].
+   runes 9 | main : Gust, Astral Heron, The Good Stuff, Evelynn, Entrancing, Reckless Innovator
+   plateau Vex : Evelynn, Entrancing 2@base, Astral Heron 7@base
+   plateau Fiora : First Mate 5@B, Fiora, Victorious 4@A, Akshan, Mischievous 7@B*, Pillaged Armory@A
+Vex déplace Astral Heron vers Hunters' Circle.
+Astral Heron → Hunters' Circle.
+-- Affrontement à Hunters' Circle.
+-- Combat à Hunters' Circle : Vex attaque.
+Dégâts : attaque 7, défense 4.
+Fiora, Victorious (Fiora) meurt.
+Vex gagne le combat à Hunters' Circle.
+Vex prend le contrôle de Hunters' Circle.
+Vex conquiert : 4-6.
+Vex joue The Good Stuff → Hunters' Circle [coût 2+1P].
+Déclencheur de The Good Stuff (Vex).
+Déclencheur de Astral Heron (Vex).
+La prochaine carte de Vex coûte moins cher.
+Vex défausse Gust.
+Vex pioche [Bedeviling Stranger].
+Vex pioche [Hunting Blind].
+Vex pioche [Tideturner].
+Vex joue Hunting Blind → Hunters' Circle [coût 2].
+Déclencheur de Hunting Blind (Vex) sur Akshan, Mischievous (Fiora, Risen Altar).
+Akshan, Mischievous → Hunters' Circle.
+-- Affrontement à Hunters' Circle.
+-- Combat à Hunters' Circle : Fiora attaque.
+Dégâts : attaque 7, défense 9.
+Akshan, Mischievous (Fiora) meurt.
+Vex gagne le combat à Hunters' Circle.
+Vex joue Evelynn, Entrancing → base de Vex [coût 2].
+Vex joue Tideturner → base de Vex [coût 2].
+Vex active Boots of Swiftness sur Astral Heron (Vex, Hunters' Circle).
+Boots of Swiftness est attaché à Astral Heron (9).
+===== Tour 12 : Fiora (4-6) =====
+Fiora tient Risen Altar : 4-7.
+Fiora pioche [Elder Dragon].
+   runes 12 | main : Elder Dragon, Elder Dragon
+   plateau Fiora : First Mate 5@B, Pillaged Armory@A
+   plateau Vex : Evelynn, Entrancing 2@base, Astral Heron 9@A*, The Good Stuff@A, Hunting Blind@A, Evelynn, Entrancing 2@base*, Tideturner 2@base*
+Fiora joue Elder Dragon → Risen Altar [coût 12+4P].
+Déclencheur de Elder Dragon (Fiora) sur Evelynn, Entrancing (Vex, base de Vex), Astral Heron (Vex, Hunters' Circle).
+Evelynn, Entrancing (Vex) meurt.
+Astral Heron (Vex) meurt.
+Vex perd le contrôle de Hunters' Circle.
+===== Tour 13 : Vex (4-7) =====
+Vex pioche [Star-Crossed].
+   runes 9 | main : Astral Heron, Reckless Innovator, Bedeviling Stranger, Star-Crossed
+   plateau Vex : Boots of Swiftness@base, The Good Stuff@A, Hunting Blind@A, Evelynn, Entrancing 2@base, Tideturner 2@base
+   plateau Fiora : First Mate 5@B, Pillaged Armory@A, Elder Dragon 10@B*
+Vex déplace Evelynn, Entrancing vers Hunters' Circle.
+Evelynn, Entrancing → Hunters' Circle.
+-- Affrontement à Hunters' Circle.
+Vex prend le contrôle de Hunters' Circle.
+Vex conquiert : 5-7.
+Vex joue Astral Heron → Hunters' Circle [coût 6].
+Déclencheur de Astral Heron (Vex).
+La prochaine carte de Vex coûte moins cher.
+Vex joue Star-Crossed sur Evelynn, Entrancing (Vex, Hunters' Circle), Elder Dragon (Fiora, Risen Altar) [coût 1].
+Evelynn, Entrancing retourne en main.
+Elder Dragon retourne en main.
+Vex active Boots of Swiftness sur Astral Heron (Vex, Hunters' Circle).
+Boots of Swiftness est attaché à Astral Heron (9).
+Vex joue Bedeviling Stranger → Hunters' Circle [coût 2].
+Déclencheur de Bedeviling Stranger (Vex) sur Risen Altar, First Mate (Fiora, Risen Altar).
+Vex déplace Tideturner vers Risen Altar.
+Tideturner → Risen Altar.
+-- Affrontement à Risen Altar.
+-- Combat à Risen Altar : Vex attaque.
+Dégâts : attaque 2, défense 5.
+Tideturner (Vex) meurt.
+Fiora gagne le combat à Risen Altar.
+Vex cache une carte à Hunters' Circle [Evelynn, Entrancing].
+===== Tour 14 : Fiora (5-7) =====
+Fiora tient Risen Altar : 5-8.
+*** Fiora gagne (points) 5-8 ***

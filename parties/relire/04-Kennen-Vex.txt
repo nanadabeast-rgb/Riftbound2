@@ -1,0 +1,223 @@
+Vex : mulligan de 2 carte(s). Main : Vex, Apathetic, Gust, Gutter Guardian, Astral Heron.
+Kennen : mulligan de 2 carte(s). Main : Gust, Hunting Dog, The Harrowing, The Harrowing.
+===== Tour 1 : Vex (0-0) =====
+Vex pioche [Pyke, Returned].
+   runes 2 | main : Vex, Apathetic, Gust, Gutter Guardian, Astral Heron, Pyke, Returned
+   plateau Vex : 
+   plateau Kennen : 
+===== Tour 2 : Kennen (0-0) =====
+Kennen pioche [Tideturner].
+   runes 3 | main : Gust, Hunting Dog, The Harrowing, The Harrowing, Tideturner
+   plateau Kennen : 
+   plateau Vex : 
+Kennen joue Hunting Dog → base de Kennen [coût 3].
+===== Tour 3 : Vex (0-0) =====
+Vex pioche [Reckless Innovator].
+   runes 4 | main : Vex, Apathetic, Gust, Gutter Guardian, Astral Heron, Pyke, Returned, Reckless Innovator
+   plateau Vex : 
+   plateau Kennen : Hunting Dog 3@base*
+Vex joue Reckless Innovator → base de Vex +Accelerate [coût 4+1P].
+Vex déplace Reckless Innovator vers Ruined Monastery.
+Reckless Innovator → Ruined Monastery.
+Déclencheur de Reckless Innovator (Vex).
+Vex crée un jeton Gold.
+-- Affrontement à Ruined Monastery.
+Vex prend le contrôle de Ruined Monastery.
+Vex conquiert : 0-1.
+Déclencheur de Ruined Monastery (Vex).
+Vex défausse Astral Heron.
+Vex cache une carte à Ruined Monastery [Pyke, Returned].
+===== Tour 4 : Kennen (0-1) =====
+Kennen pioche [Edge of Night].
+   runes 5 | main : Gust, The Harrowing, The Harrowing, Tideturner, Edge of Night
+   plateau Kennen : Hunting Dog 3@base
+   plateau Vex : Reckless Innovator 3@A*, Gold@base*
+Kennen joue Gust sur Reckless Innovator (Vex, Ruined Monastery) [coût 1].
+Vex joue Pyke, Returned (carte cachée) → Ruined Monastery [coût 0].
+Reckless Innovator retourne en main.
+Kennen déplace Hunting Dog vers Ruined Monastery.
+Hunting Dog → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+-- Combat à Ruined Monastery : Kennen attaque.
+Dégâts : attaque 3, défense 3.
+Hunting Dog (Kennen) meurt.
+Pyke, Returned (Vex) meurt.
+Déclencheur de Hunting Dog (Kennen).
+Déclencheur de Pyke, Returned (Vex).
+Vex crée un jeton Gold.
+Kennen crée un jeton Bird (base de Kennen).
+Kennen joue Kennen, Keeper of Balance (champion) → base de Kennen [coût 3].
+Déclencheur de Heart of the Tempest (Kennen).
+===== Tour 5 : Vex (0-1) =====
+Vex pioche [Evelynn, Entrancing].
+   runes 5 | main : Vex, Apathetic, Gust, Gutter Guardian, Reckless Innovator, Evelynn, Entrancing
+   plateau Vex : Gold@base, Gold@base
+   plateau Kennen : Bird 1@base*, Kennen, Keeper of Balance 2@base*
+Vex joue Reckless Innovator → base de Vex +Accelerate [coût 4+1P].
+Gold (Vex) meurt.
+Vex déplace Reckless Innovator vers Ruined Monastery.
+Reckless Innovator → Ruined Monastery.
+Déclencheur de Reckless Innovator (Vex).
+Vex crée un jeton Gold.
+-- Affrontement à Ruined Monastery.
+Vex prend le contrôle de Ruined Monastery.
+Vex conquiert : 0-2.
+Déclencheur de Ruined Monastery (Vex).
+Vex défausse Gust.
+Gold (Vex) meurt.
+Vex cache une carte à Ruined Monastery [Evelynn, Entrancing].
+===== Tour 6 : Kennen (0-2) =====
+Kennen pioche [Ride the Wind].
+   runes 7 | main : The Harrowing, The Harrowing, Tideturner, Edge of Night, Ride the Wind
+   plateau Kennen : Bird 1@base, Kennen, Keeper of Balance 2@base
+   plateau Vex : Reckless Innovator 3@A*, Gold@base*
+Kennen déplace Bird, Kennen, Keeper of Balance vers Ruined Monastery.
+Bird, Kennen, Keeper of Balance → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+-- Combat à Ruined Monastery : Kennen attaque.
+Déclencheur de Kennen, Keeper of Balance (Kennen) sur Reckless Innovator (Vex, Ruined Monastery).
+Reckless Innovator est étourdi.
+Kennen active Heart of the Tempest sur Bird (Kennen, Ruined Monastery).
+Bird gagne Assault 2.
+Dégâts : attaque 7, défense 0.
+Reckless Innovator (Vex) meurt.
+Kennen gagne le combat à Ruined Monastery.
+Kennen prend le contrôle de Ruined Monastery.
+Kennen conquiert : 1-2.
+La carte cachée à Ruined Monastery est perdue.
+Kennen joue Tideturner → base de Kennen [coût 2].
+Kennen joue Ride the Wind sur Kennen, Keeper of Balance (Kennen, Ruined Monastery), Bandle Scouts' Academy [coût 2+1P].
+Kennen, Keeper of Balance → Bandle Scouts' Academy.
+-- Affrontement à Bandle Scouts' Academy.
+Kennen prend le contrôle de Bandle Scouts' Academy.
+Kennen conquiert : 2-2.
+Kennen cache une carte à Bandle Scouts' Academy [Edge of Night].
+Déclencheur de Bandle Scouts' Academy (Kennen).
+Kennen crée un jeton Gold.
+===== Tour 7 : Vex (2-2) =====
+Vex pioche [Gutter Guardian].
+   runes 8 | main : Vex, Apathetic, Gutter Guardian, Gutter Guardian
+   plateau Vex : Gold@base
+   plateau Kennen : Bird 1@A*, Kennen, Keeper of Balance 2@B, Tideturner 2@base*, Gold@base*
+Vex joue Vex, Apathetic → base de Vex [coût 4].
+Vex joue Vex, Apathetic (champion) → base de Vex [coût 4].
+===== Tour 8 : Kennen (2-2) =====
+Kennen tient Ruined Monastery, Bandle Scouts' Academy : 4-2.
+Kennen pioche [Lightning Rush].
+   runes 7 | main : The Harrowing, The Harrowing, Lightning Rush
+   plateau Kennen : Bird 1@A, Kennen, Keeper of Balance 2@B, Tideturner 2@base, Gold@base
+   plateau Vex : Gold@base, Vex, Apathetic 4@base*, Vex, Apathetic 4@base*
+Kennen joue Edge of Night (carte cachée) → Bandle Scouts' Academy [coût 0].
+Déclencheur de Edge of Night (Kennen) sur Kennen, Keeper of Balance (Kennen, Bandle Scouts' Academy).
+Déclencheur de Heart of the Tempest (Kennen).
+Edge of Night est attaché à Kennen, Keeper of Balance (4).
+Kennen joue Lightning Rush [coût 1].
+Kennen prend [Illaoi, Prophet of the Great Kraken].
+Lightning Rush va à la défausse.
+Ride the Wind va à la défausse.
+Kennen joue Illaoi, Prophet of the Great Kraken → Ruined Monastery [coût 6].
+Déclencheur de Illaoi, Prophet of the Great Kraken (Kennen).
+Kennen crée un jeton Tentacle (Ruined Monastery).
+===== Tour 9 : Vex (4-2) =====
+Vex pioche [Charm].
+   runes 10 | main : Gutter Guardian, Gutter Guardian, Charm
+   plateau Vex : Gold@base, Vex, Apathetic 4@base, Vex, Apathetic 4@base
+   plateau Kennen : Bird 1@A, Kennen, Keeper of Balance 4@B, Tideturner 2@base, Gold@base, Illaoi, Prophet of the Great Kraken 6@A*, Tentacle 1@A*
+Vex joue Charm sur Bird (Kennen, Ruined Monastery), base de Kennen [coût 1+2P].
+Gold (Vex) meurt.
+Vex montre Gutter Guardian.
+Vex joue Gutter Guardian → base de Vex +Show Off [coût 3].
+Vex gagne 1 puissance libre.
+Vex déplace Vex, Apathetic, Vex, Apathetic vers Ruined Monastery.
+Vex, Apathetic, Vex, Apathetic → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+-- Combat à Ruined Monastery : Vex attaque.
+Dégâts : attaque 8, défense 7.
+Vex, Apathetic (Vex) meurt.
+Illaoi, Prophet of the Great Kraken (Kennen) meurt.
+Tentacle (Kennen) meurt.
+Vex gagne le combat à Ruined Monastery.
+Vex prend le contrôle de Ruined Monastery.
+Vex conquiert : 4-3.
+Vex joue Gutter Guardian → base de Vex +Show Off [coût 3].
+Vex gagne 1 puissance libre.
+===== Tour 10 : Kennen (4-3) =====
+Kennen tient Bandle Scouts' Academy : 5-3.
+Kennen pioche [Up from the Deep].
+   runes 9 | main : The Harrowing, The Harrowing, Up from the Deep
+   plateau Kennen : Bird 1@base, Kennen, Keeper of Balance 4@B, Tideturner 2@base, Gold@base
+   plateau Vex : Vex, Apathetic 4@A*, Gutter Guardian 3@base*, Gutter Guardian 3@base*
+Kennen joue The Harrowing sur Illaoi, Prophet of the Great Kraken [coût 6+2P].
+Gold (Kennen) meurt.
+Kennen joue Illaoi, Prophet of the Great Kraken (depuis la défausse) → base de Kennen [coût 0].
+Déclencheur de Illaoi, Prophet of the Great Kraken (Kennen).
+Déclencheur de Heart of the Tempest (Kennen).
+Déclencheur de Vex, Apathetic (Vex).
+Illaoi, Prophet of the Great Kraken est étourdi.
+Kennen crée un jeton Tentacle (Bandle Scouts' Academy).
+Déclencheur de Vex, Apathetic (Vex).
+Tentacle est étourdi.
+Kennen joue Up from the Deep [coût 3].
+Kennen crée un jeton Tentacle (Bandle Scouts' Academy).
+Kennen crée un jeton Tentacle (base de Kennen).
+Déclencheur de Vex, Apathetic (Vex).
+Déclencheur de Vex, Apathetic (Vex).
+Tentacle est étourdi.
+Tentacle est étourdi.
+===== Tour 11 : Vex (5-3) =====
+Vex tient Ruined Monastery : 5-4.
+Déclencheur de Gloomist (Vex).
+Vex pioche [Bedeviling Stranger].
+Vex pioche [Switcheroo].
+   runes 11 | main : Bedeviling Stranger, Switcheroo
+   plateau Vex : Vex, Apathetic 4@A, Gutter Guardian 3@base, Gutter Guardian 3@base
+   plateau Kennen : Bird 1@base, Kennen, Keeper of Balance 4@B, Tideturner 2@base, Illaoi, Prophet of the Great Kraken 8@base*, Tentacle 1@B*, Tentacle 1@B*, Tentacle 1@base*
+Vex joue Bedeviling Stranger → Ruined Monastery [coût 2].
+Déclencheur de Bedeviling Stranger (Vex) sur Bandle Scouts' Academy, Kennen, Keeper of Balance (Kennen, Bandle Scouts' Academy).
+Vex cache une carte à Ruined Monastery [Switcheroo].
+===== Tour 12 : Kennen (5-4) =====
+Kennen tient Bandle Scouts' Academy : 6-4.
+Kennen pioche [Baron Nashor].
+   runes 10 | main : The Harrowing, Baron Nashor
+   plateau Kennen : Bird 1@base, Kennen, Keeper of Balance 4@B, Tideturner 2@base, Illaoi, Prophet of the Great Kraken 8@base, Tentacle 1@B, Tentacle 1@B, Tentacle 1@base
+   plateau Vex : Vex, Apathetic 4@A, Gutter Guardian 3@base, Gutter Guardian 3@base, Bedeviling Stranger 2@A*
+Kennen joue Baron Nashor → Bandle Scouts' Academy [coût 10+3P].
+Le Baron Pit apparaît.
+Déclencheur de Vex, Apathetic (Vex).
+Baron Nashor est étourdi.
+-- Affrontement à Baron Pit.
+Kennen prend le contrôle de Baron Pit.
+Kennen conquiert : 7-4.
+Kennen déplace Illaoi, Prophet of the Great Kraken vers Ruined Monastery.
+Illaoi, Prophet of the Great Kraken → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+-- Combat à Ruined Monastery : Kennen attaque.
+Vex joue Switcheroo (carte cachée) sur Illaoi, Prophet of the Great Kraken (Kennen, Ruined Monastery), Bedeviling Stranger (Vex, Ruined Monastery) [coût 0].
+Échange : Illaoi, Prophet of the Great Kraken (2), Bedeviling Stranger (10).
+Dégâts : attaque 2, défense 14.
+Illaoi, Prophet of the Great Kraken (Kennen) meurt.
+Vex gagne le combat à Ruined Monastery.
+Kennen active Heart of the Tempest sur Bedeviling Stranger (Vex, Ruined Monastery).
+Bedeviling Stranger gagne Assault 2.
+===== Tour 13 : Vex (7-4) =====
+Vex tient Ruined Monastery : 7-5.
+Déclencheur de Gloomist (Vex).
+Vex pioche [Charm].
+Vex pioche [Defy].
+   runes 12 | main : Charm, Defy
+   plateau Vex : Vex, Apathetic 4@A, Gutter Guardian 3@base, Gutter Guardian 3@base, Bedeviling Stranger 2@A
+   plateau Kennen : Bird 3@base, Kennen, Keeper of Balance 6@B, Tideturner 4@base, Tentacle 3@B, Tentacle 3@B, Tentacle 3@base, Baron Nashor 12@Pit*
+Vex déplace Vex, Apathetic, Gutter Guardian, Gutter Guardian, Bedeviling Stranger vers Baron Pit.
+Vex, Apathetic, Gutter Guardian, Gutter Guardian, Bedeviling Stranger → Baron Pit.
+Vex perd le contrôle de Ruined Monastery.
+-- Affrontement à Baron Pit.
+-- Combat à Baron Pit : Vex attaque.
+Dégâts : attaque 12, défense 12.
+Vex, Apathetic (Vex) meurt.
+Gutter Guardian (Vex) meurt.
+Gutter Guardian (Vex) meurt.
+Bedeviling Stranger (Vex) meurt.
+Baron Nashor (Kennen) meurt.
+===== Tour 14 : Kennen (7-5) =====
+Kennen tient Bandle Scouts' Academy : 8-5.
+*** Kennen gagne (points) 8-5 ***

@@ -1,0 +1,232 @@
+Kai'Sa : mulligan de 1 carte(s). Main : Thousand-Tailed Watcher, Sky Splitter, Thousand-Tailed Watcher, Sky Splitter.
+Rek'Sai : mulligan de 1 carte(s). Main : Cull the Weak, Hidden Blade, Noxus Hopeful, Cleave.
+===== Tour 1 : Kai'Sa (0-0) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa pioche [Bilgewater Tracker].
+   runes 2 | main : Thousand-Tailed Watcher, Sky Splitter, Thousand-Tailed Watcher, Sky Splitter, Bilgewater Tracker
+   plateau Kai'Sa : 
+   plateau Rek'Sai : 
+===== Tour 2 : Rek'Sai (0-0) =====
+Déclencheur de Frozen Fortress (Rek'Sai).
+Rek'Sai pioche [Concert Poster].
+   runes 3 | main : Cull the Weak, Hidden Blade, Noxus Hopeful, Cleave, Concert Poster
+   plateau Rek'Sai : 
+   plateau Kai'Sa : 
+Rek'Sai joue Rek'Sai, Breacher (champion) → base de Rek'Sai [coût 3].
+===== Tour 3 : Kai'Sa (0-0) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa pioche [Temporal Breach].
+   runes 4 | main : Thousand-Tailed Watcher, Sky Splitter, Thousand-Tailed Watcher, Sky Splitter, Bilgewater Tracker, Temporal Breach
+   plateau Kai'Sa : 
+   plateau Rek'Sai : Rek'Sai, Breacher 3@base*
+Kai'Sa joue Kai'Sa, Survivor (champion) → base de Kai'Sa [coût 4].
+===== Tour 4 : Rek'Sai (0-0) =====
+Déclencheur de Frozen Fortress (Rek'Sai).
+Rek'Sai pioche [Undertitan].
+   runes 5 | main : Cull the Weak, Hidden Blade, Noxus Hopeful, Cleave, Concert Poster, Undertitan
+   plateau Rek'Sai : Rek'Sai, Breacher 3@base
+   plateau Kai'Sa : Kai'Sa, Survivor 4@base*
+Rek'Sai joue Noxus Hopeful → base de Rek'Sai [coût 4].
+===== Tour 5 : Kai'Sa (0-0) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa pioche [Time Warp].
+   runes 6 | main : Thousand-Tailed Watcher, Sky Splitter, Thousand-Tailed Watcher, Sky Splitter, Bilgewater Tracker, Temporal Breach, Time Warp
+   plateau Kai'Sa : Kai'Sa, Survivor 4@base
+   plateau Rek'Sai : Rek'Sai, Breacher 3@base, Noxus Hopeful 4@base*
+Kai'Sa joue Bilgewater Tracker → base de Kai'Sa [coût 3].
+Déclencheur de Bilgewater Tracker (Kai'Sa) sur Noxus Hopeful (Rek'Sai, base de Rek'Sai), Rek'Sai, Breacher (Rek'Sai, base de Rek'Sai).
+Kai'Sa déplace Kai'Sa, Survivor vers The Candlelit Sanctum.
+Kai'Sa, Survivor → The Candlelit Sanctum.
+-- Affrontement à The Candlelit Sanctum.
+Kai'Sa prend le contrôle de The Candlelit Sanctum.
+Kai'Sa conquiert : 0-1.
+Déclencheur de The Candlelit Sanctum (Kai'Sa).
+Déclencheur de Kai'Sa, Survivor (Kai'Sa).
+Kai'Sa pioche [Noxus Hopeful].
+Kai'Sa joue Noxus Hopeful → The Candlelit Sanctum [coût 2].
+===== Tour 6 : Rek'Sai (0-1) =====
+Déclencheur de Frozen Fortress (Rek'Sai).
+Rek'Sai pioche [Bilgewater Tracker].
+   runes 7 | main : Cull the Weak, Hidden Blade, Cleave, Concert Poster, Undertitan, Bilgewater Tracker
+   plateau Rek'Sai : Rek'Sai, Breacher 3@base, Noxus Hopeful 4@base
+   plateau Kai'Sa : Kai'Sa, Survivor 4@A*, Bilgewater Tracker 3@base*, Noxus Hopeful 4@A*
+Rek'Sai joue Undertitan → base de Rek'Sai [coût 6+1P].
+Déclencheur de Undertitan (Rek'Sai).
+Rek'Sai, Breacher +2 (5).
+Noxus Hopeful +2 (6).
+Rek'Sai déplace Noxus Hopeful vers The Candlelit Sanctum.
+Noxus Hopeful → The Candlelit Sanctum.
+-- Affrontement à The Candlelit Sanctum.
+-- Combat à The Candlelit Sanctum : Rek'Sai attaque.
+Rek'Sai joue Cleave sur Noxus Hopeful (Rek'Sai, The Candlelit Sanctum) [coût 1].
+Noxus Hopeful gagne Assault 3.
+Dégâts : attaque 9, défense 8.
+Kai'Sa, Survivor (Kai'Sa) meurt.
+Noxus Hopeful (Kai'Sa) meurt.
+Rek'Sai gagne le combat à The Candlelit Sanctum.
+Rek'Sai prend le contrôle de The Candlelit Sanctum.
+Rek'Sai conquiert : 1-1.
+Déclencheur de The Candlelit Sanctum (Rek'Sai).
+Déclencheur de Void Burrower (Rek'Sai).
+Rek'Sai révèle Salvage, Cleave.
+Rek'Sai déplace Rek'Sai, Breacher vers Frozen Fortress.
+Rek'Sai, Breacher → Frozen Fortress.
+-- Affrontement à Frozen Fortress.
+Rek'Sai prend le contrôle de Frozen Fortress.
+Rek'Sai conquiert : 2-1.
+===== Tour 7 : Kai'Sa (2-1) =====
+Déclencheur de Frozen Fortress (Rek'Sai).
+Kai'Sa pioche [Plundering Poro].
+   runes 8 | main : Thousand-Tailed Watcher, Sky Splitter, Thousand-Tailed Watcher, Sky Splitter, Temporal Breach, Time Warp, Plundering Poro
+   plateau Kai'Sa : Bilgewater Tracker 3@base
+   plateau Rek'Sai : Rek'Sai, Breacher 3@B*, Noxus Hopeful 4@A*, Undertitan 5@base*
+Kai'Sa joue Thousand-Tailed Watcher → base de Kai'Sa [coût 7+1P].
+Déclencheur de Thousand-Tailed Watcher (Kai'Sa).
+Rek'Sai, Breacher -2 (1).
+Noxus Hopeful -3 (1).
+Undertitan -3 (2).
+Rek'Sai, Breacher (Rek'Sai) meurt.
+Rek'Sai perd le contrôle de Frozen Fortress.
+Kai'Sa déplace Bilgewater Tracker vers The Candlelit Sanctum.
+Bilgewater Tracker → The Candlelit Sanctum.
+-- Affrontement à The Candlelit Sanctum.
+-- Combat à The Candlelit Sanctum : Kai'Sa attaque.
+Dégâts : attaque 3, défense 1.
+Noxus Hopeful (Rek'Sai) meurt.
+Kai'Sa gagne le combat à The Candlelit Sanctum.
+Kai'Sa prend le contrôle de The Candlelit Sanctum.
+Kai'Sa conquiert : 2-2.
+Déclencheur de The Candlelit Sanctum (Kai'Sa).
+===== Tour 8 : Rek'Sai (2-2) =====
+Déclencheur de Frozen Fortress (Rek'Sai).
+Rek'Sai pioche [Noxus Hopeful].
+   runes 8 | main : Cull the Weak, Hidden Blade, Concert Poster, Bilgewater Tracker, Noxus Hopeful
+   plateau Rek'Sai : Undertitan 5@base
+   plateau Kai'Sa : Bilgewater Tracker 3@A*, Thousand-Tailed Watcher 7@base*
+Rek'Sai déplace Undertitan vers The Candlelit Sanctum.
+Undertitan → The Candlelit Sanctum.
+-- Affrontement à The Candlelit Sanctum.
+-- Combat à The Candlelit Sanctum : Rek'Sai attaque.
+Kai'Sa joue Sky Splitter sur Undertitan (Rek'Sai, The Candlelit Sanctum) [coût 1+1P].
+Kai'Sa épuise sa légende (1 puissance).
+Undertitan (Rek'Sai) meurt.
+Rek'Sai joue Hidden Blade sur Bilgewater Tracker (Kai'Sa, The Candlelit Sanctum) [coût 2+1P].
+Bilgewater Tracker (Kai'Sa) meurt.
+Kai'Sa pioche [Lecturing Yordle].
+Kai'Sa pioche [Plundering Poro].
+Rek'Sai joue Cull the Weak [coût 2+1P].
+Thousand-Tailed Watcher (Kai'Sa) meurt.
+Rek'Sai joue Noxus Hopeful → base de Rek'Sai [coût 2].
+Rek'Sai joue Concert Poster → The Candlelit Sanctum [coût 1].
+Déclencheur de Concert Poster (Rek'Sai).
+Rek'Sai crée un jeton Recruit (base de Rek'Sai).
+===== Tour 9 : Kai'Sa (2-2) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa pioche [The Empyrean].
+   runes 9 | main : Thousand-Tailed Watcher, Sky Splitter, Temporal Breach, Time Warp, Plundering Poro, Lecturing Yordle, Plundering Poro, The Empyrean
+   plateau Kai'Sa : 
+   plateau Rek'Sai : Noxus Hopeful 4@base*, Concert Poster@A, Recruit 1@base*
+Kai'Sa montre Time Warp.
+Kai'Sa joue The Empyrean → base de Kai'Sa +Show Off [coût 8].
+Déclencheur de The Empyrean (Kai'Sa).
+Kai'Sa pioche [Time Warp].
+Kai'Sa pioche [The Empyrean].
+===== Tour 10 : Rek'Sai (2-2) =====
+Déclencheur de Frozen Fortress (Rek'Sai).
+Rek'Sai pioche [Carrion Dredger].
+   runes 8 | main : Bilgewater Tracker, Carrion Dredger
+   plateau Rek'Sai : Noxus Hopeful 4@base, Concert Poster@A, Recruit 1@base
+   plateau Kai'Sa : The Empyrean 8@base*
+Rek'Sai déplace Noxus Hopeful vers The Candlelit Sanctum.
+Noxus Hopeful → The Candlelit Sanctum.
+-- Affrontement à The Candlelit Sanctum.
+Kai'Sa joue Sky Splitter sur Noxus Hopeful (Rek'Sai, The Candlelit Sanctum) [coût 0+1P].
+Kai'Sa épuise sa légende (1 puissance).
+Noxus Hopeful (Rek'Sai) meurt.
+Rek'Sai déplace Recruit vers The Candlelit Sanctum.
+Recruit → The Candlelit Sanctum.
+-- Affrontement à The Candlelit Sanctum.
+Rek'Sai prend le contrôle de The Candlelit Sanctum.
+Rek'Sai conquiert : 3-2.
+Déclencheur de The Candlelit Sanctum (Rek'Sai).
+Déclencheur de Concert Poster (Rek'Sai).
+Déclencheur de Void Burrower (Rek'Sai).
+Rek'Sai révèle Blood Rush, Mischievous Marai.
+Rek'Sai joue Mischievous Marai (depuis le bannissement) → base de Rek'Sai [coût 2].
+Rek'Sai crée un jeton Recruit (base de Rek'Sai).
+Rek'Sai joue Bilgewater Tracker → base de Rek'Sai [coût 3].
+Déclencheur de Bilgewater Tracker (Rek'Sai) sur The Empyrean (Kai'Sa, base de Kai'Sa).
+Rek'Sai joue Carrion Dredger → base de Rek'Sai [coût 2].
+===== Tour 11 : Kai'Sa (3-2) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa pioche [Sky Splitter].
+   runes 11 | main : Thousand-Tailed Watcher, Temporal Breach, Time Warp, Plundering Poro, Lecturing Yordle, Plundering Poro, Time Warp, The Empyrean, Sky Splitter
+   plateau Kai'Sa : The Empyrean 8@base
+   plateau Rek'Sai : Concert Poster@A, Recruit 1@A*, Mischievous Marai 2@base*, Recruit 1@base*, Bilgewater Tracker 3@base*, Carrion Dredger 1@base*
+Kai'Sa joue Thousand-Tailed Watcher → base de Kai'Sa +Accelerate [coût 8+2P].
+Déclencheur de Thousand-Tailed Watcher (Kai'Sa).
+Recruit +0 (1).
+Mischievous Marai -1 (1).
+Recruit +0 (1).
+Bilgewater Tracker -2 (1).
+Carrion Dredger +0 (1).
+Kai'Sa déplace The Empyrean vers The Candlelit Sanctum.
+The Empyrean → The Candlelit Sanctum.
+-- Affrontement à The Candlelit Sanctum.
+-- Combat à The Candlelit Sanctum : Kai'Sa attaque.
+Dégâts : attaque 8, défense 1.
+Recruit (Rek'Sai) meurt.
+Kai'Sa gagne le combat à The Candlelit Sanctum.
+Kai'Sa prend le contrôle de The Candlelit Sanctum.
+Kai'Sa conquiert : 3-3.
+Déclencheur de The Candlelit Sanctum (Kai'Sa).
+Kai'Sa joue Plundering Poro → base de Kai'Sa [coût 2].
+Kai'Sa déplace Thousand-Tailed Watcher vers Frozen Fortress.
+Thousand-Tailed Watcher → Frozen Fortress.
+-- Affrontement à Frozen Fortress.
+Kai'Sa prend le contrôle de Frozen Fortress.
+Kai'Sa conquiert : 3-4.
+===== Tour 12 : Rek'Sai (3-4) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Rek'Sai pioche [Inferna].
+   runes 10 | main : Inferna
+   plateau Rek'Sai : Concert Poster@A, Mischievous Marai 2@base, Recruit 1@base, Bilgewater Tracker 3@base, Carrion Dredger 1@base
+   plateau Kai'Sa : The Empyrean 8@A*, Thousand-Tailed Watcher 7@B*, Plundering Poro 2@base*
+Rek'Sai déplace Mischievous Marai, Recruit, Bilgewater Tracker, Carrion Dredger vers Frozen Fortress.
+Mischievous Marai, Recruit, Bilgewater Tracker, Carrion Dredger → Frozen Fortress.
+-- Affrontement à Frozen Fortress.
+-- Combat à Frozen Fortress : Rek'Sai attaque.
+Rek'Sai joue Inferna → Frozen Fortress [coût 2].
+Kai'Sa joue Sky Splitter sur Bilgewater Tracker (Rek'Sai, Frozen Fortress) [coût 0+1P].
+Kai'Sa épuise sa légende (1 puissance).
+Bilgewater Tracker (Rek'Sai) meurt.
+Dégâts : attaque 7, défense 7.
+Mischievous Marai (Rek'Sai) meurt.
+Recruit (Rek'Sai) meurt.
+Carrion Dredger (Rek'Sai) meurt.
+Thousand-Tailed Watcher (Kai'Sa) meurt.
+Inferna (Rek'Sai) meurt.
+Déclencheur de Carrion Dredger (Rek'Sai).
+Rek'Sai crée un jeton Bird (base de Rek'Sai).
+===== Tour 13 : Kai'Sa (3-4) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa tient The Candlelit Sanctum : 3-5.
+Déclencheur de Concert Poster (Rek'Sai).
+Concert Poster (Rek'Sai) meurt.
+Kai'Sa pioche [Temporal Breach].
+   runes 11 | main : Temporal Breach, Time Warp, Lecturing Yordle, Plundering Poro, Time Warp, The Empyrean, Temporal Breach
+   plateau Kai'Sa : The Empyrean 8@A, Plundering Poro 2@base
+   plateau Rek'Sai : Bird 1@base*
+Kai'Sa joue Time Warp [coût 10+4P].
+Kai'Sa épuise sa légende (1 puissance).
+Kai'Sa déplace Plundering Poro vers Frozen Fortress.
+Plundering Poro → Frozen Fortress.
+-- Affrontement à Frozen Fortress.
+Kai'Sa prend le contrôle de Frozen Fortress.
+Kai'Sa conquiert : 3-6.
+Déclencheur de Plundering Poro (Kai'Sa).
+Kai'Sa crée un jeton Gold.
+===== Tour 14 : Kai'Sa (3-6) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa tient The Candlelit Sanctum, Frozen Fortress : 3-8.
+*** Kai'Sa gagne (points) 3-8 ***

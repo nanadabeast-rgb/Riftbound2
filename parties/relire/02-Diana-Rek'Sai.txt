@@ -1,0 +1,281 @@
+Rek'Sai : mulligan de 2 carte(s). Main : Undertitan, Hunting Dog, Falling Star, Cull the Weak.
+Diana : mulligan de 2 carte(s). Main : Gust, Maddened Marauder, Moonfall, Gust.
+===== Tour 1 : Rek'Sai (0-0) =====
+Rek'Sai pioche [Ferrous Forerunner].
+   runes 2 | main : Undertitan, Hunting Dog, Falling Star, Cull the Weak, Ferrous Forerunner
+   plateau Rek'Sai : 
+   plateau Diana : 
+===== Tour 2 : Diana (0-0) =====
+Diana pioche [The Empyrean].
+   runes 3 | main : Gust, Maddened Marauder, Moonfall, Gust, The Empyrean
+   plateau Diana : 
+   plateau Rek'Sai : 
+Diana joue Diana, Lunari (champion) → base de Diana [coût 3].
+===== Tour 3 : Rek'Sai (0-0) =====
+Rek'Sai pioche [Noxus Hopeful].
+   runes 4 | main : Undertitan, Hunting Dog, Falling Star, Cull the Weak, Ferrous Forerunner, Noxus Hopeful
+   plateau Rek'Sai : 
+   plateau Diana : Diana, Lunari 3@base*
+Rek'Sai joue Cull the Weak [coût 2+1P].
+Diana, Lunari (Diana) meurt.
+Rek'Sai joue Noxus Hopeful → base de Rek'Sai [coût 2].
+===== Tour 4 : Diana (0-0) =====
+Diana pioche [Temporal Breach].
+   runes 5 | main : Gust, Maddened Marauder, Moonfall, Gust, The Empyrean, Temporal Breach
+   plateau Diana : 
+   plateau Rek'Sai : Noxus Hopeful 4@base*
+Diana joue Maddened Marauder → base de Diana [coût 5].
+===== Tour 5 : Rek'Sai (0-0) =====
+Rek'Sai pioche [Noxus Hopeful].
+   runes 5 | main : Undertitan, Hunting Dog, Falling Star, Ferrous Forerunner, Noxus Hopeful
+   plateau Rek'Sai : Noxus Hopeful 4@base
+   plateau Diana : Maddened Marauder 4@base*
+Rek'Sai déplace Noxus Hopeful vers Forbidding Waste.
+Noxus Hopeful → Forbidding Waste.
+-- Affrontement à Forbidding Waste.
+Rek'Sai prend le contrôle de Forbidding Waste.
+Rek'Sai conquiert : 0-1.
+Déclencheur de Void Burrower (Rek'Sai).
+Rek'Sai révèle Concert Poster, Carrion Dredger.
+Rek'Sai joue Carrion Dredger (depuis le bannissement) → base de Rek'Sai [coût 2].
+Rek'Sai joue Hunting Dog → base de Rek'Sai [coût 3].
+===== Tour 6 : Diana (0-1) =====
+Diana pioche [Traveling Merchant].
+   runes 7 | main : Gust, Moonfall, Gust, The Empyrean, Temporal Breach, Traveling Merchant
+   plateau Diana : Maddened Marauder 4@base
+   plateau Rek'Sai : Noxus Hopeful 4@B*, Carrion Dredger 1@base*, Hunting Dog 3@base*
+Diana déplace Maddened Marauder vers Forbidding Waste.
+Maddened Marauder → Forbidding Waste.
+-- Affrontement à Forbidding Waste.
+-- Combat à Forbidding Waste : Diana attaque.
+Dégâts : attaque 4, défense 2.
+Noxus Hopeful (Rek'Sai) meurt.
+Diana gagne le combat à Forbidding Waste.
+Diana prend le contrôle de Forbidding Waste.
+Diana conquiert : 1-1.
+Diana joue Traveling Merchant → Forbidding Waste [coût 2].
+===== Tour 7 : Rek'Sai (1-1) =====
+Rek'Sai pioche [Blood Rush].
+   runes 7 | main : Undertitan, Falling Star, Ferrous Forerunner, Noxus Hopeful, Blood Rush
+   plateau Rek'Sai : Carrion Dredger 1@base, Hunting Dog 3@base
+   plateau Diana : Maddened Marauder 4@B*, Traveling Merchant 2@B*
+Rek'Sai joue Ferrous Forerunner → base de Rek'Sai [coût 6+1P].
+Rek'Sai déplace Hunting Dog vers Ripper's Bay.
+Hunting Dog → Ripper's Bay.
+-- Affrontement à Ripper's Bay.
+Diana joue Gust sur Hunting Dog (Rek'Sai, Ripper's Bay) [coût 1].
+Diana épuise sa légende (1 énergie).
+Hunting Dog retourne en main.
+Déclencheur de Ripper's Bay (Rek'Sai).
+Rek'Sai déplace Carrion Dredger vers Ripper's Bay.
+Carrion Dredger → Ripper's Bay.
+-- Affrontement à Ripper's Bay.
+Diana joue Gust sur Carrion Dredger (Rek'Sai, Ripper's Bay) [coût 1].
+Carrion Dredger retourne en main.
+===== Tour 8 : Diana (1-1) =====
+Diana tient Forbidding Waste : 2-1.
+Diana pioche [The Empyrean].
+   runes 9 | main : Moonfall, The Empyrean, Temporal Breach, The Empyrean
+   plateau Diana : Maddened Marauder 4@B, Traveling Merchant 2@B
+   plateau Rek'Sai : Ferrous Forerunner 6@base*
+Diana montre Moonfall.
+Diana joue The Empyrean → base de Diana +Show Off [coût 8].
+Déclencheur de The Empyrean (Diana).
+Diana pioche [Baron Nashor].
+Diana pioche [Stupefy].
+Diana joue Stupefy sur Ferrous Forerunner (Rek'Sai, base de Rek'Sai) [coût 1].
+Ferrous Forerunner -1 (5).
+Diana pioche [Tideturner].
+===== Tour 9 : Rek'Sai (2-1) =====
+Rek'Sai pioche [Salvage].
+   runes 9 | main : Undertitan, Falling Star, Noxus Hopeful, Blood Rush, Hunting Dog, Carrion Dredger, Salvage
+   plateau Rek'Sai : Ferrous Forerunner 6@base
+   plateau Diana : Maddened Marauder 4@B, Traveling Merchant 2@B, The Empyrean 8@base*
+Rek'Sai joue Undertitan → base de Rek'Sai [coût 6+1P].
+Déclencheur de Undertitan (Rek'Sai).
+Ferrous Forerunner +2 (8).
+Rek'Sai joue Hunting Dog → base de Rek'Sai [coût 3].
+Rek'Sai déplace Ferrous Forerunner vers Forbidding Waste.
+Ferrous Forerunner → Forbidding Waste.
+-- Affrontement à Forbidding Waste.
+-- Combat à Forbidding Waste : Rek'Sai attaque.
+Dégâts : attaque 8, défense 6.
+Maddened Marauder (Diana) meurt.
+Traveling Merchant (Diana) meurt.
+Rek'Sai gagne le combat à Forbidding Waste.
+Rek'Sai prend le contrôle de Forbidding Waste.
+Rek'Sai conquiert : 2-2.
+Déclencheur de Void Burrower (Rek'Sai).
+Rek'Sai révèle Hunting Dog, Imperial Decree.
+===== Tour 10 : Diana (2-2) =====
+Diana pioche [Traveling Merchant].
+   runes 11 | main : Moonfall, Temporal Breach, The Empyrean, Baron Nashor, Tideturner, Traveling Merchant
+   plateau Diana : The Empyrean 8@base
+   plateau Rek'Sai : Ferrous Forerunner 6@B*, Undertitan 5@base*, Hunting Dog 3@base*
+Diana joue Traveling Merchant → base de Diana [coût 2].
+Diana déplace The Empyrean vers Forbidding Waste.
+The Empyrean → Forbidding Waste.
+-- Affrontement à Forbidding Waste.
+-- Combat à Forbidding Waste : Diana attaque.
+Dégâts : attaque 8, défense 4.
+Ferrous Forerunner (Rek'Sai) meurt.
+Déclencheur de Ferrous Forerunner (Rek'Sai).
+Rek'Sai crée un jeton Mech (base de Rek'Sai).
+Rek'Sai crée un jeton Mech (base de Rek'Sai).
+Diana gagne le combat à Forbidding Waste.
+Diana prend le contrôle de Forbidding Waste.
+Diana conquiert : 3-2.
+Diana montre Baron Nashor.
+Diana joue The Empyrean → Forbidding Waste +Show Off [coût 8].
+Déclencheur de The Empyrean (Diana).
+Diana pioche [Mega-Mech].
+Diana pioche [Maddened Marauder].
+Diana cache une carte à Forbidding Waste [Temporal Breach].
+===== Tour 11 : Rek'Sai (3-2) =====
+Rek'Sai pioche [Undertitan].
+   runes 10 | main : Falling Star, Noxus Hopeful, Blood Rush, Carrion Dredger, Salvage, Undertitan
+   plateau Rek'Sai : Undertitan 5@base, Hunting Dog 3@base, Mech 3@base, Mech 3@base
+   plateau Diana : The Empyrean 8@B*, Traveling Merchant 2@base*, The Empyrean 8@B*
+Rek'Sai joue Falling Star sur The Empyrean (Diana, Forbidding Waste), Traveling Merchant (Diana, base de Diana) [coût 2+2P].
+Traveling Merchant (Diana) meurt.
+Rek'Sai joue Undertitan → base de Rek'Sai [coût 6+1P].
+Déclencheur de Undertitan (Rek'Sai).
+Undertitan +2 (7).
+Hunting Dog +2 (5).
+Mech +2 (5).
+Mech +2 (5).
+Rek'Sai déplace Mech vers Forbidding Waste.
+Mech → Forbidding Waste.
+-- Affrontement à Forbidding Waste.
+-- Combat à Forbidding Waste : Rek'Sai attaque.
+Diana joue Temporal Breach (carte cachée) sur The Empyrean (Diana, Forbidding Waste) [coût 0].
+The Empyrean est banni.
+Diana joue The Empyrean (depuis le bannissement) → Forbidding Waste +Show Off [coût 0].
+Déclencheur de The Empyrean (Diana).
+Diana pioche [Ride the Wind].
+Diana pioche [Gust].
+Rek'Sai joue Blood Rush +Repeat sur Mech (Rek'Sai, Forbidding Waste), Mech (Rek'Sai, Forbidding Waste) [coût 2].
+Mech gagne Assault 2.
+Mech gagne Assault 2.
+Dégâts : attaque 9, défense 16.
+Mech (Rek'Sai) meurt.
+The Empyrean (Diana) meurt.
+Diana gagne le combat à Forbidding Waste.
+Rek'Sai déplace Undertitan, Hunting Dog vers Forbidding Waste.
+Undertitan, Hunting Dog → Forbidding Waste.
+-- Affrontement à Forbidding Waste.
+-- Combat à Forbidding Waste : Rek'Sai attaque.
+Diana joue Ride the Wind sur The Empyrean (Diana, Forbidding Waste), Ripper's Bay [coût 2+1P].
+Diana épuise sa légende (1 énergie).
+The Empyrean → Ripper's Bay.
+Rek'Sai gagne le combat à Forbidding Waste.
+Rek'Sai prend le contrôle de Forbidding Waste.
+Rek'Sai conquiert : 3-3.
+Déclencheur de Void Burrower (Rek'Sai).
+Rek'Sai révèle Lingering Animus, Carrion Dredger.
+-- Affrontement à Ripper's Bay.
+Diana prend le contrôle de Ripper's Bay.
+Diana conquiert : 4-3.
+===== Tour 12 : Diana (4-3) =====
+Diana tient Ripper's Bay : 5-3.
+Diana pioche [Fizz, Trickster].
+   runes 11 | main : Moonfall, Baron Nashor, Tideturner, Mega-Mech, Maddened Marauder, Gust, Fizz, Trickster
+   plateau Diana : The Empyrean 8@A
+   plateau Rek'Sai : Undertitan 5@B*, Hunting Dog 3@B*, Mech 3@base, Undertitan 5@base*
+Diana joue Mega-Mech → Ripper's Bay [coût 7].
+Diana joue Fizz, Trickster → base de Diana [coût 3+1P].
+Déclencheur de Fizz, Trickster (Diana) sur Ride the Wind.
+Diana joue Ride the Wind (depuis la défausse) sur The Empyrean (Diana, Ripper's Bay), base de Diana [coût 0+1P].
+Diana joue Gust sur Hunting Dog (Rek'Sai, Forbidding Waste) [coût 1].
+Hunting Dog retourne en main.
+Diana déplace The Empyrean vers Forbidding Waste.
+The Empyrean → Forbidding Waste.
+-- Affrontement à Forbidding Waste.
+-- Combat à Forbidding Waste : Diana attaque.
+Dégâts : attaque 8, défense 3.
+Undertitan (Rek'Sai) meurt.
+Diana gagne le combat à Forbidding Waste.
+Diana prend le contrôle de Forbidding Waste.
+Diana conquiert : 6-3.
+Diana cache une carte à Forbidding Waste [Tideturner].
+===== Tour 13 : Rek'Sai (6-3) =====
+Rek'Sai pioche [Noxus Hopeful].
+   runes 9 | main : Noxus Hopeful, Carrion Dredger, Salvage, Hunting Dog, Noxus Hopeful
+   plateau Rek'Sai : Mech 3@base, Undertitan 5@base
+   plateau Diana : The Empyrean 8@B*, Mega-Mech 8@A*, Fizz, Trickster 3@base*
+Rek'Sai joue Hunting Dog → base de Rek'Sai [coût 3].
+Rek'Sai déplace Mech, Undertitan vers Forbidding Waste.
+Mech, Undertitan → Forbidding Waste.
+-- Affrontement à Forbidding Waste.
+-- Combat à Forbidding Waste : Rek'Sai attaque.
+Diana joue Tideturner (carte cachée) → Forbidding Waste [coût 0].
+Déclencheur de Tideturner (Diana) sur Mega-Mech (Diana, Ripper's Bay).
+Tideturner → Ripper's Bay.
+Mega-Mech → Forbidding Waste.
+Dégâts : attaque 8, défense 16.
+Mech (Rek'Sai) meurt.
+Undertitan (Rek'Sai) meurt.
+The Empyrean (Diana) meurt.
+Diana gagne le combat à Forbidding Waste.
+Rek'Sai joue Rek'Sai, Breacher (champion) → base de Rek'Sai +Accelerate [coût 4+1P].
+Rek'Sai déplace Rek'Sai, Breacher vers Ripper's Bay.
+Rek'Sai, Breacher → Ripper's Bay.
+-- Affrontement à Ripper's Bay.
+-- Combat à Ripper's Bay : Rek'Sai attaque.
+Dégâts : attaque 4, défense 2.
+Tideturner (Diana) meurt.
+Rek'Sai gagne le combat à Ripper's Bay.
+Rek'Sai prend le contrôle de Ripper's Bay.
+Rek'Sai conquiert : 6-4.
+Déclencheur de Void Burrower (Rek'Sai).
+Rek'Sai révèle Falling Star, Inferna.
+Rek'Sai joue Falling Star (depuis le bannissement) sur Fizz, Trickster (Diana, base de Diana), Mega-Mech (Diana, Forbidding Waste) [coût 2+2P].
+Fizz, Trickster (Diana) meurt.
+===== Tour 14 : Diana (6-4) =====
+Diana tient Forbidding Waste : 7-4.
+Diana pioche [Tideturner].
+   runes 10 | main : Moonfall, Baron Nashor, Maddened Marauder, Tideturner
+   plateau Diana : Mega-Mech 8@B
+   plateau Rek'Sai : Hunting Dog 3@base*, Rek'Sai, Breacher 3@A*
+Diana déplace Mega-Mech vers base de Diana.
+Diana perd le contrôle de Forbidding Waste.
+Diana joue Baron Nashor → base de Diana [coût 10+3P].
+Le Baron Pit apparaît.
+-- Affrontement à Baron Pit.
+Diana prend le contrôle de Baron Pit.
+Diana conquiert mais ne peut pas marquer le dernier point : pioche.
+Diana pioche [Retreat].
+Diana cache une carte à Baron Pit [Tideturner].
+===== Tour 15 : Rek'Sai (7-4) =====
+Rek'Sai tient Ripper's Bay : 7-5.
+Rek'Sai pioche [Bilgewater Tracker].
+   runes 8 | main : Noxus Hopeful, Carrion Dredger, Salvage, Noxus Hopeful, Bilgewater Tracker
+   plateau Rek'Sai : Hunting Dog 3@base, Rek'Sai, Breacher 3@A
+   plateau Diana : Mega-Mech 10@base*, Baron Nashor 12@Pit*
+Rek'Sai déplace Hunting Dog vers Forbidding Waste.
+Hunting Dog → Forbidding Waste.
+-- Affrontement à Forbidding Waste.
+Rek'Sai joue Salvage [coût 2+1P].
+Rek'Sai pioche [Hunting Dog].
+Rek'Sai prend le contrôle de Forbidding Waste.
+Rek'Sai conquiert : 7-6.
+Déclencheur de Void Burrower (Rek'Sai).
+Rek'Sai révèle Faithful Manufactor, Imperial Decree.
+Rek'Sai joue Imperial Decree (depuis le bannissement) [coût 5+2P].
+Diana joue Tideturner (carte cachée) → Baron Pit [coût 0].
+Déclencheur de Tideturner (Diana) sur Mega-Mech (Diana, base de Diana).
+Mega-Mech → Baron Pit.
+Rek'Sai déplace Rek'Sai, Breacher vers Baron Pit.
+Rek'Sai, Breacher → Baron Pit.
+Rek'Sai perd le contrôle de Ripper's Bay.
+-- Affrontement à Baron Pit.
+-- Combat à Baron Pit : Rek'Sai attaque.
+Dégâts : attaque 4, défense 22.
+Rek'Sai, Breacher (Rek'Sai) meurt.
+Déclencheur de Imperial Decree (Rek'Sai).
+Déclencheur de Imperial Decree (Rek'Sai).
+Mega-Mech (Diana) meurt.
+Diana gagne le combat à Baron Pit.
+===== Tour 16 : Diana (7-6) =====
+Diana tient Baron Pit : 8-6.
+*** Diana gagne (points) 8-6 ***
