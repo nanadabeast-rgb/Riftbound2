@@ -3,6 +3,7 @@ import re, sys, json, gzip, os
 from multiprocessing import Pool
 from riftbound import store
 from riftbound.engine import Game
+from riftbound.cards import CARDS
 from riftbound.value import value, W
 
 
@@ -80,8 +81,8 @@ def game(r):
     for p in (0, 1):
         f = F[p]; f['vues'] = sorted(cd[i].name for i in f['vues'] if g.own[i] == p and i != g.champ[p])
         f['win'] = int(g.winner == p); f['tours'] = g.turn; f['mull'] = len(f['rend'])
-        mine = [x for x, y in f['joue'].items() if y <= 4]         # joué dans ses deux premiers tours
-        f['depart'] = int(bool(mine)); f['pic'] = round(f['pic'], 3); f['seed'] = r['seed']
+        # main de départ (après mulligan) avec au moins une unité ou un équipement à 3 énergies ou moins
+        f['depart'] = int(any(CARDS[c].typ != 'S' and CARDS[c].E <= 3 for c in f['main1'])); f['pic'] = round(f['pic'], 3); f['seed'] = r['seed']
         f['ecart'] = g.pts[p] - g.pts[1 - p]
     return F
 
