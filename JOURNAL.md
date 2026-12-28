@@ -53,3 +53,20 @@
   Gutter Guardian donnait sa puissance sans Show Off.
 - Limite : les textes ont été traduits en code par la même personne qui a écrit les tests. Une mauvaise lecture d'une carte
   peut donc passer les deux. La relecture de 10 parties en phase 3 sert à cela.
+
+## Phase 2 – les joueurs
+- Joueur simple : règles fixes, avec mulligan et réglages propres à chaque deck, mesurés par simulation. Même effort pour les 8 decks.
+- Joueur avancé : pour chaque choix, il imagine plusieurs mondes compatibles avec ce qu'il a le droit de savoir, joue chaque coup
+  jusqu'à son prochain tour et juge la position. L'ordre réel des cartes n'a aucune influence (testé).
+- Contrôle : 92,2 % ± 3,3 contre le joueur simple (256 parties). 185 tests réussis.
+- Les réglages et le mulligan sont appris entre joueurs simples (le joueur avancé serait trop lent pour des centaines de milliers de parties).
+
+## Phase 3 – vérifications
+- 10 parties racontées dans `parties/relire/`. J'en ai relu trois en entier sans trouver d'erreur de règle ; votre relecture reste utile.
+- Comparaison avec les vrais matchs : 9 matchups sur 11 dans la marge d'erreur en deux manches gagnantes. Écarts : Vex–Fiora et Diana–Kai'Sa.
+
+## Phase 4 – choix
+- Joueurs gelés avant la série (commit « Fin de la phase 2 »), réglage mc:n=6,rep=2. Aucune partie d'apprentissage n'est comptée dans le rapport.
+- Deux manches gagnantes : champs de bataille tirés au sort sans remise, le perdant commence la manche suivante, side permis dès la 2e manche
+  (Tournament Rules 403, 406, 407). Le perdant choisit toujours de commencer, car c'est ce qui gagne le plus ici.
+- Side : plan calculé avec le joueur simple, gardé seulement s'il gagnait aussi dans 24 parties avec le joueur avancé.

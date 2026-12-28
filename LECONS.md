@@ -37,3 +37,13 @@ Ce que les réglages par deck ont appris (sens des changements) :
 | Encore une fois, sur 7 100 parties | 52,9 % ± 4,3 | oui, puis joueurs gelés |
 
 Contrôle : l'avancé bat le simple **87,9 % ± 4,0** (256 parties), alors que le simple est lui-même bien plus fort qu'au début.
+
+Contrôle final : **92,2 % ± 3,3** contre le joueur simple (256 parties).
+
+## Decks
+| Essai | Mesure | Gardé ? |
+|---|---|---|
+| Plans de side, joueurs simples | 50,1 → 54,2 % (66 000 parties) | – |
+| Les mêmes, joueurs avancés | 51,7 → 51,7 % (1 320 parties de chaque côté) : aucun gain | seulement les plans qui gagnent aussi ici |
+| Kai'Sa : 2 Temporal Breach → Ferrous Forerunner + Unchecked Power | 65,8 → 69,9 %, +4,1 ± 3,0 | oui |
+| Kai'Sa : Get Excited! + Bellows Breath → les deux mêmes cartes | 65,8 → 69,8 %, +4,0 ± 3,0 | oui, équivalent |
