@@ -18,20 +18,20 @@ SKIP = {'trigorder', 'showdown', 'spendbuff', 'mode'}
 class Search:
     keep = True
 
-    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1):
+    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1):
         self.seed = seed * 7919 + 17
         self.n = int(n); self.h = int(h); self.eps = eps; self.tie = tie; self.m = int(m)
         self.cap = int(cap); self.rep = int(rep); self.prior = prior
         self.pol = Simple(seed)
         self.W = V.load(wf) if wf else V.W       # wf=0 : poids écrits à la main
-        self.two = two
+        self.two = two; self.mt = mt      # mt=1 : mulligan donné par la table, sans simulation
         self.b = b                # part de l'évaluation prise dès le début du tour adverse
         self.x = x                # part de coups au hasard, seulement pour créer des parties d'apprentissage
         self.own = own; self.cnt = 0
         self.info = None          # détail de la dernière réflexion, pour relire les parties
 
     def __call__(self, g, p, kind, opts, it):
-        if kind in SKIP or g.safe is None or (kind == 'source' and len(opts) == 2):
+        if kind in SKIP or g.safe is None or (kind == 'source' and len(opts) == 2) or (self.mt and kind == 'mulligan'):
             return self.pol(g.view(p), p, kind, opts, it)
         base = self.pol(g.view(p), p, kind, opts, it)
         self.cnt += 1

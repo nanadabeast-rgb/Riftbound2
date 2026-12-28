@@ -1,20 +1,40 @@
 """Joueur simple : règles fixes, rapides. Sert aussi à dérouler les simulations du joueur avancé.
 N'utilise que des informations visibles par p (jamais la main adverse ni les pioches)."""
+import json, os
 from .cards import CARDS, HIDDEN
 
 # Seuils du joueur simple. Essayés un par un et au hasard (LECONS.md) : les changer ne rapporte rien de mesurable.
 BASE = dict(pt=6, vide=3, risque=0, perte=1.0, gain=1.0, rate=1.5, garde=1.0, sept=5, urgence=6,
             unite=3, uE=.5, uM=.3, reac=1.2, fd=2, mat=3.2, equip=3.5, leg=7, emp=4.5, cache=1.2, caches=.8,
             sE=.7, sP=.8, bf=2, lame=1.5, dev=0, focus=.6, react=.6, contre=2.2, fE=.12, fP=.2, defend=2, base=1,
-            mull=4.2, breche=1, pioche=1, reserve=1, main2=1, garder=1.5)
+            mull=4.2, breche=1, pioche=1, reserve=1, main2=1, garder=1.5, table=1, seuil=1.0)
+
+
+_F = os.path.join(os.path.dirname(__file__), '..', 'data', 'mulligan.json')
+MULL = json.load(open(_F)) if os.path.exists(_F) else {}      # deck -> premier (1/0) -> carte -> (effet de la garder, marge)
 
 
 class Seuils:
     def __init__(self, d=None):
-        self.__dict__.update(BASE); self.__dict__.update(d or {})
+        self.__dict__.update(BASE); self.c = {}
+        for k, v in (d or {}).items():             # « j:Carte » : envie de la jouer, « f: » pendant un affrontement, « h: » de la cacher
+            if ':' in k:
+                self.c[k] = v
+            else:
+                setattr(self, k, v)
 
 
 NAIF = Seuils()
+
+
+def charge(path):
+    """Réglages propres à chaque deck : écarts par rapport à BASE, mesurés par simulation (tools/regler.py)."""
+    if not os.path.exists(path):
+        return {}
+    return {d: Seuils({k: v + BASE.get(k, 0) for k, v in x.items()}) for d, x in json.load(open(path)).items()}
+
+
+PAR = charge(os.path.join(os.path.dirname(__file__), '..', 'data', 'reglages.json'))
 
 # Ce que fait chaque sort, pour un joueur pressé : (famille, force)
 FX = {
@@ -343,8 +363,8 @@ class Simple:
     """Joueur à règles fixes. eps : part de hasard (pour varier les simulations)."""
     fast = 1
 
-    def __init__(self, seed=0, eps=0.0, w=NAIF):
-        self.w = w
+    def __init__(self, seed=0, eps=0.0, w=None):
+        self.w = w or NAIF; self.fix = w is not None
         self.x = seed * 2654435761 + 12345 & 0xFFFFFFFF or 1
         self.eps = eps
 
@@ -353,6 +373,8 @@ class Simple:
         return x / 4294967296
 
     def __call__(self, g, p, kind, opts, it):
+        if not self.fix:
+            self.w = PAR.get(g.names[p], NAIF); self.fix = True
         g.par = self.w
         f = getattr(self, 'c_' + kind, None)
         if f is None:
@@ -373,7 +395,8 @@ class Simple:
         if k == 'end':
             return 0
         if k == 'play':
-            return play_score(g, p, a, self.w)
+            r = play_score(g, p, a, self.w)
+            return r + self.w.c.get('j:' + g.cdef[a[1]].name, 0) if self.w.c and r > BAD else r
         if k == 'move':
             if a[1] < 2:
                 return BAD
@@ -393,7 +416,7 @@ class Simple:
             d = g.cdef[a[1]]
             if a[1] == g.champ[p]:
                 return -1
-            return self.w.cache + (self.w.caches if d.typ == 'S' else 0) if sum(g.rdy[p]) + sum(g.exh[p]) > 2 else -1
+            return self.w.cache + self.w.c.get('h:' + d.name, 0) + (self.w.caches if d.typ == 'S' else 0) if sum(g.rdy[p]) + sum(g.exh[p]) > 2 else -1
         return 0
 
     halt = -1             # simulations : tour pendant lequel on s'arrête après le coup étudié
@@ -421,7 +444,7 @@ class Simple:
                 sc.append(self.w.focus)
             elif a[0] == 'play':
                 d = g.cdef[a[1]]
-                sc.append(flip(g, p, d) - (0 if a[2] == 'fd' else self.w.fE * d.E + self.w.fP * d.P))
+                sc.append(flip(g, p, d) - (0 if a[2] == 'fd' else self.w.fE * d.E + self.w.fP * d.P) + self.w.c.get('f:' + d.name, 0))
             else:
                 x, y, hx, hy = combat(g, p)
                 sc.append(outcome(x + 2, y, hx + 2, hy, 1) - outcome(x, y, hx, hy, 1) if g.sd.atk == p and hx else BAD)
@@ -548,6 +571,11 @@ class Simple:
 
     def c_mulligan(self, g, p, opts, back):
         sc = []
+        T = MULL.get(g.names[p]) if self.w.table and g.names else None
+        if T:                                      # table mesurée par simulation (tools/mulligan.py)
+            T = T[str(int(g.first == p))]
+            sc = [0.0 if i is None else -self.w.seuil - T.get(g.cdef[i].name, (0, 9))[0] for i in opts]
+            return max(range(len(sc)), key=sc.__getitem__)
         if self.w.main2:
             return self.mull2(g, p, opts, back)
         for i in opts:

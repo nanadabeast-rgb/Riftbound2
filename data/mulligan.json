@@ -1,0 +1,1194 @@
+{
+"Azir": {
+"1": {
+"Arise!": [
+1.2,
+3.3
+],
+"B.F. Sword": [
+6.2,
+3.4
+],
+"Back Off": [
+3.2,
+4.0
+],
+"Battle Preparations": [
+1.5,
+3.9
+],
+"Brutalizer": [
+-2.0,
+3.3
+],
+"Deathgrip": [
+-4.1,
+4.0
+],
+"Defy": [
+-0.9,
+3.4
+],
+"Discipline": [
+-0.2,
+3.4
+],
+"Doran's Shield": [
+3.3,
+3.3
+],
+"Eye of the Herald": [
+4.3,
+3.4
+],
+"Guards!": [
+2.0,
+3.4
+],
+"Hand Hammer": [
+-1.3,
+4.0
+],
+"Hidden Blade": [
+-5.4,
+3.4
+],
+"Soul Sword": [
+2.8,
+3.4
+],
+"Vi, Peacekeeper": [
+0.5,
+5.5
+]
+},
+"0": {
+"Arise!": [
+1.4,
+2.5
+],
+"B.F. Sword": [
+3.3,
+2.5
+],
+"Back Off": [
+1.5,
+2.9
+],
+"Battle Preparations": [
+-0.5,
+3.0
+],
+"Brutalizer": [
+0.9,
+2.5
+],
+"Deathgrip": [
+1.2,
+2.9
+],
+"Defy": [
+-2.1,
+2.6
+],
+"Discipline": [
+0.7,
+2.5
+],
+"Doran's Shield": [
+1.2,
+2.6
+],
+"Eye of the Herald": [
+-0.7,
+2.5
+],
+"Guards!": [
+-3.3,
+2.5
+],
+"Hand Hammer": [
+1.2,
+3.0
+],
+"Hidden Blade": [
+-2.7,
+2.5
+],
+"Soul Sword": [
+0.5,
+2.5
+],
+"Vi, Peacekeeper": [
+4.7,
+4.0
+]
+}
+},
+"Diana": {
+"1": {
+"Abandon": [
+-2.5,
+6.1
+],
+"Baron Nashor": [
+4.4,
+4.6
+],
+"Bedeviling Stranger": [
+1.9,
+3.9
+],
+"Fizz, Trickster": [
+-2.4,
+5.9
+],
+"Gust": [
+5.4,
+3.9
+],
+"Maddened Marauder": [
+5.8,
+4.5
+],
+"Mega-Mech": [
+6.8,
+4.6
+],
+"Moonfall": [
+0.2,
+6.0
+],
+"Retreat": [
+-5.6,
+3.9
+],
+"Ride the Wind": [
+-1.6,
+3.8
+],
+"Soulgorger": [
+3.0,
+3.7
+],
+"Star-Crossed": [
+-0.3,
+6.1
+],
+"Stupefy": [
+-1.1,
+3.8
+],
+"Temporal Breach": [
+-11.5,
+3.8
+],
+"The Empyrean": [
+5.0,
+3.8
+],
+"Tideturner": [
+1.6,
+3.9
+],
+"Traveling Merchant": [
+2.4,
+4.6
+]
+},
+"0": {
+"Abandon": [
+1.3,
+5.4
+],
+"Baron Nashor": [
+5.6,
+4.0
+],
+"Bedeviling Stranger": [
+0.8,
+3.4
+],
+"Fizz, Trickster": [
+-6.9,
+5.6
+],
+"Gust": [
+2.4,
+3.5
+],
+"Maddened Marauder": [
+2.4,
+4.1
+],
+"Mega-Mech": [
+3.9,
+4.1
+],
+"Moonfall": [
+-2.4,
+5.4
+],
+"Retreat": [
+-4.4,
+3.4
+],
+"Ride the Wind": [
+-6.9,
+3.5
+],
+"Soulgorger": [
+-0.8,
+3.4
+],
+"Star-Crossed": [
+-7.0,
+5.5
+],
+"Stupefy": [
+1.0,
+3.3
+],
+"Temporal Breach": [
+-9.5,
+3.4
+],
+"The Empyrean": [
+3.1,
+3.4
+],
+"Tideturner": [
+0.2,
+3.4
+],
+"Traveling Merchant": [
+2.5,
+4.1
+]
+}
+},
+"Draven": {
+"1": {
+"Bedeviling Stranger": [
+7.8,
+4.5
+],
+"Edge of Night": [
+-2.7,
+4.5
+],
+"Evelynn, Entrancing": [
+6.5,
+3.9
+],
+"Ferrous Forerunner": [
+4.9,
+4.6
+],
+"Gust": [
+4.3,
+6.0
+],
+"Kai'Sa, Survivor": [
+3.6,
+3.8
+],
+"Kha'Zix, Mutating Horror": [
+1.8,
+6.1
+],
+"Long Sword": [
+-5.6,
+4.6
+],
+"Noxus Hopeful": [
+-2.0,
+3.9
+],
+"Pyke, Dockside Butcher": [
+-4.8,
+6.0
+],
+"Pyke, Returned": [
+1.6,
+6.2
+],
+"Rebuke": [
+1.9,
+3.7
+],
+"Reckless Innovator": [
+-1.2,
+4.6
+],
+"Rek'Sai, Breacher": [
+-6.0,
+6.2
+],
+"Rengar, Pouncing": [
+-2.5,
+6.4
+],
+"Spinning Axe": [
+-6.9,
+3.8
+],
+"Switcheroo": [
+-2.4,
+4.5
+],
+"Tideturner": [
+5.9,
+3.9
+],
+"Vex, Apathetic": [
+4.2,
+3.9
+]
+},
+"0": {
+"Bedeviling Stranger": [
+2.0,
+4.7
+],
+"Edge of Night": [
+-4.3,
+4.6
+],
+"Evelynn, Entrancing": [
+4.7,
+3.9
+],
+"Ferrous Forerunner": [
+3.1,
+4.8
+],
+"Gust": [
+-3.3,
+6.1
+],
+"Kai'Sa, Survivor": [
+-1.5,
+3.9
+],
+"Kha'Zix, Mutating Horror": [
+-5.1,
+6.3
+],
+"Long Sword": [
+1.0,
+4.7
+],
+"Noxus Hopeful": [
+-3.0,
+3.9
+],
+"Pyke, Dockside Butcher": [
+7.9,
+6.1
+],
+"Pyke, Returned": [
+0.2,
+6.4
+],
+"Rebuke": [
+-0.4,
+3.9
+],
+"Reckless Innovator": [
+6.4,
+4.6
+],
+"Rek'Sai, Breacher": [
+-4.3,
+6.3
+],
+"Rengar, Pouncing": [
+1.7,
+6.4
+],
+"Spinning Axe": [
+-3.3,
+3.9
+],
+"Switcheroo": [
+-0.8,
+4.7
+],
+"Tideturner": [
+-2.9,
+4.0
+],
+"Vex, Apathetic": [
+-0.1,
+4.0
+]
+}
+},
+"Fiora": {
+"1": {
+"Akshan, Mischievous": [
+-16.1,
+5.6
+],
+"Call to Glory": [
+-0.7,
+4.2
+],
+"Doran's Blade": [
+-1.6,
+5.6
+],
+"Elder Dragon": [
+5.2,
+4.3
+],
+"First Mate": [
+-6.3,
+4.3
+],
+"Kayle, Justified": [
+-1.8,
+3.6
+],
+"Mordekaiser, Dominating": [
+4.2,
+4.2
+],
+"Pillaged Armory": [
+-1.6,
+3.5
+],
+"Pit Rookie": [
+2.4,
+4.2
+],
+"Poppy, Paragon": [
+0.7,
+5.7
+],
+"Portable Portal": [
+-8.9,
+5.5
+],
+"Punch First": [
+-0.6,
+3.5
+],
+"Rampage": [
+-0.9,
+5.6
+],
+"Repulse": [
+3.2,
+5.7
+],
+"Rift Herald": [
+2.7,
+3.6
+],
+"Riposte": [
+-1.9,
+4.2
+],
+"Sacrifice": [
+-1.9,
+3.6
+],
+"Shepherd's Heirloom": [
+3.3,
+3.5
+],
+"Trifarian Captain": [
+-0.1,
+3.5
+]
+},
+"0": {
+"Akshan, Mischievous": [
+-19.1,
+6.1
+],
+"Call to Glory": [
+2.9,
+4.7
+],
+"Doran's Blade": [
+-6.3,
+6.2
+],
+"Elder Dragon": [
+9.4,
+4.6
+],
+"First Mate": [
+-1.9,
+4.6
+],
+"Kayle, Justified": [
+5.6,
+3.8
+],
+"Mordekaiser, Dominating": [
+3.9,
+4.7
+],
+"Pillaged Armory": [
+-2.7,
+4.0
+],
+"Pit Rookie": [
+-3.4,
+4.6
+],
+"Poppy, Paragon": [
+2.3,
+6.1
+],
+"Portable Portal": [
+-8.6,
+6.1
+],
+"Punch First": [
+-3.7,
+3.9
+],
+"Rampage": [
+-1.3,
+6.3
+],
+"Repulse": [
+-3.9,
+6.2
+],
+"Rift Herald": [
+-0.5,
+3.9
+],
+"Riposte": [
+-7.3,
+4.6
+],
+"Sacrifice": [
+-2.6,
+3.9
+],
+"Shepherd's Heirloom": [
+3.0,
+3.9
+],
+"Trifarian Captain": [
+-0.1,
+3.9
+]
+}
+},
+"Kai'Sa": {
+"1": {
+"Bellows Breath": [
+-2.5,
+5.5
+],
+"Bilgewater Tracker": [
+2.0,
+3.5
+],
+"Falling Star": [
+-3.0,
+3.5
+],
+"Get Excited!": [
+-3.9,
+5.7
+],
+"Hextech Ray": [
+3.1,
+3.6
+],
+"Lecturing Yordle": [
+-0.6,
+3.5
+],
+"Noxus Hopeful": [
+-1.4,
+4.1
+],
+"Piltovan Guidebot": [
+1.3,
+4.2
+],
+"Plundering Poro": [
+4.6,
+3.5
+],
+"Sky Splitter": [
+0.7,
+3.5
+],
+"Smoke Screen": [
+-1.1,
+5.4
+],
+"Stupefy": [
+-1.8,
+3.5
+],
+"Temporal Breach": [
+-11.8,
+3.4
+],
+"The Empyrean": [
+3.0,
+3.4
+],
+"Thousand-Tailed Watcher": [
+2.3,
+3.4
+],
+"Time Warp": [
+-2.1,
+4.1
+]
+},
+"0": {
+"Bellows Breath": [
+0.6,
+6.1
+],
+"Bilgewater Tracker": [
+1.6,
+3.8
+],
+"Falling Star": [
+-6.7,
+3.9
+],
+"Get Excited!": [
+-1.9,
+6.1
+],
+"Hextech Ray": [
+1.2,
+3.8
+],
+"Lecturing Yordle": [
+3.0,
+3.8
+],
+"Noxus Hopeful": [
+7.7,
+4.8
+],
+"Piltovan Guidebot": [
+-4.7,
+4.7
+],
+"Plundering Poro": [
+0.5,
+4.0
+],
+"Sky Splitter": [
+3.1,
+3.8
+],
+"Smoke Screen": [
+-9.4,
+6.3
+],
+"Stupefy": [
+0.5,
+3.8
+],
+"Temporal Breach": [
+-11.9,
+3.9
+],
+"The Empyrean": [
+1.5,
+3.9
+],
+"Thousand-Tailed Watcher": [
+-0.7,
+3.9
+],
+"Time Warp": [
+-5.5,
+4.8
+]
+}
+},
+"Kennen": {
+"1": {
+"Baron Nashor": [
+1.1,
+4.0
+],
+"Bedeviling Stranger": [
+-1.9,
+6.3
+],
+"Carrion Dredger": [
+0.3,
+4.0
+],
+"Edge of Night": [
+-7.7,
+4.6
+],
+"Gust": [
+0.9,
+6.3
+],
+"Hunting Dog": [
+6.5,
+3.9
+],
+"Illaoi, Prophet of the Great Kraken": [
+6.0,
+3.9
+],
+"Lightning Rush": [
+0.6,
+3.9
+],
+"Rebuke": [
+-3.9,
+4.6
+],
+"Ride the Wind": [
+-6.1,
+4.7
+],
+"Soulgorger": [
+-2.5,
+6.4
+],
+"Switcheroo": [
+0.6,
+4.7
+],
+"The Harrowing": [
+-4.4,
+4.0
+],
+"Tideturner": [
+-1.7,
+4.0
+],
+"Traveling Merchant": [
+1.6,
+4.0
+],
+"Up from the Deep": [
+0.0,
+4.0
+],
+"Vex, Apathetic": [
+5.3,
+6.1
+]
+},
+"0": {
+"Baron Nashor": [
+5.3,
+3.9
+],
+"Bedeviling Stranger": [
+-7.7,
+6.1
+],
+"Carrion Dredger": [
+0.8,
+3.9
+],
+"Edge of Night": [
+-9.3,
+4.6
+],
+"Gust": [
+4.3,
+6.0
+],
+"Hunting Dog": [
+-0.7,
+3.8
+],
+"Illaoi, Prophet of the Great Kraken": [
+9.1,
+3.9
+],
+"Lightning Rush": [
+2.2,
+3.9
+],
+"Rebuke": [
+-7.7,
+4.5
+],
+"Ride the Wind": [
+-4.7,
+4.8
+],
+"Soulgorger": [
+-3.2,
+6.3
+],
+"Switcheroo": [
+0.7,
+4.6
+],
+"The Harrowing": [
+-5.8,
+3.9
+],
+"Tideturner": [
+-2.7,
+4.0
+],
+"Traveling Merchant": [
+-2.8,
+3.9
+],
+"Up from the Deep": [
+2.2,
+3.9
+],
+"Vex, Apathetic": [
+4.9,
+6.1
+]
+}
+},
+"Rek'Sai": {
+"1": {
+"Bilgewater Tracker": [
+-1.0,
+4.0
+],
+"Blood Rush": [
+1.0,
+6.4
+],
+"Carrion Dredger": [
+2.9,
+4.0
+],
+"Cleave": [
+-0.4,
+4.0
+],
+"Concert Poster": [
+4.8,
+4.0
+],
+"Cull the Weak": [
+6.0,
+4.1
+],
+"Faithful Manufactor": [
+6.3,
+6.4
+],
+"Falling Star": [
+4.6,
+4.1
+],
+"Ferrous Forerunner": [
+10.0,
+6.2
+],
+"Hidden Blade": [
+-16.3,
+6.3
+],
+"Hunting Dog": [
+3.8,
+4.0
+],
+"Imperial Decree": [
+-5.4,
+4.8
+],
+"Inferna": [
+-2.1,
+4.0
+],
+"Lingering Animus": [
+-0.8,
+6.3
+],
+"Mischievous Marai": [
+-2.1,
+6.4
+],
+"Noxus Hopeful": [
+4.6,
+4.0
+],
+"Salvage": [
+-0.2,
+6.4
+],
+"Undertitan": [
+-0.9,
+4.0
+]
+},
+"0": {
+"Bilgewater Tracker": [
+2.3,
+3.9
+],
+"Blood Rush": [
+1.5,
+6.1
+],
+"Carrion Dredger": [
+-3.9,
+3.9
+],
+"Cleave": [
+-0.8,
+3.8
+],
+"Concert Poster": [
+-1.5,
+3.9
+],
+"Cull the Weak": [
+1.4,
+3.9
+],
+"Faithful Manufactor": [
+2.4,
+6.0
+],
+"Falling Star": [
+5.9,
+3.9
+],
+"Ferrous Forerunner": [
+9.0,
+6.3
+],
+"Hidden Blade": [
+-12.1,
+6.1
+],
+"Hunting Dog": [
+5.2,
+4.0
+],
+"Imperial Decree": [
+-2.4,
+4.7
+],
+"Inferna": [
+-2.4,
+3.9
+],
+"Lingering Animus": [
+-1.6,
+6.1
+],
+"Mischievous Marai": [
+-0.4,
+6.3
+],
+"Noxus Hopeful": [
+2.4,
+3.9
+],
+"Salvage": [
+0.1,
+6.1
+],
+"Undertitan": [
+4.9,
+3.9
+]
+}
+},
+"Vex": {
+"1": {
+"An Offer You Can't Refuse": [
+-8.0,
+5.6
+],
+"Astral Heron": [
+1.4,
+3.7
+],
+"Battle Preparations": [
+-0.2,
+4.3
+],
+"Bedeviling Stranger": [
+2.6,
+3.6
+],
+"Boots of Swiftness": [
+-2.8,
+4.4
+],
+"Charm": [
+-4.8,
+4.3
+],
+"Defy": [
+-3.6,
+4.4
+],
+"Edge of Night": [
+-7.0,
+4.1
+],
+"En Garde": [
+2.2,
+5.7
+],
+"Evelynn, Entrancing": [
+5.7,
+3.6
+],
+"Gust": [
+-2.8,
+5.8
+],
+"Gutter Guardian": [
+5.3,
+4.3
+],
+"Hunting Blind": [
+-6.0,
+3.6
+],
+"Janna, Savior": [
+-0.6,
+5.7
+],
+"Mutated Mouser": [
+5.5,
+5.8
+],
+"Pyke, Returned": [
+2.2,
+5.7
+],
+"Reckless Innovator": [
+3.2,
+4.3
+],
+"Star-Crossed": [
+-1.9,
+5.7
+],
+"Switcheroo": [
+-4.2,
+4.3
+],
+"The Good Stuff": [
+-3.0,
+4.3
+],
+"Tideturner": [
+3.3,
+5.6
+],
+"Vex, Apathetic": [
+8.5,
+5.8
+]
+},
+"0": {
+"An Offer You Can't Refuse": [
+-3.9,
+6.3
+],
+"Astral Heron": [
+1.2,
+4.0
+],
+"Battle Preparations": [
+-1.7,
+4.8
+],
+"Bedeviling Stranger": [
+2.6,
+3.9
+],
+"Boots of Swiftness": [
+3.4,
+4.7
+],
+"Charm": [
+-3.3,
+4.7
+],
+"Defy": [
+1.4,
+4.7
+],
+"Edge of Night": [
+-7.8,
+4.7
+],
+"En Garde": [
+-0.3,
+6.3
+],
+"Evelynn, Entrancing": [
+1.6,
+3.9
+],
+"Gust": [
+3.7,
+6.5
+],
+"Gutter Guardian": [
+3.9,
+4.8
+],
+"Hunting Blind": [
+-4.3,
+3.9
+],
+"Janna, Savior": [
+-2.4,
+6.5
+],
+"Mutated Mouser": [
+1.7,
+6.4
+],
+"Pyke, Returned": [
+7.0,
+6.3
+],
+"Reckless Innovator": [
+7.5,
+4.8
+],
+"Star-Crossed": [
+-5.1,
+6.5
+],
+"Switcheroo": [
+-0.5,
+4.7
+],
+"The Good Stuff": [
+0.2,
+4.7
+],
+"Tideturner": [
+-1.6,
+6.3
+],
+"Vex, Apathetic": [
+2.2,
+6.4
+]
+}
+}
+}
