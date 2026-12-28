@@ -1,0 +1,6 @@
+{"source": "Guides riftbound.gg (mise à jour 27 décembre 2026) : résultats de tournois des 30 derniers jours environ, toutes listes confondues",
+ "matchs": [
+  ["Kennen", "Vex", 59, 84], ["Kennen", "Kai'Sa", 39, 48], ["Kennen", "Rek'Sai", 40, 42],
+  ["Diana", "Kai'Sa", 32, 57], ["Diana", "Rek'Sai", 37, 55], ["Vex", "Rek'Sai", 43, 71], ["Vex", "Fiora", 43, 92],
+  ["Fiora", "Rek'Sai", 33, 79], ["Rek'Sai", "Kai'Sa", 29, 79], ["Draven", "Rek'Sai", 71, 24], ["Draven", "Fiora", 38, null]],
+ "global": {"Kennen": [52, 1059], "Diana": [54, 1365], "Vex": [53, 1754], "Fiora": [54, 1036], "Rek'Sai": [55, 1007], "Draven": [56, 262]}}

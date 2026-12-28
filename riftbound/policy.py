@@ -1,0 +1,598 @@
+"""Joueur simple : règles fixes, rapides. Sert aussi à dérouler les simulations du joueur avancé.
+N'utilise que des informations visibles par p (jamais la main adverse ni les pioches)."""
+from .cards import CARDS, HIDDEN
+
+# Seuils du joueur simple. Essayés un par un et au hasard (LECONS.md) : les changer ne rapporte rien de mesurable.
+BASE = dict(pt=6, vide=3, risque=0, perte=1.0, gain=1.0, rate=1.5, garde=1.0, sept=5, urgence=6,
+            unite=3, uE=.5, uM=.3, reac=1.2, fd=2, mat=3.2, equip=3.5, leg=7, emp=4.5, cache=1.2, caches=.8,
+            sE=.7, sP=.8, bf=2, lame=1.5, dev=0, focus=.6, react=.6, contre=2.2, fE=.12, fP=.2, defend=2, base=1,
+            mull=4.2)
+
+
+class Seuils:
+    def __init__(self, d=None):
+        self.__dict__.update(BASE); self.__dict__.update(d or {})
+
+
+NAIF = Seuils()
+
+# Ce que fait chaque sort, pour un joueur pressé : (famille, force)
+FX = {
+    'Abandon': ('counter', 0), 'Against the Odds': ('pump', 3), "An Offer You Can't Refuse": ('gear', 0),
+    'Arise!': ('dev', 5), 'Back Off': ('stun', 0), 'Battle Preparations': ('pump', 2), 'Bellows Breath': ('dmg', 1),
+    'Blood Rush': ('atk', 2), 'Brittle Steel': ('gear', 0), 'Call to Glory': ('pump', 3), 'Charm': ('shove', 0),
+    'Cleave': ('atk', 3), 'Cull the Weak': ('cull', 0), 'Deathgrip': ('grip', 0), 'Decree of Focus': ('pump', 4),
+    'Decree of Insight': ('weak', 5), 'Decree of Rage': ('dmg', 4), 'Decree of Strength': ('dev', 2),
+    'Decree of Unity': ('kill', 0), 'Defy': ('counter', 0), 'Discipline': ('pump', 2), 'Dredge Up': ('dev', 2),
+    'En Garde': ('pump', 1), 'Falling Star': ('dmg', 3), 'Flash': ('save', 0), 'Get Excited!': ('dmg', 3),
+    'Guards!': ('dev', 3), 'Gust': ('bounce', 0), 'Hextech Ray': ('dmg', 3), 'Hidden Blade': ('kill', 0),
+    'Hush': ('counter', 0), 'Imperial Decree': ('decree', 0), 'Lightning Rush': ('dev', 2.5), 'Moonfall': ('weak', 2),
+    'Not So Fast': ('counter', 0), 'Punch First': ('pump', 5), 'Rampage': ('fight', 0), 'Rebuke': ('bounce', 0),
+    'Repulse': ('counter', 0), 'Retreat': ('save', 0), 'Ride the Wind': ('ride', 0), 'Riposte': ('counter', 0),
+    'Sabotage': ('dev', 2), 'Sacrifice': ('sac', 0), 'Salvage': ('gear', 1), 'Sky Splitter': ('dmg', 5),
+    'Smite': ('dmg', 3), 'Smoke Screen': ('weak', 4), 'Star-Crossed': ('bounce', 0), 'Stupefy': ('weak', 1),
+    'Switcheroo': ('swap', 0), 'Temporal Breach': ('bounce', 0), 'The Harrowing': ('raise', 0), 'Time Warp': ('dev', 9),
+    'Twilight Shroud': ('pump', 1), 'Unchecked Power': ('sweep', 0), 'Up from the Deep': ('dev', 3)}
+BAD = -9.0
+
+
+def val(g, o):
+    """Valeur d'une unité ou d'un objet sur le plateau."""
+    d = o.d
+    if d.typ == 'U':
+        return max(0, g.mt(o)) + .5 + (0 if d.token else .15 * d.E)
+    return .5 + d.mb + (.3 * d.E if not d.token else 0)
+
+
+def power(g, o, r):
+    """Might d'une unité si elle attaquait (1) ou défendait (2)."""
+    m = max(0, g.mt(o))
+    if o.role:
+        return m
+    return m + (o.d.assault + o.ta if r == 1 else g.shield(o))
+
+
+def attack(g, p, dest, w=NAIF):
+    """Meilleur groupe d'attaque vers dest : (note, liste d'unités)."""
+    q = 1 - p; b = g.bf[dest]
+    mine = []
+    for o in g.objs.values():
+        if o.ctl == p and o.d.typ == 'U' and not o.ex and o.loc != dest and g.canmove(o):
+            if o.loc < 2:
+                mine.append(o)
+            elif dest in g.dests(o) and (g.bf[o.loc].scored >> p & 1):
+                mine.append(o)
+    foes = [o for o in g.objs.values() if o.loc == dest and o.ctl == q and o.d.typ == 'U']
+    if not mine:
+        return BAD, []
+    mine.sort(key=lambda o: (o.loc >= 2, -power(g, o, 1)))
+    pt = 0 if b.scored >> p & 1 else w.pt
+    if pt and g.pts[p] >= 7:
+        rest = [l for l in g.bfl() if l != dest and not g.bf[l].scored >> p & 1]
+        pt = 60 if not rest else (w.sept if len(rest) == 1 and len(mine) > 1 else 2)
+    if g.pts[1 - p] >= 6 and b.ctl == q:
+        pt += w.urgence
+    if not foes:
+        if b.ctl == p:
+            return BAD, []
+        # garder de quoi prendre l'autre champ : on envoie une seule unité, la plus forte
+        return w.vide + pt, mine[:1]
+    need = 0; back = 0; worth = 0
+    for o in foes:
+        x = power(g, o, 2)
+        need += max(1, x - o.dmg); worth += val(g, o)
+        if not o.stun:
+            back += x
+    # se méfier des runes libres adverses
+    marge = w.risque * min(3, sum(g.rdy[q])) if g.hand[q] else 0
+    s = []; tot = 0; hp = 0
+    for o in mine:
+        s.append(o); tot += 0 if o.stun else power(g, o, 1); hp += max(1, g.mt(o) - o.dmg)
+        if tot >= need + marge and hp > back + marge:
+            break
+    lost = 0; r = back
+    for o in sorted(s, key=lambda o: g.mt(o)):
+        h = max(1, g.mt(o) - o.dmg)
+        if r >= h:
+            r -= h; lost += val(g, o)
+    if tot >= need:
+        return (pt if hp > back else 0) + w.gain * worth - w.perte * lost - (w.rate if tot < need + marge else 0), s
+    # attaque perdante : seulement si on tue plus qu'on ne perd
+    k = 0; r = tot
+    for o in sorted(foes, key=lambda o: g.mt(o)):
+        h = max(1, power(g, o, 2) - o.dmg)
+        if r >= h:
+            r -= h; k += val(g, o)
+    return k - lost - w.garde * 1.5, s
+
+
+def combat(g, p):
+    """(ma force, sa force, mes PV, ses PV) dans le combat en cours."""
+    l = g.sd.loc; a = b = ha = hb = 0
+    for o in g.objs.values():
+        if o.loc == l and o.d.typ == 'U':
+            m = max(0, g.mt(o)); h = max(1, m - o.dmg)
+            if o.ctl == p:
+                a += 0 if o.stun else m; ha += h
+            else:
+                b += 0 if o.stun else m; hb += h
+    return a, b, ha, hb
+
+
+def outcome(a, b, ha, hb, atk):
+    """Note du combat pour moi. Un attaquant qui ne tue pas tout est repoussé."""
+    ik = a >= hb; dk = b >= ha
+    if not hb:
+        return 6
+    if not ha:
+        return -6
+    if ik and not dk:
+        return 6
+    if dk and not ik:
+        return -6
+    if ik and dk:
+        return -.5 if atk else .5
+    return -2 if atk else 3
+
+
+def tval(g, p, it, fam, k, o):
+    """Intérêt de viser l'objet o avec un effet de famille fam et de force k."""
+    foe = o.ctl != p; v = val(g, o); at = 1.5 if o.loc >= 2 else 0
+    if fam in ('kill', 'bounce'):
+        if fam == 'bounce':
+            v = v * .75 - (1 if o.d.token is False else 0) + (1.5 if o.d.token else 0)
+        else:
+            v -= 1.5 if it is not None and it.d.name == 'Hidden Blade' else 0
+        if not foe and o.d.typ == 'U':
+            doomed = any(c.fin and c.ctl != p and any(o.uid in t for t in c.tg) for c in g.chain)
+            return 3 - .2 * v if doomed else -v
+        return v + at if foe else -v
+    if fam == 'dmg':
+        if not foe:
+            return -v
+        h = max(1, g.mt(o) - o.dmg)
+        if g.nelder[p]:
+            h = 1
+        return v + at if h <= k else (.4 * k if g.sd and g.sd.combat and o.loc == g.sd.loc else .1 * k)
+    if fam == 'weak':
+        if not foe:
+            return -k
+        return min(k, max(0, g.mt(o))) * (1 if o.role else .1) + (v if o.dmg and g.mt(o) - k <= o.dmg else 0)
+    if fam == 'stun':
+        return (g.mt(o) + (2 if o.role else 0)) * (1 if foe else -1) if not o.stun else 0
+    if fam in ('pump', 'atk'):
+        return -k if foe else k * (1 if o.role and not (fam == 'atk' and o.role == 2) else .15) + .05 * g.mt(o)
+    if fam == 'gear':
+        return v if foe else -v
+    if fam == 'save':
+        return -v if foe else .1 * v
+    if fam == 'shove':
+        return g.mt(o) if foe else -1
+    return v if foe else -v
+
+
+def flip(g, p, d):
+    """Gain apporté par un sort ou une unité jouée maintenant dans le combat en cours."""
+    sd = g.sd; atk = sd.atk == p
+    a, b, ha, hb = combat(g, p); now = outcome(a, b, ha, hb, atk)
+    if not hb and not sd.combat:
+        now = 6 if atk else -6
+    best = now
+    foes = [o for o in g.objs.values() if o.loc == sd.loc and o.ctl != p and o.d.typ == 'U'
+            and not (o.unt or o.d.nochoose)]
+    if d.typ == 'U':
+        m = d.M + (d.assault if atk else d.shield)
+        return outcome(a + m, b, ha + m, hb, atk) - now
+    if d.typ == 'G':
+        return outcome(a + d.mb, b, ha + d.mb, hb, atk) - now if ha else 0
+    fam, k = FX[d.name]
+    if fam == 'pump' or (fam == 'atk' and atk):
+        if not ha:
+            return 0
+        best = outcome(a + k, b, ha + k, hb, atk)
+    elif fam in ('kill', 'bounce', 'dmg', 'weak', 'stun', 'decree'):
+        for o in foes:
+            m = max(0, g.mt(o)); h = max(1, m - o.dmg)
+            if fam == 'dmg':
+                if h > k:
+                    r = outcome(a, b, ha, hb - k, atk)
+                else:
+                    r = outcome(a, b - (0 if o.stun else m), ha, hb - h, atk) + .5
+            elif fam == 'weak':
+                r = outcome(a, b - (0 if o.stun else min(k, m)), ha, max(1, hb - k), atk)
+            elif fam == 'stun':
+                r = outcome(a, b - (0 if o.stun else m), ha, hb, atk)
+            elif d.name == 'Gust' and m > 3:
+                continue
+            else:
+                r = outcome(a, b - (0 if o.stun else m), ha, hb - h, atk) + .5
+            best = max(best, r)
+        if fam == 'decree' and a >= len(foes):
+            best = max(best, 5)
+    elif fam == 'swap' and foes and ha:
+        x = max(g.mt(o) for o in foes); y = min(g.mt(o) for o in g.units(sd.loc, p))
+        best = outcome(a + x - y, b - x + y, ha + x - y, max(1, hb - x + y), atk)
+    elif fam in ('ride', 'grip') and atk and ha:
+        best = now + .1
+    return best - now
+
+
+def play_score(g, p, a, w=NAIF):
+    """Note d'une carte jouable pendant ma phase principale."""
+    d = g.cdef[a[1]]; frm = a[2]; q = 1 - p
+    if d.typ == 'U':
+        s = w.unite + w.uE * d.E + w.uM * d.M
+        if d.reaction or d.ambush:
+            s -= w.reac
+        if frm == 'fd':
+            s -= w.fd
+        return s
+    if d.typ == 'G':
+        return w.mat + .3 * d.E if g.has_unit(p) or d.deploy else 1.5
+    fam, k = FX[d.name]; free = frm == 'fd'
+    cost = 0 if free else d.E * w.sE + d.P * w.sP
+    if fam == 'dev':
+        if d.name == 'Arise!':
+            k = 2.2 * sum(1 for o in g.objs.values() if o.ctl == p and o.d.equipment)
+            return k - 3
+        return w.dev + (k + .5 if frm != 'trash' else k - .5)
+    if fam == 'raise':
+        m = max([0] + [g.cdef[i].E + g.cdef[i].M for i in g.trash[p] if g.cdef[i].typ == 'U'])
+        return m * .8 - 5
+    if fam == 'sweep':
+        s = 0
+        for o in g.units():
+            if o.loc >= 2:
+                s += val(g, o) * (1 if o.ctl == q else -1)
+        return s - 5
+    if fam == 'cull':
+        x = [val(g, o) for o in g.units(ctl=q)]; y = [val(g, o) for o in g.units(ctl=p)]
+        return (min(x) - (min(y) if y else 0) - .5) if x else BAD
+    if fam in ('kill', 'bounce', 'dmg', 'gear'):
+        best = 0
+        for o in g.objs.values():
+            if o.ctl == q and not o.unt and not o.d.nochoose:
+                if fam == 'gear' and o.d.typ != 'G' or fam != 'gear' and o.d.typ != 'U':
+                    continue
+                if o.loc < 2 and d.name in ('Hextech Ray', 'Hidden Blade', 'Gust', 'Rebuke', 'Smite', 'Sky Splitter',
+                                            'Get Excited!'):
+                    continue
+                if d.name == 'Gust' and g.mt(o) > 3:
+                    continue
+                if fam == 'dmg' and max(1, g.mt(o) - o.dmg) > k and not g.nelder[p]:
+                    continue
+                v = val(g, o) * (.8 if fam == 'bounce' else 1) + (w.bf if o.loc >= 2 else 0) - .8 * g.defl(o)
+                best = max(best, v)
+        return best - cost - (w.lame if d.name == 'Hidden Blade' else 0) + (1.5 if k == 1 and fam == 'gear' else 0)
+    if fam == 'fight':
+        x = max([0] + [g.mt(o) for o in g.units(ctl=p)]); y = [val(g, o) for o in g.units(ctl=q) if g.mt(o) <= x]
+        return max(y) - cost if y else BAD
+    if fam == 'ride':
+        for l in g.bfl():
+            if not g.bf[l].scored >> p & 1 and not g.has(l, q) and g.bf[l].ctl != p:
+                return 5 if any(o.ex for o in g.units(ctl=p)) else BAD
+        return BAD
+    if fam == 'sac':
+        return BAD
+    return BAD        # tours de combat, contres : gardés pour les affrontements
+
+
+class Simple:
+    """Joueur à règles fixes. eps : part de hasard (pour varier les simulations)."""
+    fast = 1
+
+    def __init__(self, seed=0, eps=0.0, w=NAIF):
+        self.w = w
+        self.x = seed * 2654435761 + 12345 & 0xFFFFFFFF or 1
+        self.eps = eps
+
+    def rnd(self):
+        x = self.x; x ^= x << 13 & 0xFFFFFFFF; x ^= x >> 17; x ^= x << 5 & 0xFFFFFFFF; self.x = x
+        return x / 4294967296
+
+    def __call__(self, g, p, kind, opts, it):
+        f = getattr(self, 'c_' + kind, None)
+        if f is None:
+            return self.other(g, p, kind, opts, it)
+        r = f(g, p, opts, it)
+        return 0 if r is None else r
+
+    def best(self, sc):
+        """Indice de la meilleure note ; un peu de bruit pour les simulations."""
+        e = self.eps
+        if e:
+            sc = [s + (self.rnd() - .5) * 6 * e if s > BAD + 1 else s for s in sc]
+        return max(range(len(sc)), key=sc.__getitem__)
+
+    # -- phase principale
+    def score(self, g, p, a):
+        k = a[0]
+        if k == 'end':
+            return 0
+        if k == 'play':
+            return play_score(g, p, a, self.w)
+        if k == 'move':
+            if a[1] < 2:
+                return BAD
+            return attack(g, p, a[1], self.w)[0]
+        if k == 'equip':
+            e = g.objs[a[1]]
+            r = self.w.equip + e.d.mb - (1.5 if e.d.mb == 0 else 0)
+            if g.leg[p].name == 'Emperor of the Sands' and not g.lex[p]:
+                r -= 3
+            return r
+        if k == 'leg':
+            return self.w.leg if a[1] == 'azir' else 2 if a[1] == 'forge' else .5 if any(
+                o.ctl == p and not o.ex and o.d.typ == 'U' for o in g.objs.values()) else BAD
+        if k == 'emp':
+            return self.w.emp
+        if k == 'hide':
+            d = g.cdef[a[1]]
+            if a[1] == g.champ[p]:
+                return -1
+            return self.w.cache + (self.w.caches if d.typ == 'S' else 0) if sum(g.rdy[p]) + sum(g.exh[p]) > 2 else -1
+        return 0
+
+    def c_main(self, g, p, opts, it):
+        return self.best([self.score(g, p, a) for a in opts])
+
+    def c_mover(self, g, p, opts, it):
+        _, dest, os = it
+        if dest < 2:
+            return 0 if not os else len(opts) - 1
+        s = {o.uid for o in attack(g, p, dest, self.w)[1]}
+        for i, u in enumerate(opts):
+            if u in s:
+                return i
+        return len(opts) - 1
+
+    # -- affrontement
+    def c_focus(self, g, p, opts, it):
+        sc = []
+        for a in opts:
+            if a[0] == 'pass':
+                sc.append(self.w.focus)
+            elif a[0] == 'play':
+                d = g.cdef[a[1]]
+                sc.append(flip(g, p, d) - (0 if a[2] == 'fd' else self.w.fE * d.E + self.w.fP * d.P))
+            else:
+                x, y, hx, hy = combat(g, p)
+                sc.append(outcome(x + 2, y, hx + 2, hy, 1) - outcome(x, y, hx, hy, 1) if g.sd.atk == p and hx else BAD)
+        return self.best(sc)
+
+    def c_react(self, g, p, opts, it):
+        c = g.chain[-1]; n = len(opts) - 1
+        if c.ctl == p:
+            return n
+        sc = []
+        hurt = [g.objs[u] for t in c.tg for u in t if u in g.objs and g.objs[u].ctl == p and g.objs[u].d.typ == 'U']
+        threat = (sum(val(g, o) for o in hurt) if c.kind == 'card' or c.key in ('morde',) else 0) + (
+            c.d.E * .5 if c.kind == 'card' else 0)
+        fam0 = FX.get(c.d.name, ('', 0)) if c.kind == 'card' else ('', 0)
+        for a in opts:
+            if a[0] == 'pass':
+                sc.append(self.w.react); continue
+            if a[0] != 'play':
+                sc.append(BAD); continue
+            d = g.cdef[a[1]]; fam, k = FX.get(d.name, ('', 0))
+            if d.typ != 'S':
+                sc.append(BAD if a[2] != 'fd' else -1)
+            elif fam == 'counter':
+                sc.append(threat - self.w.contre if c.kind == 'card' else threat - 4)
+            elif fam == 'pump' and fam0[0] == 'dmg' and hurt and not hurt[0].d.token:
+                o = hurt[0]; h = g.mt(o) - o.dmg
+                sc.append(val(g, o) - 1.5 if h <= fam0[1] < h + k else BAD)
+            elif fam == 'pump' and d.name == 'Punch First':
+                sc.append(BAD)
+            elif d.name in ('Hidden Blade', 'Retreat', 'Sacrifice') and hurt and fam0[0] in ('kill', 'dmg', 'bounce'):
+                sc.append(2.5)
+            else:
+                sc.append(BAD)
+        return self.best(sc)
+
+    # -- choix secondaires
+    def c_target(self, g, p, opts, it):
+        n = it.d.name if it.kind == 'card' else it.key
+        k = len(it.tg) - 1
+        s = g.tslots(it)[k]
+        if s.k in 'sa':
+            f = [i for i, u in enumerate(opts) if any(c.uid == u and c.ctl != p for c in g.chain)]
+            return f[-1] if f else 0
+        if s.k == 't':
+            return max(range(len(opts)), key=lambda i: -1 if opts[i] is None else g.cdef[opts[i]].E + g.cdef[opts[i]].M)
+        if s.k == 'l':
+            return max(range(len(opts)), key=lambda i: len(g.units(opts[i], 1 - p)))
+        if s.k == 'd':
+            u = g.objs[it.tg[k - 1][0]]
+            return self.best([self.dest(g, p, u, l) for l in opts])
+        fam, v = FX.get(n, TF.get(n, ('kill', 0)))
+        if n == 'Get Excited!':
+            v = max([0] + [g.cdef[i].E for i in g.hand[p]])
+        cur = it.tg[k]; sc = []
+        for u in opts:
+            if u is None:
+                sc.append(0); continue
+            o = g.objs[u]
+            if n in OWN2 and k % 2 == 0 and n != 'Switcheroo':        # première cible alliée
+                sc.append((-val(g, o) if n in ('Star-Crossed', 'Deathgrip') else g.mt(o)) + (2 if o.role else 0))
+            elif n == 'Deathgrip':
+                sc.append(val(g, o))
+            elif n == 'Switcheroo':
+                if k == 0:
+                    sc.append(g.mt(o) if o.ctl != p else 0)
+                else:
+                    f = g.objs[it.tg[0][0]]
+                    sc.append(-g.mt(o) if o.ctl == p and f.ctl != p else g.mt(o) if o.ctl != p and f.ctl == p else -9)
+            elif n == 'Falling Star' and k == 1 and it.tg[0]:
+                f = it.tg[0][0]; h = g.mt(o) - o.dmg
+                sc.append((val(g, o) + 2 if 3 < h <= 6 else -1) if u == f else tval(g, p, it, fam, v, o))
+            elif n == 'Falling Star':
+                h = g.mt(o) - o.dmg
+                sc.append(val(g, o) * .9 if o.ctl != p and 3 < h <= 6 else tval(g, p, it, fam, v, o))
+            elif fam == 'own':
+                sc.append((g.mt(o) * .2 + v + (1 if o.loc >= 2 else 0)) * (1 if o.ctl == p else -1)
+                          + (1 if o.ex and n in ('mate', 'portal', 'arise2') else 0))
+            else:
+                sc.append(tval(g, p, it, fam, v, o))
+        return self.best(sc)
+
+    def dest(self, g, p, u, l):
+        """Où déplacer une unité (à moi ou à l'adversaire) par un effet."""
+        if u.ctl == p:
+            if l < 2:
+                return 0
+            f = [o for o in g.units(l, 1 - p)]
+            if g.bf[l].scored >> p & 1:
+                return -1
+            if not f:
+                return 6 if g.bf[l].ctl != p else 0
+            return 5 if g.mt(u) + u.d.assault >= sum(g.mt(o) for o in f) and len(f) == 1 else -4
+        if l < 2:
+            return 1
+        me = sum(g.mt(o) for o in g.units(l, p))
+        return 4 if me >= g.mt(u) else -3
+
+    def c_loc(self, g, p, opts, it):
+        d = it.d; sc = []
+        for l in opts:
+            if l < 2:
+                sc.append(self.w.base)
+                continue
+            f = sum(g.mt(o) for o in g.units(l, 1 - p)); m = sum(g.mt(o) for o in g.units(l, p))
+            if d.typ == 'G':
+                sc.append(2 + (1 if g.bf[l].ctl == p else 0) + (.5 if m else 0))
+            elif g.sd and l == g.sd.loc:
+                sc.append(5)
+            elif g.bf[l].ctl == p:
+                enemy = sum(g.mt(o) for o in g.units(ctl=1 - p) if o.loc < 2)
+                sc.append(self.w.defend if m < enemy + 2 else .9)
+            else:
+                sc.append(3 if not f else 0)
+        return self.best(sc)
+
+    def c_tokloc(self, g, p, opts, it):
+        e = sum(g.mt(o) for o in g.units(ctl=1 - p) if o.loc < 2)
+        return self.best([1 if l < 2 else 2 if sum(g.mt(o) for o in g.units(l, p)) < e + 2 else .8 for l in opts])
+
+    def c_mulligan(self, g, p, opts, back):
+        sc = []
+        for i in opts:
+            if i is None:
+                sc.append(self.w.mull)
+            else:
+                d = g.cdef[i]; sc.append(d.E + (1 if FX.get(d.name, ('',))[0] in ('counter',) else 0))
+        return max(range(len(sc)), key=sc.__getitem__)
+
+    def c_discard(self, g, p, opts, it):
+        n = sum(g.rdy[p]) + sum(g.exh[p])
+        ray = self.keepcost(g, p)
+
+        def s(i):
+            d = g.cdef[i]
+            if ray == 'graveyard' and (d.flow or d.typ == 'U' and d.E >= 6):
+                return 9 + d.E
+            return (d.E - n if d.E > n + 1 else 0) - .05 * d.E
+        if it is not None and getattr(it, 'd', None) is not None and it.d.name == 'Get Excited!':
+            return max(range(len(opts)), key=lambda i: g.cdef[opts[i]].E)
+        return max(range(len(opts)), key=lambda i: s(opts[i]))
+
+    def keepcost(self, g, p):
+        return 'graveyard' if g.leg[p].name in ('Heart of the Tempest', 'Scorn of the Moon') else ''
+
+    def c_predict(self, g, p, opts, it):
+        d = g.cdef[it[1]]; n = sum(g.rdy[p]) + sum(g.exh[p])
+        return int(d.E > n + 3 or (d.E <= 1 and d.typ == 'G' and n > 6))
+
+    def c_order(self, g, p, opts, it):
+        n = sum(g.rdy[p]) + sum(g.exh[p])
+        return max(range(len(opts)), key=lambda i: g.cdef[opts[i]].E if g.cdef[opts[i]].E <= n + 1 else -1)
+
+    def c_pick(self, g, p, opts, it):
+        n = sum(g.rdy[p]) + sum(g.exh[p])
+        return max(range(len(opts)), key=lambda i: -1 if opts[i] is None else
+                   g.cdef[opts[i]].E if g.cdef[opts[i]].E <= n + 1 else .5)
+
+    def c_snatch(self, g, p, opts, it):
+        return max(range(len(opts)), key=lambda i: g.cdef[opts[i]].E)
+
+    def c_cull(self, g, p, opts, it):
+        return min(range(len(opts)), key=lambda i: val(g, g.objs[opts[i]]) - (2 if g.objs[opts[i]].d.tr.get('die') else 0))
+
+    c_sacrifice = c_cull
+
+    def c_assign(self, g, p, opts, n):
+        def s(u):
+            o = g.objs[u]; h = g.lethal(o, p)
+            return val(g, o) if h <= n else -h
+        return max(range(len(opts)), key=lambda i: s(opts[i]))
+
+    def c_may(self, g, p, opts, it):
+        k = it.key
+        if k in ('hall',):
+            return 1 if g.lex[p] else 0
+        if k == 'guidebot':
+            o = g.objs.get(it.src); return int(o is not None and it.x > (o.d.M if o.base < 0 else o.base))
+        if k == 'guards2':
+            o = g.objs.get(it.x)
+            return int(o is not None and any(not g.bf[l].scored >> p & 1 and not g.has(l, 1 - p) and l != o.loc and
+                                             g.bf[l].ctl != p for l in g.bfl()))
+        if k == 'morde':
+            return int(any(o.ctl != p and not (o.unt or o.d.nochoose) for o in g.units()))
+        if k == 'kennen':
+            return int(any(o.ctl != p and g.mt(o) >= 2 for o in g.units()))
+        if k == 'tide':
+            m = g.objs.get(it.src)
+            if m is None:
+                return 0
+            if m.loc >= 2:
+                return int(any(o.loc < 2 and g.mt(o) > g.mt(m) for o in g.units(ctl=p)))
+            return 0
+        if k == 'goatherd':
+            return int(any(o.ctl != p and o.d.typ == 'G' and o.d.E <= 4 for o in g.objs.values()))
+        if k == 'weapon':
+            return int(any(o.ctl == p and o.d.equipment and not o.att for o in g.objs.values()))
+        if k in ('evelynn', 'blind'):
+            m = g.objs.get(it.src)
+            if m is None:
+                return 0
+            me = sum(g.mt(o) for o in g.units(m.loc, p))
+            return int(any(o.loc != m.loc and g.mt(o) <= me and not o.unt and not o.d.nochoose
+                           for o in g.units(ctl=1 - p)))
+        if k == 'monastery':
+            return int(sum(g.rdy[p]) + sum(g.exh[p]) < 8)
+        return 1
+
+    def c_accel(self, g, p, opts, it):
+        # utile seulement si l'unité peut encore attaquer ce tour-ci
+        if g.tp != p or g.sd or g.ph != 5:
+            return 0
+        return int(any(not g.bf[l].scored >> p & 1 and g.bf[l].ctl != p and
+                       sum(g.mt(o) for o in g.units(l, 1 - p)) < (it.d.M if not isinstance(it, tuple) else 2)
+                       for l in g.bfl()))
+
+    def other(self, g, p, kind, opts, it):
+        if kind in ('opt', 'repeat'):
+            return 1 if it.d.name != 'Pyke, Dockside Butcher' else self.c_accel(g, p, opts, it)
+        if kind == 'spendbuff':
+            return 0
+        if kind == 'mode':
+            return 0
+        if kind == 'source':
+            return 0
+        if kind == 'showoff':
+            return max(range(len(opts)), key=lambda i: -1 if opts[i] is None else opts[i][0])
+        if kind == 'showdown':
+            return 0
+        if kind == 'trigorder':
+            return 0
+        return 0
+
+
+OWN2 = ('Star-Crossed', 'Rampage', 'Riposte', 'Repulse', 'Ride the Wind', 'Deathgrip', 'Retreat')
+# capacités : famille d'effet pour le choix des cibles
+TF = {'kennen': ('stun', 0), 'vi': ('stun', 0), 'tracker': ('dmg', 1), 'marai': ('dmg', 2), 'elder': ('dmg', 99),
+      'bedevil': ('bounce', 0), 'marauder': ('shove', 0), 'janna': ('shove', 0), 'evelynn': ('shove', 0),
+      'blind': ('shove', 0), 'morde': ('kill', 0), 'akshan': ('gear', 0), 'goatherd': ('gear', 0),
+      'azir': ('own', 0), 'mate': ('own', 0), 'rookie': ('own', 0), 'armory': ('own', 0), 'portal': ('own', 0),
+      'quick': ('own', 0), 'equip': ('own', 0), 'weapon': ('own', 0), 'forge': ('own', 0), 'arise2': ('own', 0),
+      'fortified': ('own', 2), 'tide': ('own', 0)}

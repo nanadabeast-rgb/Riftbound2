@@ -21,6 +21,7 @@ def lists(j):
 def play(j):
     ag = [make(n, j['seed'] * 2 + k) for k, n in enumerate(j['ag'])]
     g = Game.new(lists(j), j['seed'], first=j['first'], bfs=j['bfs'], agents=ag)
+    g.keep = any(getattr(a, 'keep', False) for a in ag)
     g.run()
     return dict(j, w=g.winner, pts=g.pts, turns=g.turn, end=g.endreason, ch=[c[0] for c in g.choices],
                 n=[c[1] for c in g.choices])

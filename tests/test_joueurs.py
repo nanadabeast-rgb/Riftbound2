@@ -1,0 +1,121 @@
+"""Phase 2 : les joueurs. Rien de caché n'influence un choix ; situations à savoir jouer ; reprise."""
+import json, os, tempfile
+from tests.lab import *
+from riftbound import store
+from riftbound.agents import make
+from riftbound.search import Search
+from riftbound.value import value, feats, NAMES, W
+
+
+def test_rien_de_cache():
+    """Même situation visible, mais main adverse, pioches et runes changées en secret : même décision."""
+    for d in (('Vex', 'Fiora'), ('Diana', "Rek'Sai")):
+        n = [0, 0]
+
+        class Spy(Search):
+            def __call__(self, g, p, kind, opts, it):
+                k = self.cnt; r = Search.__call__(self, g, p, kind, opts, it)
+                if self.cnt > k and kind != 'mulligan' and g.safe.turn > 1:
+                    s = g.safe.clone(); s.determinize(p, 999 + self.cnt, g.kn)
+                    n[0] += any(a is not b for a, b in zip(s.cdef, g.safe.cdef))
+                    b = self.pol(g.view(p), p, kind, opts, it)
+                    x = self.think(g.safe, g.kn, p, kind, opts, b, list(g.since)); i = self.info
+                    y = self.think(s, g.kn, p, kind, opts, b, list(g.since))
+                    assert x == y and i == self.info, (kind, x, y)
+                    n[1] += 1
+                return r
+        g = Game.new([dict(DECKS[x], name=x) for x in d], 4, agents=[Spy(1, n=2, rep=1, m=1), Spy(2, n=2, rep=1, m=1)])
+        g.keep = True; g.run()
+        assert n[1] > 30 and n[0] > 20, n
+
+
+def test_vue_masquee():
+    """Le joueur simple ne reçoit que la vue : les cartes adverses y sont des cartes inconnues."""
+    seen = []
+
+    class A:
+        def __init__(self): self.s = make('simple', 1)
+        def __call__(self, g, p, k, o, it):
+            v = g.view(p); seen.append(all(v.cdef[i].name == '?' or g.kn[i] >> p & 1 for i in v.hand[1 - p] + v.deck[0] + v.deck[1]))
+            return self.s(g, p, k, o, it)
+    Game.new([DECKS['Vex'], DECKS['Azir']], 1, agents=[A(), A()]).run()
+    assert len(seen) > 50 and all(seen)
+
+
+def test_partie_reproductible():
+    j = store.job('Azir', 'Draven', 3, 0); j['ag'] = ['mc:n=2,rep=1,m=2', 'simple']
+    a, b = store.play(j), store.play(j); assert a == b
+    g, log = store.replay(json.loads(json.dumps(a))); assert g.winner == a['w'] and g.pts == a['pts'] and len(log) > 50
+
+
+def test_reprise():
+    f = tempfile.mktemp(); js = [store.job('Vex', 'Diana', s, s % 2) for s in range(4)]; ag = ['mc:n=1,rep=1,m=1', 'simple']
+    try:
+        assert store.run(js[:2], f, ag, 1) == 2
+        open(f, 'a').write('{"a": "Vex", coupé')
+        assert store.run(js, f, ag, 1) == 2 and len(store.load(f)) == 4 and store.run(js, f, ag, 1) == 0
+    finally:
+        os.remove(f)
+
+
+def test_poids():
+    assert set(W) >= {'tous', *DECKS} and all(len(w) == len(NAMES) for w in W.values())
+    L = Lab(); assert len(feats(L.g, 0)) == len(NAMES)
+    a = value(L.g, 0); L.g.pts = [6, 0]; b = value(L.g, 0); assert 0 < a < b < 1
+
+
+# ---------------------------------------------------------------- situations à savoir jouer
+def lab(**k):
+    """Laboratoire où le joueur 0 réfléchit vraiment ; l'adversaire joue simplement."""
+    L = Lab(**k); g = L.g; L.s = Search(5, n=16, rep=3); sm = make('simple', 3)
+    g.names = ['A', 'B']
+    g.agents = [L.s, sm]; g.keep = True; g.kn = [x for x in g.kn]
+    return L
+
+
+def turn(L, stop=None):
+    """Joue jusqu'à la fin du tour en cours et renvoie le récit."""
+    g = L.g; t = g.turn; n = len(L.log)
+    while not g.over and g.turn == t:
+        g.step()
+    return '\n'.join(L.log[n:])
+
+
+def test_gagner_maintenant():
+    """À 7 points, un champ déjà marqué ce tour : prendre l'autre champ gagne."""
+    L = lab(); g = L.g; g.pts = [7, 6]; L.put('Mega-Mech', 0, 2); g.bf[2].scored = 1; L.put('Recruit', 0)
+    L.hand('Pit Rookie'); turn(L); assert g.over and g.winner == 0
+
+
+def test_lame_sur_unite_condamnee():
+    """Hidden Blade cachée : l'adversaire va tuer notre unité, on la tue nous-mêmes pour piocher 2."""
+    L = lab(runes=1); g = L.g; me = L.put('Recruit', 0, 2); L.hide('Hidden Blade', 2); L.put('Mega-Mech', 1, 3)
+    L.put('Mega-Mech', 1); g.tp = 1; g.rdy = [[0] * 6, [3] * 6]
+    i = L.hand('Falling Star', 1); g.agents[1] = lambda *a: 0 if a[2] in ('target', 'source') else len(a[3]) - 1
+    a = next(a for a in g.acts(1) if a[0] == 'play')
+    g.agents[1] = lambda g_, p, k, o, it: (o.index(me.uid) if me.uid in o else o.index(None) if None in o else 0) if k == 'target' else (0 if k == 'source' else len(o) - 1)
+    g.do(1, a)
+    for _ in range(30):
+        g.step()
+        if not g.chain:
+            break
+    s = '\n'.join(L.log); assert 'A joue Hidden Blade (carte cachée) sur Recruit (A' in s, s[-900:]
+    assert len(g.hand[0]) == 2
+
+
+def test_pas_de_suicide():
+    """Ne pas attaquer une unité bien plus forte sans rien pour gagner."""
+    L = lab(runes=0); L.put('Recruit', 0); L.put('Mega-Mech', 1, 2); L.put('Mega-Mech', 1, 3); L.g.pts = [2, 2]
+    s = turn(L); assert 'déplace' not in s, s
+
+
+def test_empecher_la_victoire():
+    """L'adversaire est à 7 et tient un champ faible : il faut l'attaquer, pas l'autre champ vide."""
+    L = lab(runes=0); g = L.g; g.pts = [2, 7]; L.put('Mega-Mech', 0); L.put('Recruit', 1, 2)
+    turn(L); assert g.bf[2].ctl == 0
+
+
+if __name__ == '__main__':
+    for k, f in list(globals().items()):
+        if k.startswith('test_'):
+            f(); print('ok', k)

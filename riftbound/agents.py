@@ -1,6 +1,7 @@
 """Joueurs. Un joueur est une fonction (partie, numéro, type de choix, options, contexte) -> indice.
 Les joueurs qui réfléchissent reçoivent uniquement partie.view(p) ; voir Seer."""
 import random
+from .policy import Simple
 
 
 class RandomAgent:
@@ -24,8 +25,23 @@ class Seer:
         raise NotImplementedError
 
 
-KINDS = {'random': RandomAgent}
+class SimplePlayer(Seer):
+    """Le joueur simple, qui ne reçoit que la vue du joueur."""
+    def __init__(self, seed=0):
+        self.s = Simple(seed)
+
+    def choose(self, v, p, kind, opts, it):
+        return self.s(v, p, kind, opts, it)
+
+
+KINDS = {'random': RandomAgent, 'simple': SimplePlayer}
 
 
 def make(name, seed):
-    return KINDS[name](seed)
+    """« simple », « random », ou « mc », suivi éventuellement de réglages : « mc:n=12,h=1 »."""
+    k, _, o = name.partition(':')
+    if k == 'mc':
+        from .search import Search
+        return Search(seed, **{a: b if a == 'wf' else float(b) for a, b in
+                               (x.split('=') for x in o.split(',') if x)})
+    return KINDS[k](seed)

@@ -5,6 +5,7 @@ L'état est entièrement contenu dans Game (clonable) ; aucune décision n'est c
 dans la pile Python au début d'un step(), ce qui permet la sauvegarde et la recherche.
 Lieux : 0 = base du joueur 0, 1 = base du joueur 1, 2 et 3 = champs de bataille, 4 = Baron Pit.
 """
+import operator
 from .cards import CARDS, TOK, PIT, DECKS, DI, DOMS, FR, HIDDEN
 
 VICTORY = 8
@@ -219,14 +220,14 @@ class Game:
         for q in (0, 1):
             fd = [b.fd[0] for b in self.bf[2:] if b.fd and b.fd[1] == q and not kn[b.fd[0]] >> p & 1]
             ids = [i for i in self.hand[q] + self.deck[q] if not kn[i] >> p & 1]
-            ds = [self.cdef[i] for i in fd + ids]
+            ds = sorted([self.cdef[i] for i in fd + ids], key=DNAME)   # l'ordre réel ne doit rien influencer
             self.shuffle(ds)
             for i in fd:                          # une carte cachée a forcément le mot-clé Hidden
                 k = next(k for k, d in enumerate(ds) if d.hidden)
                 self.cdef[i] = ds.pop(k)
             for i, d in zip(ids, ds):
                 self.cdef[i] = d
-            self.shuffle(self.rdeck[q])
+            self.rdeck[q].sort(); self.shuffle(self.rdeck[q])
 
     # ------------------------------------------------------------------ hasard reproductible
     def rnd(self, n):
@@ -245,8 +246,10 @@ class Game:
         if n == 1:
             return opts[0]
         if self.script:
-            i, m = self.script.pop(0)
-            if m != n:
+            i, m = self.script.pop(0)[:2]
+            if i < 0:                 # choix secret de l'autre joueur : on le resimule
+                i = self.agents[p](self, p, kind, opts, it)
+            elif m != n:
                 raise Illegal('replay')
         else:
             i = self.agents[p](self, p, kind, opts, it)
@@ -255,7 +258,7 @@ class Game:
         if self.choices is not None:
             self.choices.append((i, n))
         if self.keep:
-            self.since.append((i, n))
+            self.since.append((i, n, p, kind))
         return opts[i]
 
     def yes(self, p, kind, it=None):
@@ -333,6 +336,8 @@ class Game:
 
     def uniq(self, ids):
         """Une seule option par carte identique."""
+        if len(ids) < 2:
+            return ids[:]
         seen = set(); out = []
         for i in ids:
             d = self.cdef[i]
@@ -1033,6 +1038,9 @@ class Game:
         if not it.eff and not self.timing(p, d, it.frm):
             return False
         if d.typ != 'S':
+            if d.E > 3 and it.frm != 'fd' and not it.mode and not self.disc[p] and d.name != 'Noxus Hopeful' \
+                    and self.pen[p] + sum(self.rdy[p]) + 2 < d.E:
+                return False
             ls = self.locs(it)
             for l in ls:
                 it.loc = l
@@ -1291,15 +1299,22 @@ class Game:
     # ------------------------------------------------------------------ actions possibles
     def acts(self, p):
         """Toutes les actions légales du joueur p (sans « passer »)."""
-        out = []; np = self.neutral(p); d = None
-        for i in self.uniq(self.hand[p]):
+        out = []; np = self.neutral(p); cd = self.cdef; h = self.hand[p]
+        c = self.champ[p]; f = [i for i in self.trash[p] if cd[i].flow]
+        if not np:               # hors de ma phase libre : seules certaines cartes ont le bon moment
+            if self.chain:
+                h = [i for i in h if cd[i].reaction or cd[i].ambush]
+                f = [i for i in f if cd[i].reaction or cd[i].ambush]
+            else:
+                h = [i for i in h if cd[i].action or cd[i].ambush]
+                f = [i for i in f if cd[i].action or cd[i].ambush]
+        for i in self.uniq(h):
             if self.playable(self.mk0(p, i, 'hand')):
                 out.append(('play', i, 'hand'))
-        c = self.champ[p]
         if c >= 0 and self.playable(self.mk0(p, c, 'champ')):
             out.append(('play', c, 'champ'))
-        for i in self.uniq(self.trash[p]):
-            if self.cdef[i].flow and self.playable(self.mk0(p, i, 'trash', 3)):
+        for i in self.uniq(f):
+            if self.playable(self.mk0(p, i, 'trash', 3)):
                 out.append(('play', i, 'trash'))
         for l in self.bfl():
             f = self.bf[l].fd
@@ -1568,7 +1583,10 @@ class Game:
 
     def priority(self):
         p = self.prio
-        acts = self.acts(p)
+        if self.choices is None and not self.script and self.chain[-1].ctl == p and getattr(self.agents[p], 'fast', 0):
+            acts = ()            # simulations : le joueur simple ne répond jamais à ses propres cartes
+        else:
+            acts = self.acts(p)
         a = self.ask(p, 'react', acts + [('pass',)]) if acts else ('pass',)
         if a[0] != 'pass':
             return self.do(p, a)
@@ -1812,6 +1830,9 @@ class Game:
         while not self.over:
             self.step()
         return self.winner
+
+
+DNAME = operator.attrgetter('name')
 
 
 def DECKS_NAME(d):
