@@ -15,6 +15,19 @@ from . import value as V
 SKIP = {'trigorder', 'showdown', 'spendbuff', 'mode'}
 
 
+def nom(g, p, a):
+    """Coup en abrégé : « jouer:Carte », « attaquer », « prendre » (champ libre), « finir », « passer »..."""
+    k = a[0]
+    if k in ('play', 'hide'):
+        fd = k == 'play' and len(a) > 2 and a[2] == 'fd'
+        return ('cacher:' if k == 'hide' else 'dévoiler:' if fd else 'jouer:') + g.cdef[a[1]].name
+    if k == 'move':
+        return 'reculer' if a[1] < 2 else 'attaquer' if g.has(a[1], 1 - p) else 'prendre' if g.bf[a[1]].ctl != p else 'renforcer'
+    if k == 'equip':
+        return 'équiper:' + g.objs[a[1]].d.name
+    return {'end': 'finir', 'pass': 'passer', 'leg': 'légende', 'emp': 'empower'}.get(k, k)
+
+
 class Search:
     keep = True
 
@@ -28,6 +41,7 @@ class Search:
         self.b = b                # part de l'évaluation prise dès le début du tour adverse
         self.x = x                # part de coups au hasard, seulement pour créer des parties d'apprentissage
         self.own = own; self.cnt = 0
+        self.err = []             # erreurs évitées, pour le rapport
         self.info = None          # détail de la dernière réflexion, pour relire les parties
 
     def __call__(self, g, p, kind, opts, it):
@@ -38,7 +52,13 @@ class Search:
         if self.x and self.pol.rnd() < self.x:
             return int(self.pol.rnd() * len(opts))
         since = [(-1, 0) if q != p and k == 'mulligan' else (i, n) for i, n, q, k in g.since]
-        return self.think(g.safe, g.kn, p, kind, opts, base, since)
+        r = self.think(g.safe, g.kn, p, kind, opts, base, since)
+        if r != base and self.info and kind in ('main', 'focus', 'react'):
+            # erreur évitée : ce que le joueur simple aurait fait, ce qui est joué, gain estimé (en points de victoire)
+            S = self.info[1]; d = round(100 * (S[r] - S[base]), 1)
+            if d >= 2:
+                self.err.append([g.turn, kind, nom(g, p, opts[base]), nom(g, p, opts[r]), d])
+        return r
 
     def think(self, safe, kn, p, kind, opts, base, since):
         N = len(opts); t0 = safe.turn

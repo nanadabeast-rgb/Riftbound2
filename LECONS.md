@@ -1,0 +1,37 @@
+# Leçons apprises en jouant
+
+Méthode : jouer une série, relire des parties perdues, corriger, puis faire jouer l'ancien joueur contre le nouveau.
+On garde la correction seulement si elle gagne plus. « ± » = marge d'erreur à 95 %. Un écart plus petit que la marge ne prouve rien.
+
+## Joueur simple (règles fixes)
+| Erreur vue dans les parties perdues | Correction | Mesure | Gardé ? |
+|---|---|---|---|
+| Azir empile ses équipements sur un défenseur alors que l'adversaire va marquer son dernier point | calculer le danger de défaite et reprendre un champ d'abord | +1,8 % ± 1,1 | oui |
+| Temporal Breach gaspillé sur une unité adverse au lieu de servir de coup double | viser les unités alliées à effet d'arrivée | Kai'Sa +5, Diana +3 | oui |
+| Runes laissées ouvertes sans aucune réaction en main ; deux équipements sur la même unité | dépenser ; répartir | dans le même essai | oui |
+| Garder une carte cachée puis l'utiliser pendant son propre tour, sans besoin | elle vaut plus pendant le tour adverse | 0,0 % ± 1,2 | oui (sans effet mesurable) |
+| Sacrifice joué trop tôt | règle spéciale | aucun gain | non |
+| Garder au mulligan des sorts de réponse chers | mulligan mesuré par simulation : 200 000 parties où les cartes sont rendues au hasard | **+6,2 % ± 0,9**, puis +1,1 % ± 0,7 avec plus de parties | oui |
+| Les mêmes réglages pour tous les decks | chaque réglage bouge au hasard dans 48 000 parties, on garde le sens qui gagne, deck par deck | **+5,6 % ± 0,6** puis +2,3 % ± 0,6 | oui |
+| Encore deux tours de réglage | – | 50,3 et 49,6 % ± 0,9 : plafond atteint | arrêté |
+
+Ce que les réglages par deck ont appris (sens des changements) :
+- **Draven, Kai'Sa, Rek'Sai, Fiora** : poser les nouvelles unités **à la base**, pas en renfort sur un champ déjà tenu. C'est la leçon la plus forte (+4 à +8 points par cran) : une unité à la base peut attaquer n'importe quel champ au tour suivant et n'est pas prise dans un combat perdu.
+- **Vex, Kennen, Draven** : jouer une unité vaut plus qu'on ne le pensait, surtout le champion (Vex Apathetic +4).
+- **Diana** : ne pas jeter Retreat, Ride the Wind et Gust dans un affrontement seulement parce que c'est possible (−3 points).
+- **Fiora** : garder Sacrifice et Punch First pour un combat qui change vraiment de camp.
+- **Tous** : pendant un affrontement, passer plus souvent. Un sort qui ne change pas le résultat du combat est un sort perdu.
+
+## Joueur avancé (simulations sans information cachée)
+| Essai | Mesure | Gardé ? |
+|---|---|---|
+| Juger la position avec des poids appris au lieu de poids écrits à la main | 62,5 % ± 6,8 | oui |
+| Regarder un tour de plus / aller jusqu'à la fin de la partie | 45,6 % ± 5,5 / 29,7 % ± 7,9 | non |
+| Se méfier davantage des petites différences (bruit) | 53,5 % ± 6,1 ; trop méfiant : 44,9 % ; pas du tout : 39,6 % ± 6,9 | réglage du milieu |
+| Azir finissait son tour sans attaquer un champ libre : la suite imaginée gâchait ses cartes | étudier chaque coup de deux façons, continuer le tour ou s'arrêter là : 52,6 % ± 5,0 | oui |
+| Nouveau joueur simple dans les simulations | 54,4 % ± 5,0 | oui |
+| Poids réappris avec ce joueur | 51,6 % ± 4,3 | oui |
+| Mulligan par la table plutôt que par simulation en début de partie | 50,3 % ± 5,0 : égal, mais plus rapide et facile à suivre pour vous | oui |
+| Trois fois plus de simulations par coup | 58,1 % ± 7,6 | utile, mais 5 fois plus lent |
+
+Contrôle : l'avancé bat le simple **87,9 % ± 4,0** (256 parties), alors que le simple est lui-même bien plus fort qu'au début.
