@@ -119,9 +119,9 @@ def main(src, out, md):
     w('</section><section id="reel"><h2>Comparaison avec les vrais tournois</h2>')
     rows = []; ok = 0
     for a, b, p, n in R['matchs']:
-        s = S['match'][f'{a}|{b}']['bo1']; mr = 98 / n ** .5 if n else None; k = abs(s[0] - p) <= ((mr or 12) ** 2 + s[1] ** 2) ** .5; ok += k
-        rows.append([f'{esc(a)} – {esc(b)}', f'{s[0]:.0f} %', f'{p} %' + (f' <span class="n">± {mr:.0f}</span>' if mr else ''), n or '?', 'proche' if k else 'écart'])
-    w(f'<p><span class="t">Résultats réels : guides de <a href="https://riftbound.gg/">riftbound.gg</a>, lus le 27 décembre 2026. {ok} matchups sur {len(rows)} sont dans la marge d\'erreur.</span></p>' + table(['matchup', 'simulé', 'réel', 'matchs réels', ''], rows) + T['reel'] + '</section>')
+        s1 = S['match'][f'{a}|{b}']['bo1']; s = S['match'][f'{a}|{b}']['bo3']; mr = 98 / n ** .5 if n else None; k = abs(s[0] - p) <= ((mr or 12) ** 2 + s[1] ** 2) ** .5; ok += k
+        rows.append([f'{esc(a)} – {esc(b)}', f'{s1[0]:.0f} %', f'{s[0]:.0f} %', f'{p} %' + (f' <span class="n">± {mr:.0f}</span>' if mr else ''), n or '?', 'proche' if k else 'écart'])
+    w(f'<p><span class="t">Résultats réels : guides de <a href="https://riftbound.gg/">riftbound.gg</a>, lus le 27 décembre 2026. Le verdict compare le réel avec la simulation en deux manches gagnantes. {ok} matchups sur {len(rows)} sont dans la marge d\'erreur ; cette marge est large, car il y a peu de matchs réels.</span></p>' + table(['matchup', '1 manche', '2 manches gagnantes', 'réel', 'matchs réels', 'verdict'], rows) + T['reel'] + '</section>')
     w(f'<section id="limites" class="alt"><h2>Limites et erreurs connues</h2>{T["limites"]}</section></body></html>')
     open(out, 'w', encoding='utf8').write(''.join(H))
     L = ['# Rapport : résumé', '', T['titre'], '', T['chapeau'], '', '| deck | 1 manche | 2 manches gagnantes | premier | second | pire matchup | mains sans début |', '|---|---|---|---|---|---|---|']
