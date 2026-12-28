@@ -58,9 +58,23 @@ def test_reprise():
         os.remove(f)
 
 
+def test_deux_manches():
+    """Deux manches gagnantes : side dès la 2e manche, champs jamais réutilisés, le perdant commence."""
+    side = {'Azir': {'Vex': [['Arise!', 'Charm'], ['Arise!', 'Salvage']]}}
+    for s in range(6):
+        j = dict(store.job('Azir', 'Vex', s, 0), bo=3, side=side, ag=['simple', 'simple'])
+        r = store.match(j); G = r['games']; assert max(r['score']) == 2 and len(G) == sum(r['score'])
+        for p in (0, 1):
+            assert len({g['bfs'][p] for g in G}) == len(G)
+        for x, y in zip(G, G[1:]):
+            assert y['first'] == 1 - x['w']
+    d = store.swap(DECKS['Azir'], side['Azir']['Vex'])
+    assert d['main']['Arise!'] == 1 and d['main']['Charm'] == 1 and sum(d['main'].values()) == sum(DECKS['Azir']['main'].values())
+
+
 def test_poids():
-    assert set(W) >= {'tous', *DECKS} and all(len(w) == len(NAMES) for w in W.values())
-    L = Lab(); assert len(feats(L.g, 0)) == len(NAMES)
+    assert set(W) >= {'tous', *DECKS} and all(len(w.g) == len(NAMES) for w in W.values())
+    L = Lab(runes=1); assert len(feats(L.g, 0)) == len(NAMES)
     a = value(L.g, 0); L.g.pts = [6, 0]; b = value(L.g, 0); assert 0 < a < b < 1
 
 

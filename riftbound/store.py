@@ -1,5 +1,5 @@
 """Séries de parties sauvegardées : une ligne JSON par partie finie, reprise automatique après un arrêt."""
-import json, os
+import json, os, random
 from multiprocessing import Pool
 from .engine import Game, DECKS
 from .agents import make
@@ -11,7 +11,7 @@ def job(a, b, seed, first, bfs=None, decks=None):
 
 
 def key(j):
-    return json.dumps([j['a'], j['b'], j['seed'], j['first'], j['bfs'], j['decks'], j.get('ag')], sort_keys=True)
+    return json.dumps([j['a'], j['b'], j['seed'], j['first'], j['bfs'], j['decks'], j.get('ag'), j.get('bo')], sort_keys=True)
 
 
 def lists(j):
@@ -25,6 +25,40 @@ def play(j):
     g.run()
     return dict(j, w=g.winner, pts=g.pts, turns=g.turn, end=g.endreason, ch=[c[0] for c in g.choices],
                 n=[c[1] for c in g.choices])
+
+
+def swap(deck, plan):
+    """Applique un plan de side [[sort, entre], ...] à une liste."""
+    m = dict(deck['main'])
+    for o, i in plan:
+        m[o] -= 1; m[i] = m.get(i, 0) + 1
+        if not m[o]:
+            del m[o]
+    return dict(deck, main=m)
+
+
+def match(j):
+    """Match en deux manches gagnantes : side après la 1re manche, champs de bataille tous différents,
+    le perdant de la manche précédente commence (Tournament Rules 403, 406, 407)."""
+    a, b, s = j['a'], j['b'], j['seed']; r = random.Random(s); base = lists(j)
+    order = [r.sample(d['battlefields'], 3) for d in base]
+    plan = [j['side'].get(a, {}).get(b, []), j['side'].get(b, {}).get(a, [])]
+    sided = [swap(base[0], plan[0]), swap(base[1], plan[1])]
+    w = [0, 0]; first = j['first']; games = []
+    for k in range(3):
+        g = play(dict(job(a, b, s * 3 + k, first, [order[0][k], order[1][k]], sided if k else base), ag=j['ag']))
+        for x in ('a', 'b', 'ag', 'decks'):
+            g.pop(x)
+        games.append(g)
+        if g['w'] >= 0:
+            w[g['w']] += 1; first = 1 - g['w']
+        if max(w) == 2:
+            break
+    return dict(j, w=0 if w[0] > w[1] else 1 if w[1] > w[0] else -1, score=w, games=games)
+
+
+def one(j):
+    return match(j) if j.get('bo') == 3 else play(j)
 
 
 def replay(r):
@@ -64,9 +98,9 @@ def run(jobs, path, agents, procs=4, progress=None):
                 progress(r)
         if procs == 1:
             for j in todo:
-                save(play(j))
+                save(one(j))
         elif todo:
             with Pool(procs) as po:
-                for r in po.imap_unordered(play, todo):
+                for r in po.imap_unordered(one, todo):
                     save(r)
     return len(todo)

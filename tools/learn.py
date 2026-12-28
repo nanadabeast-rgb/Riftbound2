@@ -1,12 +1,13 @@
-"""Apprend les poids de l'évaluation sur des parties jouées par le programme.
+"""Apprend les poids de l'évaluation sur des parties jouées par le programme (il faut numpy, pour cet outil seulement).
  python -m tools.learn jouer FICHIER joueurA joueurB parties [graine]   -> parties (reprise possible)
  python -m tools.learn apprendre SORTIE DEPART|- FICHIER...              -> poids (DEPART : poids de base)
-Une position par tour, au début de la phase principale ; réponse à prédire : qui a gagné."""
-import sys, json, itertools, math, random
+Une position par tour, au début de la phase principale ; réponse à prédire : qui a gagné.
+Une partie sur dix (graine multiple de 10) sert seulement à vérifier."""
+import sys, json, itertools, random
 from multiprocessing import Pool
 from riftbound import store
 from riftbound.engine import Game, DECKS
-from riftbound.value import feats, NAMES
+from riftbound.value import feats, cards, NAMES
 
 N = sorted(DECKS)
 
@@ -19,54 +20,64 @@ def jobs(n, s0):
 def positions(r):
     """Rejoue une partie et relève les positions."""
     g = Game.new(store.lists(r), r['seed'], first=r['first'], bfs=r['bfs'])
-    g.script = list(zip(r['ch'], r['n'])); out = []; t = 0
+    g.script = list(zip(r['ch'], r['n'])); out = []; t = 0; nm = (r['a'], r['b'])
     while not g.over:
         if g.turn > t and g.ph == 5 and not g.chain and not g.newtr and not g.sd:
-            t = g.turn; out.append(((r['a'], r['b'])[g.tp], (r['a'], r['b'])[1 - g.tp], [float(x) for x in feats(g, g.tp)], g.tp))
+            t = g.turn; p = g.tp; out.append((nm[p], [float(x) for x in feats(g, p)], cards(g, p), p))
         g.step()
-    return r['seed'], [(a, b, x, int(p == g.winner)) for a, b, x, p in out if g.winner >= 0]
+    return [(d, x, c, int(p == g.winner), r['seed'] % 10 == 0) for d, x, c, p in out if g.winner >= 0]
 
 
-def fit(X, Y, lam, w0=None):
+def fit(X, Y, lam, w0):
     """Régression logistique régularisée vers w0 (méthode de Newton)."""
     import numpy as np
-    X = np.array(X); Y = np.array(Y, float); w0 = np.zeros(X.shape[1]) if w0 is None else np.array(w0)
     w = w0.copy(); L = np.diag(lam)
-    for _ in range(12):
+    for _ in range(10):
         p = 1 / (1 + np.exp(-np.clip(X @ w, -30, 30)))
-        g = X.T @ (p - Y) + L @ (w - w0); H = (X * (p * (1 - p))[:, None]).T @ X + L
+        g = X.T @ (p - Y) + lam * (w - w0); H = (X * (p * (1 - p))[:, None]).T @ X + L
         w = w - np.linalg.solve(H, g)
     return w
 
 
 def loss(X, Y, w):
     import numpy as np
-    p = np.clip(1 / (1 + np.exp(-np.array(X) @ w)), .02, .98); Y = np.array(Y)
-    return float(-(Y * np.log(p) + (1 - Y) * np.log(1 - p)).mean()), float(((p > .5) == Y).mean())
+    p = np.clip(1 / (1 + np.exp(-X @ w)), .02, .98)
+    return round(float(-(Y * np.log(p) + (1 - Y) * np.log(1 - p)).mean()), 4), round(float(((p > .5) == Y).mean()), 4)
 
 
-def learn(out, prev, files):
+def one(a):
+    """Poids d'un deck, à partir des poids communs."""
+    import numpy as np
+    d, D, w, sd, prev, lc = a
+    keys = sorted({k for x in D for k in x[2]}); cnt = {k: sum(k in x[2] for x in D) for k in keys}
+    keys = [k for k in keys if cnt[k] >= 40]; ix = {k: i for i, k in enumerate(keys)}
+    X = np.zeros((len(D), len(NAMES) + len(keys)))
+    for i, x in enumerate(D):
+        X[i, :len(NAMES)] = x[1]
+        for k, v in x[2].items():
+            if k in ix:
+                X[i, len(NAMES) + ix[k]] = v
+    Y = np.array([x[3] for x in D], float); te = np.array([x[4] for x in D])
+    w0 = np.array([prev.get(n, 0.0) if prev else w[i] for i, n in enumerate(NAMES)] + [prev.get(k, 0.0) if prev else 0.0 for k in keys])
+    v = fit(X[~te], Y[~te], np.concatenate([150 * sd ** 2, np.full(len(keys), lc)]), w0)
+    return d, dict(zip(NAMES + keys, [round(float(z), 3) for z in v])), loss(X[te], Y[te], w0), loss(X[te], Y[te], v)
+
+
+def learn(out, prev, files, lc=12.0):
     import numpy as np
     prev = None if prev == '-' else json.load(open(prev))
-    pv = lambda k: None if prev is None else [prev[k].get(n, 0.0) for n in NAMES]
     rs = [r for f in files for r in store.load(f)]
     with Pool(4) as po:
-        D = po.map(positions, rs, 16)
-    tr = [x for s, d in D for x in d if s % 10]; te = [x for s, d in D for x in d if not s % 10]
-    sd = np.array([x[2] for x in tr]).std(0) + .05
-    lam = 20 * sd ** 2
-    w = fit([x[2] for x in tr], [x[3] for x in tr], lam, pv('tous'))
-    print(len(rs), 'parties,', len(tr), 'positions ; test : perte, justesse =', loss([x[2] for x in te], [x[3] for x in te], w))
-    res = {'tous': dict(zip(NAMES, [round(float(v), 4) for v in w]))}
-    tot = []
-    for d in N:                                      # poids propres à chaque deck, proches des poids communs
-        a = [x for x in tr if x[0] == d]; b = [x for x in te if x[0] == d]
-        v = fit([x[2] for x in a], [x[3] for x in a], 150 * sd ** 2, w if prev is None else w + np.array(pv(d)) - np.array(pv('tous')))
-        res[d] = dict(zip(NAMES, [round(float(z), 4) for z in v]))
-        tot.append((loss([x[2] for x in b], [x[3] for x in b], w)[0], loss([x[2] for x in b], [x[3] for x in b], v)[0]))
-    print('perte moyenne par deck : commun', round(sum(t[0] for t in tot) / 8, 4), 'propre', round(sum(t[1] for t in tot) / 8, 4))
+        D = [x for d in po.map(positions, rs, 16) for x in d]
+        X = np.array([x[1] for x in D]); Y = np.array([x[3] for x in D], float); te = np.array([x[4] for x in D])
+        sd = X.std(0) + .05
+        w0 = np.array([prev['tous'].get(n, 0.0) for n in NAMES]) if prev else np.zeros(len(NAMES))
+        w = fit(X[~te], Y[~te], 20 * sd ** 2, w0)
+        print(len(rs), 'parties,', len(D), 'positions ; test (perte, justesse) : poids communs', loss(X[te], Y[te], w))
+        res = {'tous': dict(zip(NAMES, [round(float(v), 3) for v in w]))}
+        for d, r, a, b in po.imap(one, [(d, [x for x in D if x[0] == d], w, sd, prev and prev.get(d), lc) for d in N]):
+            res[d] = r; print(f'  {d:8s} avant {a} après {b}')
     json.dump(res, open(out, 'w'), indent=0, ensure_ascii=False)
-    print(' '.join(f'{n}={x:.2f}' for n, x in zip(NAMES, w)))
 
 
 if __name__ == '__main__':

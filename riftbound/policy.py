@@ -6,7 +6,7 @@ from .cards import CARDS, HIDDEN
 BASE = dict(pt=6, vide=3, risque=0, perte=1.0, gain=1.0, rate=1.5, garde=1.0, sept=5, urgence=6,
             unite=3, uE=.5, uM=.3, reac=1.2, fd=2, mat=3.2, equip=3.5, leg=7, emp=4.5, cache=1.2, caches=.8,
             sE=.7, sP=.8, bf=2, lame=1.5, dev=0, focus=.6, react=.6, contre=2.2, fE=.12, fP=.2, defend=2, base=1,
-            mull=4.2)
+            mull=4.2, breche=1, pioche=1, reserve=1, main2=1, garder=1.5)
 
 
 class Seuils:
@@ -31,7 +31,7 @@ FX = {
     'Repulse': ('counter', 0), 'Retreat': ('save', 0), 'Ride the Wind': ('ride', 0), 'Riposte': ('counter', 0),
     'Sabotage': ('dev', 2), 'Sacrifice': ('sac', 0), 'Salvage': ('gear', 1), 'Sky Splitter': ('dmg', 5),
     'Smite': ('dmg', 3), 'Smoke Screen': ('weak', 4), 'Star-Crossed': ('bounce', 0), 'Stupefy': ('weak', 1),
-    'Switcheroo': ('swap', 0), 'Temporal Breach': ('bounce', 0), 'The Harrowing': ('raise', 0), 'Time Warp': ('dev', 9),
+    'Switcheroo': ('swap', 0), 'Temporal Breach': ('breach', 0), 'The Harrowing': ('raise', 0), 'Time Warp': ('dev', 9),
     'Twilight Shroud': ('pump', 1), 'Unchecked Power': ('sweep', 0), 'Up from the Deep': ('dev', 3)}
 BAD = -9.0
 
@@ -52,6 +52,31 @@ def power(g, o, r):
     return m + (o.d.assault + o.ta if r == 1 else g.shield(o))
 
 
+def danger(g, p):
+    """L'adversaire gagne-t-il au début de son prochain tour s'il garde ses champs ?"""
+    q = 1 - p
+    return g.pts[q] + sum(1 for l in g.bfl() if g.bf[l].ctl == q) >= 8
+
+
+def boost(g, p, o, k):
+    """Intérêt de donner durablement +k à mon unité o : gagner une attaque, sinon tenir un champ."""
+    q = 1 - p; v = .2 * g.mt(o)
+    if o.loc >= 2:
+        foe = sum(g.mt(x) + x.d.assault for x in g.units(ctl=q) if x.loc < 2); me = sum(g.mt(x) for x in g.units(o.loc, p))
+        return v + (3 if me <= foe < me + k else .7)
+    if g.tp == p and not o.ex and not g.sd and g.canmove(o):
+        have = sum(power(g, x, 1) for x in g.units(ctl=p) if x.loc < 2 and not x.ex and not x.stun)
+        for l in g.bfl():
+            if not g.bf[l].scored >> p & 1:
+                f = g.units(l, q); need = sum(max(1, power(g, x, 2) - x.dmg) for x in f)
+                if f and have <= need + 1 and have + k >= need:
+                    v += 5 if g.bf[l].ctl == q and danger(g, p) else 3.5
+                    break
+        else:
+            v += .5
+    return v
+
+
 def attack(g, p, dest, w=NAIF):
     """Meilleur groupe d'attaque vers dest : (note, liste d'unités)."""
     q = 1 - p; b = g.bf[dest]
@@ -70,7 +95,10 @@ def attack(g, p, dest, w=NAIF):
     if pt and g.pts[p] >= 7:
         rest = [l for l in g.bfl() if l != dest and not g.bf[l].scored >> p & 1]
         pt = 60 if not rest else (w.sept if len(rest) == 1 and len(mine) > 1 else 2)
-    if g.pts[1 - p] >= 6 and b.ctl == q:
+    dg = b.ctl == q and danger(g, p)
+    if dg:
+        pt += 20
+    elif g.pts[q] >= 6 and b.ctl == q:
         pt += w.urgence
     if not foes:
         if b.ctl == p:
@@ -97,6 +125,8 @@ def attack(g, p, dest, w=NAIF):
             r -= h; lost += val(g, o)
     if tot >= need:
         return (pt if hp > back else 0) + w.gain * worth - w.perte * lost - (w.rate if tot < need + marge else 0), s
+    if dg:                 # sinon c'est perdu : tout envoyer, mais après avoir joué le reste
+        return 1, mine
     # attaque perdante : seulement si on tue plus qu'on ne perd
     k = 0; r = tot
     for o in sorted(foes, key=lambda o: g.mt(o)):
@@ -147,6 +177,8 @@ def tval(g, p, it, fam, k, o):
             doomed = any(c.fin and c.ctl != p and any(o.uid in t for t in c.tg) for c in g.chain)
             return 3 - .2 * v if doomed else -v
         return v + at if foe else -v
+    if fam == 'breach':
+        return breach(g, p, o) if g.par.breche else v * .75 + (1.5 if o.d.token else -1) + at if foe else -v
     if fam == 'dmg':
         if not foe:
             return -v
@@ -217,6 +249,20 @@ def flip(g, p, d):
     return best - now
 
 
+# effets d'arrivée qui valent la peine d'être rejoués avec Temporal Breach
+AGAIN = {'The Empyrean': 5.5, 'Soulgorger': 4, 'Thousand-Tailed Watcher': 3, 'Lecturing Yordle': 2.2, 'Trifarian Captain': 2.2,
+         'Maddened Marauder': 2, 'Bilgewater Tracker': 1.5, 'Ezreal, Prodigy': 2.5, 'Mordekaiser, Dominating': 5, 'Fizz, Trickster': 1}
+
+
+def breach(g, p, o):
+    """Bannir puis rejouer : bon sur mes effets d'arrivée, sur un jeton adverse ou une unité très équipée."""
+    if o.ctl == p:
+        return AGAIN.get(o.d.name, -.5) - (o.buff + sum(g.objs[u].d.mb for u in o.eq)) * .7
+    if o.d.token:
+        return val(g, o) + (1 if o.loc >= 2 else 0)
+    return .8 * (o.buff + sum(g.objs[u].d.mb for u in o.eq)) - AGAIN.get(o.d.name, 0) + (.8 if not o.ex else 0)
+
+
 def play_score(g, p, a, w=NAIF):
     """Note d'une carte jouable pendant ma phase principale."""
     d = g.cdef[a[1]]; frm = a[2]; q = 1 - p
@@ -228,9 +274,16 @@ def play_score(g, p, a, w=NAIF):
             s -= w.fd
         return s
     if d.typ == 'G':
+        if w.reserve and g.leg[p].name == 'Emperor of the Sands' and d.equipment and (
+                g.lex[p] or g.pen[p] + sum(g.rdy[p]) < d.E + 1) and not any(
+                g.cdef[i].name == 'Arise!' for i in g.hand[p]):
+            return -.1                    # Azir : un équipement par tour, avec l'énergie pour la légende
         return w.mat + .3 * d.E if g.has_unit(p) or d.deploy else 1.5
     fam, k = FX[d.name]; free = frm == 'fd'
-    cost = 0 if free else d.E * w.sE + d.P * w.sP
+    if free and w.garder and fam in ('kill', 'stun', 'breach', 'swap') and not (g.pts[p] >= 6 or danger(g, p)):
+        cost = w.garder                   # une carte cachée vaut plus pendant le tour adverse
+    else:
+        cost = 0 if free else d.E * w.sE + d.P * w.sP
     if fam == 'dev':
         if d.name == 'Arise!':
             k = 2.2 * sum(1 for o in g.objs.values() if o.ctl == p and o.d.equipment)
@@ -264,6 +317,12 @@ def play_score(g, p, a, w=NAIF):
                 v = val(g, o) * (.8 if fam == 'bounce' else 1) + (w.bf if o.loc >= 2 else 0) - .8 * g.defl(o)
                 best = max(best, v)
         return best - cost - (w.lame if d.name == 'Hidden Blade' else 0) + (1.5 if k == 1 and fam == 'gear' else 0)
+    if fam == 'breach':
+        if not w.breche:
+            return max([0] + [val(g, o) * .8 + (2 if o.loc >= 2 else 0) for o in g.units(ctl=q) if not o.unt]) - cost
+        l = g.bf and next((b for b in g.bfl() if g.bf[b].fd and g.bf[b].fd[0] == a[1]), -1) if frm == 'fd' else -1
+        return max([BAD] + [breach(g, p, o) - (.8 * g.defl(o) if o.ctl == q else 0) for o in g.units() if not (o.ctl == q and o.unt)
+                            and (l < 0 or o.loc == l)]) - cost
     if fam == 'fight':
         x = max([0] + [g.mt(o) for o in g.units(ctl=p)]); y = [val(g, o) for o in g.units(ctl=q) if g.mt(o) <= x]
         return max(y) - cost if y else BAD
@@ -274,6 +333,9 @@ def play_score(g, p, a, w=NAIF):
         return BAD
     if fam == 'sac':
         return BAD
+    if w.pioche and d.name in ('Discipline', 'Stupefy') and frm != 'fd' and g.units() and (
+            g.pen[p] + sum(g.rdy[p]) >= w.pioche + d.E):
+        return .3                         # rien de mieux à faire : le jouer pour piocher
     return BAD        # tours de combat, contres : gardés pour les affrontements
 
 
@@ -291,6 +353,7 @@ class Simple:
         return x / 4294967296
 
     def __call__(self, g, p, kind, opts, it):
+        g.par = self.w
         f = getattr(self, 'c_' + kind, None)
         if f is None:
             return self.other(g, p, kind, opts, it)
@@ -333,7 +396,11 @@ class Simple:
             return self.w.cache + (self.w.caches if d.typ == 'S' else 0) if sum(g.rdy[p]) + sum(g.exh[p]) > 2 else -1
         return 0
 
+    halt = -1             # simulations : tour pendant lequel on s'arrête après le coup étudié
+
     def c_main(self, g, p, opts, it):
+        if g.turn == self.halt:
+            return len(opts) - 1
         return self.best([self.score(g, p, a) for a in opts])
 
     def c_mover(self, g, p, opts, it):
@@ -430,8 +497,13 @@ class Simple:
                 h = g.mt(o) - o.dmg
                 sc.append(val(g, o) * .9 if o.ctl != p and 3 < h <= 6 else tval(g, p, it, fam, v, o))
             elif fam == 'own':
-                sc.append((g.mt(o) * .2 + v + (1 if o.loc >= 2 else 0)) * (1 if o.ctl == p else -1)
-                          + (1 if o.ex and n in ('mate', 'portal', 'arise2') else 0))
+                if n in ('mate', 'portal', 'arise2'):
+                    sc.append((g.mt(o) * .2 + (1 if o.ex else 0)) * (1 if o.ctl == p else -1))
+                elif o.d.typ == 'U':
+                    m = g.objs[it.src].d.mb if n in ('equip', 'quick') and it.src in g.objs else 2
+                    sc.append(boost(g, p, o, max(1, m)) * (1 if o.ctl == p else -1))
+                else:
+                    sc.append(o.d.mb if o.ctl == p else -1)
             else:
                 sc.append(tval(g, p, it, fam, v, o))
         return self.best(sc)
@@ -476,11 +548,24 @@ class Simple:
 
     def c_mulligan(self, g, p, opts, back):
         sc = []
+        if self.w.main2:
+            return self.mull2(g, p, opts, back)
         for i in opts:
             if i is None:
                 sc.append(self.w.mull)
             else:
                 d = g.cdef[i]; sc.append(d.E + (1 if FX.get(d.name, ('',))[0] in ('counter',) else 0))
+        return max(range(len(sc)), key=sc.__getitem__)
+
+    def mull2(self, g, p, opts, back):
+        early = [i for i in g.hand[p] if i not in back and g.cdef[i].typ != 'S' and g.cdef[i].E <= 3]
+        sc = []
+        for i in opts:
+            if i is None:
+                sc.append(4.2 if early else 1.6)
+            else:
+                d = g.cdef[i]
+                sc.append(d.E if d.typ != 'S' else 5 if not early and FX[d.name][0] not in ('dmg', 'kill') else d.E + 1)
         return max(range(len(sc)), key=sc.__getitem__)
 
     def c_discard(self, g, p, opts, it):
