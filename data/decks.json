@@ -1,0 +1,353 @@
+{
+ "Kennen": {
+  "legend": "Heart of the Tempest",
+  "source": "ASC A Turtle, 1er du championnat",
+  "champion": "Kennen, Keeper of Balance",
+  "runes": {
+   "Chaos": 12
+  },
+  "battlefields": [
+   "Minefield",
+   "Ruined Monastery",
+   "Zaun Warrens"
+  ],
+  "main": {
+   "Gust": 1,
+   "Lightning Rush": 3,
+   "Bedeviling Stranger": 1,
+   "Carrion Dredger": 3,
+   "Rebuke": 2,
+   "Ride the Wind": 2,
+   "Switcheroo": 2,
+   "Tideturner": 3,
+   "Traveling Merchant": 3,
+   "Edge of Night": 2,
+   "Hunting Dog": 3,
+   "Up from the Deep": 3,
+   "Vex, Apathetic": 1,
+   "Illaoi, Prophet of the Great Kraken": 3,
+   "The Harrowing": 3,
+   "Soulgorger": 1,
+   "Baron Nashor": 3
+  },
+  "side": {
+   "Gust": 1,
+   "Abandon": 1,
+   "An Offer You Can't Refuse": 3,
+   "Ezreal, Prodigy": 1,
+   "Kha'Zix, Mutating Horror": 1,
+   "Vex, Apathetic": 1,
+   "Soulgorger": 2
+  }
+ },
+ "Draven": {
+  "legend": "Glorious Executioner",
+  "source": "GLT V0LKATA2, 1er du Standard Rebound Side Event",
+  "champion": "Draven, Showboat",
+  "runes": {
+   "Chaos": 6,
+   "Fury": 6
+  },
+  "battlefields": [
+   "Black Rose Sanctum",
+   "Forge of the Fluft",
+   "Hunters' Circle"
+  ],
+  "main": {
+   "Bedeviling Stranger": 2,
+   "Evelynn, Entrancing": 3,
+   "Tideturner": 3,
+   "Pyke, Dockside Butcher": 1,
+   "Pyke, Returned": 1,
+   "Reckless Innovator": 2,
+   "Rek'Sai, Breacher": 1,
+   "Rengar, Pouncing": 1,
+   "Kai'Sa, Survivor": 3,
+   "Kha'Zix, Mutating Horror": 1,
+   "Noxus Hopeful": 3,
+   "Vex, Apathetic": 3,
+   "Ferrous Forerunner": 2,
+   "Long Sword": 2,
+   "Spinning Axe": 3,
+   "Edge of Night": 2,
+   "Gust": 1,
+   "Rebuke": 3,
+   "Switcheroo": 2
+  },
+  "side": {
+   "Gust": 2,
+   "Bedeviling Stranger": 1,
+   "Brittle Steel": 1,
+   "Falling Star": 1,
+   "Reckless Innovator": 1,
+   "Star-Crossed": 2,
+   "The Good Stuff": 1,
+   "Ferrous Forerunner": 1
+  }
+ },
+ "Rek'Sai": {
+  "legend": "Void Burrower",
+  "source": "DSS Ddragon999, 3e du championnat",
+  "champion": "Rek'Sai, Breacher",
+  "runes": {
+   "Fury": 7,
+   "Order": 5
+  },
+  "battlefields": [
+   "Forbidding Waste",
+   "Hunters' Circle",
+   "The Candlelit Sanctum"
+  ],
+  "main": {
+   "Carrion Dredger": 3,
+   "Inferna": 3,
+   "Lingering Animus": 1,
+   "Mischievous Marai": 1,
+   "Bilgewater Tracker": 3,
+   "Faithful Manufactor": 1,
+   "Hunting Dog": 3,
+   "Noxus Hopeful": 3,
+   "Ferrous Forerunner": 1,
+   "Undertitan": 3,
+   "Concert Poster": 3,
+   "Blood Rush": 1,
+   "Cleave": 3,
+   "Cull the Weak": 3,
+   "Falling Star": 3,
+   "Hidden Blade": 1,
+   "Salvage": 1,
+   "Imperial Decree": 2
+  },
+  "side": {
+   "Against the Odds": 1,
+   "Long Sword": 1,
+   "Salvage": 2,
+   "Smite": 2,
+   "Pyke, Dockside Butcher": 1,
+   "Imperial Decree": 1,
+   "Ferrous Forerunner": 2
+  }
+ },
+ "Azir": {
+  "legend": "Emperor of the Sands",
+  "source": "pieisgood15, 4e du championnat",
+  "champion": "Azir, Sovereign",
+  "runes": {
+   "Calm": 7,
+   "Order": 5
+  },
+  "battlefields": [
+   "Hall of Legends",
+   "Seat of Power",
+   "Trifarian War Camp"
+  ],
+  "main": {
+   "Vi, Peacekeeper": 1,
+   "Doran's Shield": 3,
+   "Eye of the Herald": 3,
+   "Soul Sword": 3,
+   "Brutalizer": 3,
+   "Hand Hammer": 2,
+   "B.F. Sword": 3,
+   "Defy": 3,
+   "Battle Preparations": 2,
+   "Deathgrip": 2,
+   "Discipline": 3,
+   "Hidden Blade": 3,
+   "Back Off": 2,
+   "Guards!": 3,
+   "Arise!": 3
+  },
+  "side": {
+   "Charm": 1,
+   "Decree of Focus": 2,
+   "Hush": 1,
+   "Twilight Shroud": 1,
+   "Decree of Unity": 1,
+   "Salvage": 2,
+   "Ashe, Focused": 1,
+   "Vi, Peacekeeper": 1
+  }
+ },
+ "Diana": {
+  "legend": "Scorn of the Moon",
+  "source": "s1m0n, 17e",
+  "champion": "Diana, Lunari",
+  "runes": {
+   "Chaos": 8,
+   "Mind": 4
+  },
+  "battlefields": [
+   "Zaun Warrens",
+   "Ruined Monastery",
+   "Ripper's Bay"
+  ],
+  "main": {
+   "Abandon": 1,
+   "Baron Nashor": 2,
+   "Bedeviling Stranger": 3,
+   "Fizz, Trickster": 1,
+   "Gust": 3,
+   "Maddened Marauder": 2,
+   "Mega-Mech": 2,
+   "Moonfall": 1,
+   "Retreat": 3,
+   "Ride the Wind": 3,
+   "Soulgorger": 3,
+   "Star-Crossed": 1,
+   "Stupefy": 3,
+   "Temporal Breach": 3,
+   "The Empyrean": 3,
+   "Tideturner": 3,
+   "Traveling Merchant": 2
+  },
+  "side": {
+   "Abandon": 1,
+   "Baron Nashor": 1,
+   "Flash": 1,
+   "Hwei, Brooding Painter": 1,
+   "Maddened Marauder": 1,
+   "Mega-Mech": 1,
+   "Moonfall": 1,
+   "Star-Crossed": 1,
+   "Traveling Merchant": 1,
+   "Vex, Apathetic": 1
+  }
+ },
+ "Vex": {
+  "legend": "Gloomist",
+  "source": "bsweitz, 7e",
+  "champion": "Vex, Apathetic",
+  "runes": {
+   "Calm": 6,
+   "Chaos": 6
+  },
+  "battlefields": [
+   "Fortified Position",
+   "Bandle Scouts' Academy",
+   "Hunters' Circle"
+  ],
+  "main": {
+   "An Offer You Can't Refuse": 1,
+   "Astral Heron": 3,
+   "Battle Preparations": 2,
+   "Bedeviling Stranger": 3,
+   "Boots of Swiftness": 2,
+   "Charm": 2,
+   "Defy": 2,
+   "Edge of Night": 2,
+   "En Garde": 1,
+   "Evelynn, Entrancing": 3,
+   "Gust": 1,
+   "Gutter Guardian": 2,
+   "Hunting Blind": 3,
+   "Janna, Savior": 1,
+   "Mutated Mouser": 1,
+   "Pyke, Returned": 1,
+   "Reckless Innovator": 2,
+   "Star-Crossed": 1,
+   "Switcheroo": 2,
+   "The Good Stuff": 2,
+   "Tideturner": 1,
+   "Vex, Apathetic": 1
+  },
+  "side": {
+   "An Offer You Can't Refuse": 1,
+   "Star-Crossed": 1,
+   "Gust": 1,
+   "Defy": 1,
+   "Decree of Focus": 1,
+   "Hush": 1,
+   "Not So Fast": 1,
+   "Sneaky Deckhand": 3
+  }
+ },
+ "Fiora": {
+  "legend": "Grand Duelist",
+  "source": "Asiptofu, 8e",
+  "champion": "Fiora, Victorious",
+  "runes": {
+   "Body": 8,
+   "Order": 4
+  },
+  "battlefields": [
+   "Monastery of Hirana",
+   "Sunken Temple",
+   "Risen Altar"
+  ],
+  "main": {
+   "Akshan, Mischievous": 1,
+   "Call to Glory": 2,
+   "Doran's Blade": 1,
+   "Elder Dragon": 2,
+   "First Mate": 2,
+   "Kayle, Justified": 3,
+   "Mordekaiser, Dominating": 2,
+   "Pillaged Armory": 3,
+   "Pit Rookie": 2,
+   "Poppy, Paragon": 1,
+   "Portable Portal": 1,
+   "Punch First": 3,
+   "Rampage": 1,
+   "Repulse": 1,
+   "Rift Herald": 3,
+   "Riposte": 2,
+   "Sacrifice": 3,
+   "Shepherd's Heirloom": 3,
+   "Trifarian Captain": 3
+  },
+  "side": {
+   "Elder Dragon": 1,
+   "Salvage": 2,
+   "Stalwart Goatherd": 2,
+   "Sabotage": 1,
+   "Repulse": 1,
+   "Rampage": 1,
+   "Decree of Strength": 2
+  }
+ },
+ "Kai'Sa": {
+  "legend": "Daughter of the Void",
+  "source": "Climont, 1er du Cafard Cup, 76 joueurs, 20 décembre 2026, autre tournoi que Las Vegas",
+  "champion": "Kai'Sa, Survivor",
+  "runes": {
+   "Fury": 7,
+   "Mind": 5
+  },
+  "battlefields": [
+   "Frozen Fortress",
+   "Rockfall Path",
+   "The Candlelit Sanctum"
+  ],
+  "main": {
+   "Plundering Poro": 3,
+   "Bilgewater Tracker": 3,
+   "Lecturing Yordle": 3,
+   "Noxus Hopeful": 2,
+   "Piltovan Guidebot": 2,
+   "Thousand-Tailed Watcher": 3,
+   "The Empyrean": 3,
+   "Bellows Breath": 1,
+   "Hextech Ray": 3,
+   "Stupefy": 3,
+   "Falling Star": 3,
+   "Get Excited!": 1,
+   "Smoke Screen": 1,
+   "Temporal Breach": 3,
+   "Sky Splitter": 3,
+   "Time Warp": 2
+  },
+  "side": {
+   "Bellows Breath": 1,
+   "Decree of Insight": 1,
+   "Decree of Rage": 1,
+   "Brittle Steel": 1,
+   "Dredge Up": 1,
+   "Get Excited!": 1,
+   "Long Sword": 1,
+   "Sprite Fountain": 1,
+   "Ferrous Forerunner": 1,
+   "Unchecked Power": 1
+  }
+ }
+}

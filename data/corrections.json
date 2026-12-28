@@ -1,0 +1,16 @@
+{
+ "effectText": {
+  "Boots of Swiftness": "[Ganking]",
+  "Brutalizer": "If this was attached to me this turn, I have an additional +2 [M].",
+  "Doran's Shield": "[Tank]",
+  "Eye of the Herald": "When I move, play a 1 [M] Recruit unit token here.",
+  "Hand Hammer": "I have +2 [M] while I'm at a battlefield with exactly one other unit you control.",
+  "Soul Sword": "[Level 3][>] I have an additional +1 [M]."
+ },
+ "domains": {
+  "Hush": [
+   "Calm"
+  ]
+ },
+ "source": "https://playriftbound.com/en-us/card-gallery/ (28 decembre 2026)"
+}
