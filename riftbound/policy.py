@@ -387,6 +387,7 @@ class Simple:
         e = self.eps
         if e:
             sc = [s + (self.rnd() - .5) * 6 * e if s > BAD + 1 else s for s in sc]
+        self.sc = sc                # notes de la dernière décision, lues par la recherche
         return max(range(len(sc)), key=sc.__getitem__)
 
     # -- phase principale
@@ -419,6 +420,7 @@ class Simple:
             return self.w.cache + self.w.c.get('h:' + d.name, 0) + (self.w.caches if d.typ == 'S' else 0) if sum(g.rdy[p]) + sum(g.exh[p]) > 2 else -1
         return 0
 
+    sc = None
     halt = -1             # simulations : tour pendant lequel on s'arrête après le coup étudié
 
     def c_main(self, g, p, opts, it):

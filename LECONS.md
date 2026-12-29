@@ -57,3 +57,17 @@ Contrôle final : **92,2 % ± 3,3** contre le joueur simple (256 parties).
 | Protéger aussi les jetons avec Discipline (joueur simple) | 50,1 ± 0,6 (12 800 paires) | aucun gain, non gardé |
 
 Outil : `python3 -m tools.rejuger` finit une partie de nombreuses fois depuis une position, avec chaque option.
+
+## Joueur de la deuxième série (réflexion à plusieurs coups)
+Chaque essai joue contre le joueur du premier tableau (`mc:n=6,rep=2`), mêmes decks, côtés échangés.
+| Essai | Mesure | Gardé ? |
+|---|---|---|
+| Prévoir 3 à 5 coups avec aussi peu de simulations | 46,2 ± 7,7 deux fois | non : trop de bruit |
+| Deux fois plus de simulations, 4 coups prévus (les deux joueurs), exploration prudente | 56,2 ± 5,0 | oui |
+| La même chose avec la règle « pas de sort de force sans adversaire » | 53,9 ± 4,3 puis 52,4 ± 3,1 (1 024 parties) | règle gardée, effet non prouvé |
+| Évaluation réapprise sur 8 400 parties | prédit mieux le vainqueur, mais 52,5 ± 4,3 en jeu | non |
+| Moins de hasard dans les suites imaginées / moins de prudence | 49,2 et 50,5 ± 3,1 | non |
+| Réfléchir plus longtemps quand deux coups sont presque égaux | 55,1 ± 4,3 | oui |
+| **Tout ce qui est gardé, sur 1 024 parties neuves** | **54,9 ± 3,0** | joueur figé : `mc:n=12,rep=2,deep=4,plus=4,util=1` |
+
+Vitesse : `tools/compiler.py` fabrique une copie compilée, 1,6 fois plus rapide. 6 400 parties comparées : toutes identiques.

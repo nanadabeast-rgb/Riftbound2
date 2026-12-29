@@ -7,8 +7,9 @@
     jusqu'au début de mon prochain tour ;
  3. on note la position (value) et on garde l'option la meilleure en moyenne.
 Toutes les options sont comparées dans les mêmes mondes. Les moins bonnes sont éliminées en route."""
+import math
 from .engine import Illegal
-from .policy import Simple, FX
+from .policy import Simple, FX, BAD
 from . import value as V
 
 # décisions laissées au joueur simple : sans enjeu ou presque
@@ -28,17 +29,67 @@ def nom(g, p, a):
     return {'end': 'finir', 'pass': 'passer', 'leg': 'légende', 'emp': 'empower'}.get(k, k)
 
 
+def cle(g, a):
+    """Nom d'un coup, le même dans tous les mondes imaginés."""
+    k = a[0]
+    return (k, g.cdef[a[1]].name, a[2]) if k in ('play', 'hide') else (k, g.objs[a[1]].d.name) if k in ('equip', 'emp') else a
+
+
+class Suite:
+    """Suite d'un coup étudié, pour les deux joueurs. Au début, chacun suit les règles simples ; au fil des mondes, il essaie
+    d'autres coups et retient ceux qui marchent le mieux en moyenne. Le choix dépend seulement des coups déjà vus,
+    jamais des cartes cachées du monde en cours. L'adversaire répond avec les cartes tirées selon sa liste."""
+    fast = 1
+
+    def __init__(self, pol, tree, path, seen, deep, c, wide):
+        self.pol = pol; self.tree = tree; self.path = path; self.seen = seen; self.deep = deep; self.c = c; self.wide = wide
+
+    def __call__(self, g, p, kind, opts, it):
+        self.pol.sc = None
+        b = self.pol(g, p, kind, opts, it)
+        if len(self.path) >= self.deep or kind not in ('main', 'focus', 'react'):
+            return b
+        sc = self.pol.sc
+        if sc is None or len(sc) != len(opts):
+            return b
+        key = (p,) + tuple(self.path); node = self.tree.get(key)
+        if node is None:
+            node = self.tree[key] = {}
+        lab = [cle(g, a) for a in opts]; n = 0; old = []; new = []
+        for i, l in enumerate(lab):
+            x = node.get(l)
+            if x is None:
+                if sc[i] > BAD + 1:
+                    new.append(i)
+            else:
+                old.append((i, x)); n += x[0]
+        if lab[b] not in node:
+            r = b
+        elif new and len(old) < 1 + self.wide * n ** .5:
+            z = len(opts) - 1                 # « s'arrêter là » est essayé en premier, puis l'ordre des règles simples
+            r = z if z in new else max(new, key=lambda i: sc[i])
+        else:
+            u = self.c * math.log(n + 1) ** .5
+            r = max(old, key=lambda t: t[1][1] / t[1][0] + u / t[1][0] ** .5)[0]
+        x = node.setdefault(lab[r], [0, 0.0])
+        self.path.append((p, lab[r])); self.seen.append((p, x))
+        return r
+
+
 class Search:
     keep = True
 
-    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0):
+    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0):
         self.seed = seed * 7919 + 17
         self.n = int(n); self.h = int(h); self.eps = eps; self.tie = tie; self.m = int(m)
         self.cap = int(cap); self.rep = int(rep); self.prior = prior
         self.pol = Simple(seed)
         self.W = V.load(wf) if wf else V.W       # wf=0 : poids écrits à la main
         self.util = int(util)     # 1 : pas de sort de force dans un affrontement sans adversaire ; 2 : ni pendant sa phase principale
-        self.two = two; self.mt = mt      # mt=1 : mulligan donné par la table, sans simulation
+        self.plus = int(plus)     # séries en plus quand les deux meilleurs coups sont presque à égalité
+        self.opp = opp            # opp=0 : seul mon plan est étudié, l'adversaire suit les règles simples
+        self.deep = int(deep); self.c = c; self.wide = wide      # deep : nombre de coups prévus après celui étudié
+        self.two = two and not deep; self.mt = mt      # mt=1 : mulligan donné par la table, sans simulation
         self.b = b                # part de l'évaluation prise dès le début du tour adverse
         self.x = x                # part de coups au hasard, seulement pour créer des parties d'apprentissage
         self.own = own; self.cnt = 0
@@ -87,8 +138,8 @@ class Search:
         two = self.two and kind == 'main'      # chaque coup est suivi de deux façons : continuer le tour, ou s'arrêter là
         T = [0.0] * N; R = [0.0] * N
         live = list(range(N)); S = [0.0] * N; C = 0; Q = [0.0] * N
-        mull = kind == 'mulligan'
-        rounds = [self.m] * 3 if mull else [self.n] * self.rep
+        mull = kind == 'mulligan'; deep = 0 if mull else self.deep; trees = [{} for _ in opts]
+        rounds = [self.m] * 3 if mull else [self.n] * (self.rep + self.plus); fin = 3 if mull else self.rep
         h = 4 if mull else self.h
         w = self.W.get(safe.names[p]) if self.own else None
         w = w or self.W['tous']
@@ -110,8 +161,15 @@ class Search:
                             c.agents = [x, y]
                             if m:
                                 c.agents[p].halt = t0
+                            if deep:
+                                path = []; seen = []
+                                c.agents = [Suite(z, trees[i], path, seen, deep, self.c, self.wide) if self.opp or z is (x, y)[p] else z
+                                            for z in (x, y)]
                             c.script = since + [(sub[0][i], sub[1]) if sub else (i, N)]
                             v.append(self.roll(c, p, t0, h, w))
+                            if deep:
+                                for q, z in seen:
+                                    z[0] += 1; z[1] += v[-1] if q == p else 1 - v[-1]
                         vals.append(v)
                 except Illegal as e:
                     if str(e) != 'replay':
@@ -128,8 +186,16 @@ class Search:
             if not C:
                 self.info = None
                 return base
-            if len(live) <= 2 or r == len(rounds) - 1:
+            if r == len(rounds) - 1 or (len(live) <= 2 and r < fin and not self.plus):
                 break
+            if self.plus and (r >= fin - 1 or len(live) <= 2):
+                # hésitation : les deux meilleurs (et le coup des règles simples) repartent pour une série
+                live.sort(key=lambda i: -S[i]); a, b = live[0], live[1]
+                se = (max(0, Q[a] / C + Q[b] / C - (S[a] - S[base]) ** 2 / C ** 2 - (S[b] - S[base]) ** 2 / C ** 2) / C) ** .5
+                if (S[a] - S[b]) / C > 1.5 * se or (S[a] - S[b]) / C > .08:
+                    break
+                live = live[:2] + ([base] if base not in live[:2] else [])
+                continue
             live.sort(key=lambda i: -S[i])
             live = live[:max(2, (len(live) + 1) // 2)] if len(live) > 3 else live[:2]
             if base not in live:

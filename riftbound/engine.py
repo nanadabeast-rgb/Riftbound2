@@ -424,8 +424,8 @@ class Game:
                 elif e.d.name == 'Soul Sword':
                     m += self.xp[p] >= 3
                 elif e.d.name == 'Hand Hammer':
-                    m += 2 * (loc >= 2 and sum(1 for x in self.objs.values()
-                                               if x.loc == loc and x.ctl == p and x.d.typ == 'U') == 2)
+                    m += 2 * (loc >= 2 and len([1 for x in self.objs.values()
+                                              if x.loc == loc and x.ctl == p and x.d.typ == 'U']) == 2)
         if self.nbaron[p]:
             m += 2 * (self.nbaron[p] - (d.name == 'Baron Nashor'))
         if d.mf:
