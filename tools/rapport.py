@@ -1,4 +1,4 @@
-"""Construit le rapport à lire sur téléphone : python -m tools.rapport stats.json SORTIE.html RESUME.md
+"""Construit le rapport à lire sur téléphone : python -m tools.rapport stats.json SORTIE.html RESUME.md [stats de la série précédente]
 Les textes propres aux résultats (conseil, essais de cartes, limites) sont dans data/textes.json."""
 import sys, json, os
 from riftbound.engine import DECKS
@@ -78,7 +78,37 @@ def cote(S, side, a, b):
 <dt>Side après la 1re manche</dt><dd>{plan(side.get(a, {}).get(b, []))}</dd></dl></div>'''
 
 
-def main(src, out, md):
+def ecart(a, b):
+    """Différence b - a, marge et verdict."""
+    d = b[0] - a[0]; e = (a[1] ** 2 + b[1] ** 2) ** .5
+    return d, e, 'hausse' if d > e else 'baisse' if d < -e else 'pareil'
+
+
+def avant(S, S1, rk, T):
+    """Comparaison avec la première série."""
+    D, E = S['decks'], S1['decks']; k1 = sorted(N, key=lambda d: -E[d]['bo1'][0]); rows = []
+    f = lambda x: f'{x[0]:+.1f} <span class="n">± {x[1]:.1f}</span>'.replace('.', ',')
+    for d in rk:
+        x = ecart(E[d]['bo1'], D[d]['bo1']); y = ecart(E[d]['bo3'], D[d]['bo3'])
+        rows.append([esc(d), f'{k1.index(d) + 1} → {rk.index(d) + 1}', v(E[d]['bo1']), v(D[d]['bo1']), f(x), x[2], v(E[d]['bo3']), v(D[d]['bo3']), f(y), y[2],
+                     f"{E[d]['premier'][0]:.0f} → {D[d]['premier'][0]:.0f} %", f"{E[d]['second'][0]:.0f} → {D[d]['second'][0]:.0f} %"])
+    h = f'<section id="avant" class="alt"><h2>Avant et après</h2>{T["avant"]}<h3>Par deck</h3>' + table(
+        ['deck', 'rang', '1 manche avant', 'après', 'écart', 'verdict', '2 manches gagnantes avant', 'après', 'écart', 'verdict', 'en premier', 'en second'], rows)
+    L = []
+    for i, a in enumerate(N):
+        for b in N[i + 1:]:
+            m, n = S1['match'][f'{a}|{b}']['bo1'], S['match'][f'{a}|{b}']['bo1']; L.append((a, b, m, n, ecart(m, n)))
+    L.sort(key=lambda t: -abs(t[4][0]))
+    k = sum(t[4][2] != 'pareil' for t in L)
+    h += f'<h3>Les 28 matchups en une manche, du plus grand changement au plus petit</h3><p><span class="t">{k} matchups sur 28 changent de plus que leur marge. Avec 28 comparaisons, un ou deux peuvent dépasser la marge par simple hasard.</span></p>' + table(
+        ['matchup', 'avant', 'après', 'écart', 'verdict'], [[f'{esc(a)} – {esc(b)}', v(m), v(n), f(x), x[2]] for a, b, m, n, x in L])
+    g = [('Parties en une manche', S1['n1'], S['n1']), ('Matchs en deux manches gagnantes', S1['n3'], S['n3']), ('Victoires du joueur qui commence', v(S1['premier']), v(S['premier'])),
+         ('Tours par partie', S1['tours'], S['tours']), ('Matchs allant à la 3e manche', f"{S1['long3']} %", f"{S['long3']} %"),
+         ('Victoires du premier à 5 points', v(S1['tete']['5']), v(S['tete']['5']))]
+    return h + '<h3>Vue générale</h3>' + table(['', 'première série', 'deuxième série'], [[a, str(b).replace('.', ',') if isinstance(b, float) else b, str(c).replace('.', ',') if isinstance(c, float) else c] for a, b, c in g]) + '</section>'
+
+
+def main(src, out, md, old=None):
     S = json.load(open(src)); T = json.load(open('data/textes.json')); side = json.load(open('data/side.json')); D = S['decks']; R = json.load(open('data/reel.json'))
     wt = {d: R['global'].get(d, [0, T['poids'].get(d, 0)])[1] for d in N}
     reel = lambda a: sum(D[a]['vs'][b][0] * wt[b] for b in N if b != a) / sum(wt[b] for b in N if b != a)
@@ -90,8 +120,9 @@ def main(src, out, md):
     for d in rk:
         x = D[d]['bo1']; w(f'<div class="b{" x" if d == T["deck"] else ""}"><span>{esc(d)}</span><i><u style="width:{x[0]}%"></u><s></s></i><em>{x[0]:.0f} % ± {x[1]:.0f}</em></div>')
     w(f'''</div><p>Victoires en une manche, moyenne contre les 7 autres decks. Le trait marque 50 %. « ± » est la marge d'erreur : deux decks plus proches que leur marge sont à égalité.</p></section>
-<nav><a href="#conseil">Conseil</a><a href="#tout">Tableau complet</a><a href="#matchs">Matchups</a><a href="#fiches">Fiches</a><a href="#lecons">Leçons</a><a href="#cartes">Cartes</a><a href="#reel">Vrais tournois</a><a href="#limites">Limites</a></nav>
+<nav><a href="#conseil">Conseil</a><a href="#tout">Tableau complet</a><a href="#matchs">Matchups</a>{'<a href="#avant">Avant et après</a>' if old else ''}<a href="#fiches">Fiches</a><a href="#lecons">Leçons</a><a href="#cartes">Cartes</a><a href="#reel">Vrais tournois</a><a href="#limites">Limites</a></nav>
 <section id="conseil"><h2>{esc(T['conseil_titre'])}</h2>{T['conseil']}</section>''')
+    S1 = json.load(open(old)) if old else None
     w('<section id="tout" class="alt"><h2>Tableau récapitulatif</h2>')
     rows = []
     for d in rk:
@@ -105,24 +136,26 @@ def main(src, out, md):
 <li>Le premier à 3 points gagne {v(te['3'], 0)} des parties, le premier à 5 points {v(te['5'], 0)}, le premier à 6 points {v(te['6'], 0)}.</li><li>Une partie dure en moyenne {str(S['tours']).replace('.', ',')} tours. {S['long3']} % des matchs vont jusqu'à la 3e manche.</li></ul></section>''')
     w(f'<section id="matchs"><h2>Qui bat qui</h2><p>Lire en ligne : pourcentage de victoire du deck de gauche. Bleu favorable, orange défavorable. Marge sur chaque case : environ ± {D[N[0]]["vs"][N[1]][1]:.0f} points.</p><h3>Une manche</h3>' + grid(lambda a, b: S['match'][f'{a}|{b}']['bo1']))
     w(f'<h3>Deux manches gagnantes, avec side</h3>{grid(lambda a, b: S["match"][f"{a}|{b}"]["bo3"])}<p class="n">Marge : environ ± {(S["match"][f"{N[0]}|{N[1]}"]["bo3"] or [0, 0])[1]:.0f} points par case.</p></section>')
-    w('<section id="fiches" class="alt"><h2>Une fiche par matchup</h2><p><span class="t">Touchez un matchup pour l\'ouvrir. Les nombres entre parenthèses sont des points de victoire gagnés ou perdus. « Mains » : deux cartes gardées ensemble au départ.</span></p>')
+    if S1:
+        w(avant(S, S1, rk, T))
+    w('<section id="fiches"' + ('' if S1 else ' class="alt"') + '><h2>Une fiche par matchup</h2><p><span class="t">Touchez un matchup pour l\'ouvrir. Les nombres entre parenthèses sont des points de victoire gagnés ou perdus. « Mains » : deux cartes gardées ensemble au départ.</span></p>')
     for i, a in enumerate(N):
         for b in N[i + 1:]:
             m = S['match'][f'{a}|{b}']['bo1']; w(f'<details><summary>{esc(a)} – {esc(b)} <span>{m[0]:.0f} – {100 - m[0]:.0f}</span></summary><div class="two">{cote(S, side, a, b)}{cote(S, side, b, a)}</div></details>')
-    w(f'</section><section id="lecons"><h2>Les erreurs qui donnent la partie</h2>{T["lecons"]}<h3>Par deck, les tentations les plus coûteuses</h3>')
+    w(f'</section><section id="lecons"{' class="alt"' if S1 else ''}><h2>Les erreurs qui donnent la partie</h2>{T["lecons"]}<h3>Par deck, les tentations les plus coûteuses</h3>')
     for d in rk:
         w(f'<details><summary>{esc(d)}</summary><ul>' + ''.join(f'<li>{esc(s)} <span class="n">({n} % des parties, environ {g:.0f} points)</span></li>' for s, n, g in D[d]['erreurs']) + '</ul></details>')
-    w('</section><section id="cartes" class="alt"><h2>Cartes utiles et inutiles</h2><p><span class="t">Points de victoire gagnés pour chaque exemplaire mis dans le deck, mesurés sur 196 000 parties rapides avec des listes tirées au hasard. (side) : carte du side.</span></p>')
+    w('</section><section id="cartes"' + ('' if S1 else ' class="alt"') + '><h2>Cartes utiles et inutiles</h2><p><span class="t">Points de victoire gagnés pour chaque exemplaire mis dans le deck, mesurés sur 196 000 parties rapides avec des listes tirées au hasard. (side) : carte du side.</span></p>')
     for d in rk:
         l = sorted(D[d]['valeurs'].items(), key=lambda t: -t[1][0]); f = lambda q: ', '.join(f'{c}{"" if c in DECKS[d]["main"] else " (side)"} {x:+.1f}'.replace('.', ',') for c, (x, _) in q)
         w(f'<details><summary>{esc(d)}</summary><p><b>Les plus utiles :</b> {esc(f(l[:7]))}</p><p><b>Les moins utiles :</b> {esc(f(l[::-1][:7]))}</p></details>')
-    w('</section><section id="reel"><h2>Comparaison avec les vrais tournois</h2>')
+    w('</section><section id="reel"' + (' class="alt"' if S1 else '') + '><h2>Comparaison avec les vrais tournois</h2>')
     rows = []; ok = 0
     for a, b, p, n in R['matchs']:
         s1 = S['match'][f'{a}|{b}']['bo1']; s = S['match'][f'{a}|{b}']['bo3']; mr = 98 / n ** .5 if n else None; k = abs(s[0] - p) <= ((mr or 12) ** 2 + s[1] ** 2) ** .5; ok += k
         rows.append([f'{esc(a)} – {esc(b)}', f'{s1[0]:.0f} %', f'{s[0]:.0f} %', f'{p} %' + (f' <span class="n">± {mr:.0f}</span>' if mr else ''), n or '?', 'proche' if k else 'écart'])
     w(f'<p><span class="t">Résultats réels : guides de <a href="https://riftbound.gg/">riftbound.gg</a>, lus le 27 décembre 2026. Le verdict compare le réel avec la simulation en deux manches gagnantes. {ok} matchups sur {len(rows)} sont dans la marge d\'erreur ; cette marge est large, car il y a peu de matchs réels.</span></p>' + table(['matchup', '1 manche', '2 manches gagnantes', 'réel', 'matchs réels', 'verdict'], rows) + T['reel'] + '</section>')
-    w(f'<section id="limites" class="alt"><h2>Limites et erreurs connues</h2>{T["limites"]}</section></body></html>')
+    w(f'<section id="limites"{'' if S1 else ' class="alt"'}><h2>Limites et erreurs connues</h2>{T["limites"]}</section></body></html>')
     open(out, 'w', encoding='utf8').write(''.join(H))
     L = ['# Rapport : résumé', '', T['titre'], '', T['chapeau'], '', '| deck | 1 manche | 2 manches gagnantes | premier | second | pire matchup | mains sans début |', '|---|---|---|---|---|---|---|']
     q = lambda x: f'{x[0]:.0f} % ± {x[1]:.0f}' if x else '–'
@@ -134,4 +167,4 @@ def main(src, out, md):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])
