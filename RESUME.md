@@ -2,30 +2,30 @@
 
 Kai'Sa est le deck le plus fort
 
-Prenez Kai'Sa : 67 % de victoires en une manche, 73 % en deux manches gagnantes. Fiora est juste derrière, plus régulière, et c'est le seul deck qui bat Kai'Sa.
+Deuxième série, avec des joueurs qui prévoient plusieurs coups. Kai'Sa gagne 68 % des parties en une manche et 76 % des matchs en deux manches gagnantes. Fiora fait jeu égal en une manche (66 %) et reste le seul deck qui bat Kai'Sa.
 
 | deck | 1 manche | 2 manches gagnantes | premier | second | pire matchup | mains sans début |
 |---|---|---|---|---|---|---|
-| Kai'Sa | 67 % ± 2 | 73 % ± 4 | 78 % ± 3 | 57 % ± 3 | Fiora 42 % | 28 % |
-| Fiora | 62 % ± 2 | 66 % ± 4 | 73 % ± 3 | 51 % ± 3 | Rek'Sai 39 % | 7 % |
-| Draven | 56 % ± 2 | 60 % ± 4 | 66 % ± 3 | 46 % ± 3 | Kai'Sa 38 % | 8 % |
-| Rek'Sai | 52 % ± 2 | 55 % ± 4 | 60 % ± 3 | 44 % ± 3 | Kai'Sa 26 % | 6 % |
-| Kennen | 52 % ± 2 | 54 % ± 4 | 62 % ± 3 | 42 % ± 3 | Kai'Sa 39 % | 20 % |
-| Vex | 42 % ± 2 | 40 % ± 4 | 54 % ± 3 | 31 % ± 3 | Kai'Sa 22 % | 2 % |
-| Azir | 35 % ± 2 | 27 % ± 4 | 45 % ± 3 | 26 % ± 3 | Kai'Sa 20 % | 13 % |
-| Diana | 34 % ± 2 | 25 % ± 4 | 41 % ± 3 | 26 % ± 3 | Draven 24 % | 25 % |
+| Kai'Sa | 68 % ± 2 | 76 % ± 5 | 78 % ± 2 | 58 % ± 2 | Fiora 35 % | 28 % |
+| Fiora | 66 % ± 2 | 64 % ± 5 | 76 % ± 2 | 56 % ± 2 | Rek'Sai 39 % | 7 % |
+| Draven | 55 % ± 2 | 57 % ± 5 | 67 % ± 2 | 43 % ± 2 | Kai'Sa 37 % | 8 % |
+| Rek'Sai | 53 % ± 2 | 59 % ± 5 | 62 % ± 2 | 44 % ± 2 | Kai'Sa 27 % | 6 % |
+| Kennen | 52 % ± 2 | 53 % ± 5 | 62 % ± 2 | 42 % ± 2 | Kai'Sa 37 % | 20 % |
+| Vex | 39 % ± 2 | 40 % ± 5 | 51 % ± 2 | 28 % ± 2 | Kai'Sa 19 % | 2 % |
+| Azir | 34 % ± 2 | 25 % ± 5 | 44 % ± 2 | 24 % ± 2 | Kai'Sa 20 % | 14 % |
+| Diana | 33 % ± 2 | 26 % ± 5 | 43 % ± 2 | 24 % ± 2 | Kai'Sa 21 % | 22 % |
 
 ## Une manche (ligne contre colonne)
 
 | | Azir | Diana | Draven | Fiora | Kai'Sa | Kennen | Rek'Sai | Vex |
 |---|---|---|---|---|---|---|---|---|
-| Azir | – | 54 | 22 | 28 | 20 | 40 | 33 | 49 |
-| Diana | 46 | – | 24 | 25 | 26 | 34 | 43 | 39 |
-| Draven | 78 | 76 | – | 39 | 38 | 50 | 62 | 48 |
-| Fiora | 72 | 75 | 61 | – | 58 | 56 | 39 | 72 |
-| Kai'Sa | 80 | 74 | 62 | 42 | – | 61 | 74 | 78 |
-| Kennen | 60 | 66 | 50 | 44 | 39 | – | 51 | 52 |
-| Rek'Sai | 67 | 57 | 38 | 61 | 26 | 49 | – | 66 |
-| Vex | 51 | 61 | 52 | 28 | 22 | 48 | 34 | – |
+| Azir | – | 59 | 24 | 20 | 20 | 28 | 34 | 53 |
+| Diana | 41 | – | 32 | 22 | 21 | 36 | 42 | 41 |
+| Draven | 76 | 68 | – | 39 | 37 | 52 | 59 | 55 |
+| Fiora | 80 | 78 | 61 | – | 65 | 60 | 39 | 77 |
+| Kai'Sa | 80 | 79 | 63 | 35 | – | 63 | 73 | 81 |
+| Kennen | 72 | 64 | 48 | 40 | 37 | – | 46 | 55 |
+| Rek'Sai | 66 | 58 | 41 | 61 | 27 | 54 | – | 65 |
+| Vex | 47 | 59 | 45 | 23 | 19 | 45 | 35 | – |
 
 Rapport complet : `RAPPORT.html` (à ouvrir dans un navigateur).

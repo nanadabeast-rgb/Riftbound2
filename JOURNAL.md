@@ -70,3 +70,11 @@
 - Deux manches gagnantes : champs de bataille tirés au sort sans remise, le perdant commence la manche suivante, side permis dès la 2e manche
   (Tournament Rules 403, 406, 407). Le perdant choisit toujours de commencer, car c'est ce qui gagne le plus ici.
 - Side : plan calculé avec le joueur simple, gardé seulement s'il gagnait aussi dans 24 parties avec le joueur avancé.
+
+## Deuxième série (500 parties par matchup)
+- Joueurs figés : `mc:n=12,rep=2,deep=4,plus=4,util=1`. Mêmes decks, même mulligan, même side que la première série, graines nouvelles.
+- 14 000 parties en une manche (`parties/serie2-bo1.jsonl.gz`) et 1 400 matchs en deux manches gagnantes (`parties/serie2-bo3.jsonl.gz`).
+- Vérifié sur 2 800 de ces parties : aucun sort de force joué dans un affrontement sans adversaire.
+- `data/stats1.json` : statistiques de la première série ; `data/stats.json` : celles de la deuxième.
+- Parties jouées avec la copie compilée (`tools/compiler.py`), contrôlée par 6 400 parties identiques et les 185 tests.
+- Essais de cartes et valeur des cartes : non refaits, ils viennent de la première série.
