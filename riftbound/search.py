@@ -8,7 +8,7 @@
  3. on note la position (value) et on garde l'option la meilleure en moyenne.
 Toutes les options sont comparées dans les mêmes mondes. Les moins bonnes sont éliminées en route."""
 from .engine import Illegal
-from .policy import Simple
+from .policy import Simple, FX
 from . import value as V
 
 # décisions laissées au joueur simple : sans enjeu ou presque
@@ -31,12 +31,13 @@ def nom(g, p, a):
 class Search:
     keep = True
 
-    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1):
+    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0):
         self.seed = seed * 7919 + 17
         self.n = int(n); self.h = int(h); self.eps = eps; self.tie = tie; self.m = int(m)
         self.cap = int(cap); self.rep = int(rep); self.prior = prior
         self.pol = Simple(seed)
         self.W = V.load(wf) if wf else V.W       # wf=0 : poids écrits à la main
+        self.util = int(util)     # 1 : pas de sort de force dans un affrontement sans adversaire ; 2 : ni pendant sa phase principale
         self.two = two; self.mt = mt      # mt=1 : mulligan donné par la table, sans simulation
         self.b = b                # part de l'évaluation prise dès le début du tour adverse
         self.x = x                # part de coups au hasard, seulement pour créer des parties d'apprentissage
@@ -47,6 +48,10 @@ class Search:
     def __call__(self, g, p, kind, opts, it):
         if kind in SKIP or g.safe is None or (kind == 'source' and len(opts) == 2) or (self.mt and kind == 'mulligan'):
             return self.pol(g.view(p), p, kind, opts, it)
+        if self.util and kind in ('focus', 'react', 'main'):
+            k = [i for i, o in enumerate(opts) if not self.vain(g, p, kind, o)]
+            if len(k) < len(opts):
+                return self.trie(g, p, kind, opts, it, k)
         base = self.pol(g.view(p), p, kind, opts, it)
         self.cnt += 1
         if self.x and self.pol.rnd() < self.x:
@@ -60,7 +65,24 @@ class Search:
                 self.err.append([g.turn, kind, nom(g, p, opts[base]), nom(g, p, opts[r]), d])
         return r
 
-    def think(self, safe, kn, p, kind, opts, base, since):
+    def vain(self, g, p, kind, o):
+        """Sort de force joué depuis la main alors que rien ne menace : il servirait mieux plus tard."""
+        if o[0] != 'play' or FX.get(g.cdef[o[1]].name, ('',))[0] not in ('pump', 'atk'):
+            return False
+        if kind == 'main':
+            return self.util > 1
+        if any(c.ctl != p for c in g.chain):
+            return False
+        return g.sd is None or not g.has(g.sd.loc, 1 - p)
+
+    def trie(self, g, p, kind, opts, it, k):
+        """Réfléchit seulement parmi les options k."""
+        if len(k) == 1:
+            return k[0]
+        q = [opts[i] for i in k]; b = self.pol(g.view(p), p, kind, q, it); self.cnt += 1
+        return k[self.think(g.safe, g.kn, p, kind, q, b, [(i, n) for i, n, _, _ in g.since], (k, len(opts)))]
+
+    def think(self, safe, kn, p, kind, opts, base, since, sub=None):
         N = len(opts); t0 = safe.turn
         two = self.two and kind == 'main'      # chaque coup est suivi de deux façons : continuer le tour, ou s'arrêter là
         T = [0.0] * N; R = [0.0] * N
@@ -88,7 +110,7 @@ class Search:
                             c.agents = [x, y]
                             if m:
                                 c.agents[p].halt = t0
-                            c.script = since + [(i, N)]
+                            c.script = since + [(sub[0][i], sub[1]) if sub else (i, N)]
                             v.append(self.roll(c, p, t0, h, w))
                         vals.append(v)
                 except Illegal as e:

@@ -47,3 +47,13 @@ Contrôle final : **92,2 % ± 3,3** contre le joueur simple (256 parties).
 | Les mêmes, joueurs avancés | 51,7 → 51,7 % (1 320 parties de chaque côté) : aucun gain | seulement les plans qui gagnent aussi ici |
 | Kai'Sa : 2 Temporal Breach → Ferrous Forerunner + Unchecked Power | 65,8 → 69,9 %, +4,1 ± 3,0 | oui |
 | Kai'Sa : Get Excited! + Bellows Breath → les deux mêmes cartes | 65,8 → 69,8 %, +4,0 ± 3,0 | oui, équivalent |
+
+## Relecture par le joueur (partie 1, Azir – Kai'Sa)
+| Remarque | Mesure | Conclusion |
+|---|---|---|
+| Tour 3 : Discipline jouée sur un champ sans adversaire | 84 des 588 Discipline d'Azir (14 %) sont dans ce cas. Interdire ce coup (option `util=1`) : +1,7 ± 4,0 points pour Azir (350 parties) | Vrai défaut, effet trop petit pour être prouvé. Règle conseillée : garder le sort |
+| Tour 3, cette position précise | jouer 21,3 %, passer 22,7 %, écart 1,3 ± 5,5 (150 mondes) | non tranché |
+| Tour 4 : Plundering Poro contre la recrue plutôt que Rockfall Path | attaquer 82 %, Rockfall 92 %, écart 10 ± 9 (100 mondes) | Rockfall semble meilleur |
+| Protéger aussi les jetons avec Discipline (joueur simple) | 50,1 ± 0,6 (12 800 paires) | aucun gain, non gardé |
+
+Outil : `python3 -m tools.rejuger` finit une partie de nombreuses fois depuis une position, avec chaque option.
