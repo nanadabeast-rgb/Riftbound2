@@ -61,5 +61,25 @@ Ce que font les joueurs actuels (875 parties de la série 2, relues) :
 
 À programmer : garder Arise! et Azir pour finir, chercher le tour gagnant à deux champs, attaquer par vagues, réserver Defy.
 
+## Fiora (reçu, pas encore programmé)
+- Laisser le début de partie à l'adversaire. Canaliser vite : rendre Fiora ou Kayle Mighty (5+) avec équipements, sorts, buffs ou champs.
+- Carte la plus importante : Rift Herald, presque obligatoire à chaque partie. Le jouer vite, conquérir et tenir avec lui ;
+  son déplacement cherche de grosses unités (Elder Dragon, Mordekaiser).
+- S'il meurt, son Deathknell pose Mordekaiser, Elder Dragon ou un autre Rift Herald : en garder un en main.
+- Si l'adversaire veut le renvoyer en main (Star-Crossed, Bedeviling Stranger, Rebuke) : répondre avec Sacrifice, piocher 2 et poser une grosse unité.
+- Plus la partie est lente, plus Fiora est avantagée.
+
+Ce que font les joueurs actuels (875 parties de la série 2, relues ; Fiora y gagne 62 %) :
+| Mesure | Victoires |
+|---|---|
+| Rift Herald et Elder Dragon ou Mordekaiser posés | 69 % (453 parties) |
+| Rift Herald seul / aucun des trois | 55 % (109) / 54 % (76) |
+| Rift Herald jamais posé | 55 % (313) |
+| Partie de 5 tours de Fiora ou moins / 6 ou 7 / 8 et plus | 43 / 66 / 64 % |
+
+Runes au début des tours 1 à 5 : 2,6 / 4,6 / 6,9 / 9,1 / 10,0. Rift Herald posé au plus tard au tour 4 dans 346 parties sur 875.
+
+À programmer : chercher et garder Rift Herald, garder une grosse unité en main pour son Deathknell, répondre à un renvoi en main avec Sacrifice.
+
 ## En attente
-Plans de Draven, Diana, Fiora, Kai'Sa et Rek'Sai. Aucun réglage ni série de parties avant de les avoir tous.
+Plans de Draven, Diana, Kai'Sa et Rek'Sai. Aucun réglage ni série de parties avant de les avoir tous.
