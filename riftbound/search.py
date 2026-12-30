@@ -9,7 +9,7 @@
 Toutes les options sont comparées dans les mêmes mondes. Les moins bonnes sont éliminées en route."""
 import math
 from .engine import Illegal
-from .policy import Simple, FX, BAD, val
+from .policy import Simple, FX, BAD, val, PLAN, RANIME, juge
 from . import value as V
 
 # décisions laissées au joueur simple : sans enjeu ou presque
@@ -79,11 +79,11 @@ class Suite:
 class Search:
     keep = True
 
-    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1):
+    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1, plan=2):
         self.seed = seed * 7919 + 17
         self.n = int(n); self.h = int(h); self.eps = eps; self.tie = tie; self.m = int(m)
         self.cap = int(cap); self.rep = int(rep); self.prior = prior
-        self.pol = Simple(seed); self.soi = self.pol.soi = int(soi)
+        self.pol = Simple(seed); self.soi = self.pol.soi = int(soi); self.plan = int(plan); self.pol.plan = min(self.plan, 2)  # 3 : le plan compte aussi dans l'évaluation
         self.cible = int(cible)   # entre deux unités adverses qui mourraient, ne pas gaspiller le sort sur la petite
         self.W = V.load(wf) if wf else V.W       # wf=0 : poids écrits à la main
         self.util = int(util)     # 1 : pas de sort de force dans un affrontement sans adversaire ; 2 : ni pendant sa phase principale
@@ -103,6 +103,10 @@ class Search:
         if self.util and kind in ('focus', 'react', 'main'):
             k = [i for i, o in enumerate(opts) if not self.vain(g, p, kind, o)]
             if len(k) < len(opts):
+                return self.trie(g, p, kind, opts, it, k)
+        if self.plan > 1 and kind == 'discard' and PLAN.get(g.names[p], {}).get('baron'):
+            k = [i for i, o in enumerate(opts) if g.cdef[o].name not in RANIME]      # ne jamais jeter ce qui ramène le Baron
+            if g.names and k and len(k) < len(opts):
                 return self.trie(g, p, kind, opts, it, k)
         if self.cible and kind == 'target' and it.kind == 'card' and it.d.typ == 'S':
             k = self.proies(g, p, opts, it)
@@ -187,7 +191,7 @@ class Search:
                         v = []
                         for m in ((0, 1) if two and i < N - 1 else (0,)):
                             c = wd.clone()
-                            x = Simple(sd, self.eps); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi
+                            x = Simple(sd, self.eps); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi; x.plan = y.plan = min(self.plan, 2)
                             c.agents = [x, y]
                             if m:
                                 c.agents[p].halt = t0
@@ -253,4 +257,7 @@ class Search:
                 break
             c.step()
         v = V.value(c, p, w)
+        t = PLAN.get(c.names[p]) if self.plan > 2 else None
+        if t and 0 < v < 1:
+            v = 1 / (1 + (1 - v) / v * math.exp(-juge(c, p, t)))
         return v if mid is None else b * mid + (1 - b) * v

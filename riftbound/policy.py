@@ -36,6 +36,19 @@ def charge(path):
 
 PAR = charge(os.path.join(os.path.dirname(__file__), '..', 'data', 'reglages.json'))
 
+# Plans de jeu donnés par le joueur, deck par deck (voir PLANS.md). Un deck absent joue sans plan.
+#  tient : envie de poser une unité sur mon champ quand je peux le défendre ; abri : envie de rester à la base sinon
+#  res : gêne à dépenser les runes de ma carte de défense ; pose : envie de cacher une carte sur un champ tenu
+#  piege : envie de cacher Bedeviling Stranger sur un champ avec 2 unités plutôt que de le poser ; e_... : dans l'évaluation
+#  renf : envie d'envoyer une unité en renfort ; heron : envie d'avoir Astral Heron sur un champ
+#  baron : 1 = plan Baron Nashor (le défausser puis le rejouer) ; attend : gêne à dépenser The Harrowing ou Soulgorger sans Baron
+SANS = dict(tient=0, abri=-9, res=0, pose=0, renf=-9, heron=0, piege=0, baron=0, attend=0, garde=0, marche=0,
+            e_tenue=0, e_unites=0, e_heron=0, e_piege=0, e_pret=0, e_baron=0, e_jetons=0)
+PLAN = {k: {**SANS, **v} for k, v in json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'plans.json'))).items()}
+RANIME = ('Soulgorger', 'The Harrowing')
+DEF = {'pump', 'bounce', 'stun', 'weak', 'swap'}
+
+
 # Ce que fait chaque sort, pour un joueur pressé : (famille, force)
 FX = {
     'Abandon': ('counter', 0), 'Against the Odds': ('pump', 3), "An Offer You Can't Refuse": ('gear', 0),
@@ -169,6 +182,79 @@ def combat(g, p):
     return a, b, ha, hb
 
 
+def outil(d):
+    """Cette carte peut-elle défendre un champ pendant le tour adverse ?"""
+    return d.hidden or d.name == 'Janna, Savior' or d.typ == 'S' and (d.reaction or d.action) and FX[d.name][0] in DEF
+
+
+def tenue(g, p, l, sauf=-1, m=0, E=0):
+    """Mon champ l tiendra-t-il pendant le tour adverse ? 2 : ma force suffit ; 1 : j'ai de quoi répondre ; 0 : non.
+    sauf : carte qui sera jouée avant ; m : force ajoutée ; E : énergie dépensée."""
+    q = 1 - p; me = m; at = 0
+    for o in g.objs.values():
+        if o.d.typ == 'U':
+            if o.ctl == p and o.loc == l:
+                me += max(0, g.mt(o)) + o.d.shield
+            elif o.ctl == q and o.loc != l:
+                at += max(0, g.mt(o)) + o.d.assault
+    if me >= at:
+        return 2
+    if g.bf[l].fd and g.bf[l].fd[1] == p and (g.cdef[g.bf[l].fd[0]].name != 'Bedeviling Stranger'
+                                              or len(g.units(l, p)) + (m > 0) >= 2):
+        return 1
+    r = g.pen[p] + sum(g.rdy[p]) - E
+    for i in g.hand[p]:
+        if i != sauf and g.cdef[i].E <= r and outil(g.cdef[i]) and not g.cdef[i].hidden:
+            return 1
+    return 0
+
+
+def baron(g, p):
+    """Où en est le plan Baron Nashor : 3 en jeu, 2 dans ma défausse, 1 dans ma main, 0 ailleurs."""
+    if any(o.ctl == p and o.d.name == 'Baron Nashor' for o in g.objs.values()):
+        return 3
+    if any(g.cdef[i].name == 'Baron Nashor' for i in g.trash[p]):
+        return 2
+    return int(any(g.cdef[i].name == 'Baron Nashor' for i in g.hand[p]))
+
+
+def jeter(g, p, i):
+    """Plan Baron : intérêt de mettre cette carte de ma main à la défausse."""
+    d = g.cdef[i]; H = [g.cdef[j].name for j in g.hand[p]]; b = baron(g, p)
+    if d.name == 'Baron Nashor':
+        return 20
+    if d.name in RANIME:
+        return -9 if sum(n in RANIME for n in H) < 2 else -4       # la carte clé : elle ramène le Baron
+    if d.flow:
+        return 9                              # se rejoue depuis la défausse
+    if H.count(d.name) > 1:
+        return 6 + .3 * d.E                   # un double (deux Illaoi : un seul suffit)
+    return .4 * d.E - (3 if b == 3 and d.hidden else 0)
+
+
+def juge(g, p, t):
+    """Ce que le plan ajoute à l'évaluation d'une position (en logit) : un champ tenu, garni et défendable."""
+    s = 0.0
+    if t['baron']:
+        b = baron(g, p)
+        if b == 3:
+            s += t['e_baron']
+        elif any(g.cdef[i].name in RANIME for i in g.hand[p]):
+            s += t['e_pret'] * b / 2          # le Baron est prêt à revenir
+        s += t['e_jetons'] * min(5, sum(o.d.token for o in g.units(ctl=p)))
+    for l in g.bfl():
+        if g.bf[l].ctl == p:
+            n = len(g.units(l, p))
+            if n:
+                s += t['e_tenue'] * tenue(g, p, l) + t['e_unites'] * min(n - 1, 2)
+            f = g.bf[l].fd
+            if n > 1 and f and f[1] == p and g.cdef[f[0]].name == 'Bedeviling Stranger':
+                s += t['e_piege']
+            if any(o.d.name == 'Astral Heron' for o in g.units(l, p)):
+                s += t['e_heron']
+    return s
+
+
 def outcome(a, b, ha, hb, atk):
     """Note du combat pour moi. Un attaquant qui ne tue pas tout est repoussé."""
     ik = a >= hb; dk = b >= ha
@@ -259,8 +345,16 @@ def flip(g, p, d):
     foes = [o for o in g.objs.values() if o.loc == sd.loc and o.ctl != p and o.d.typ == 'U'
             and not (o.unt or o.d.nochoose)]
     if d.typ == 'U':
-        m = d.M + (d.assault if atk else d.shield)
-        return outcome(a + m, b, ha + m, hb, atk) - now
+        m = d.M + (d.assault if atk else d.shield); r = outcome(a + m, b, ha + m, hb, atk)
+        if g.plan and d.name == 'Tideturner':         # échange de place avec ma plus forte unité d'ailleurs
+            x = max([0] + [g.mt(o) for o in g.units(ctl=p) if o.loc != sd.loc])
+            r = max(r, outcome(a + x, b, ha + x, hb, atk))
+        if g.plan and foes and (d.name == 'Janna, Savior' or d.name == 'Bedeviling Stranger'
+                                and len(g.units(sd.loc)) >= 3):
+            for o in foes:                      # l'unité adverse visée quitte le combat
+                x = max(0, g.mt(o))
+                r = max(r, outcome(a + m, b - (0 if o.stun else x), ha + m, hb - max(1, x - o.dmg), atk) + .5)
+        return r - now
     if d.typ == 'G':
         return outcome(a + d.mb, b, ha + d.mb, hb, atk) - now if ha else 0
     fam, k = FX[d.name]
@@ -403,7 +497,10 @@ class Simple:
     def __call__(self, g, p, kind, opts, it):
         if not self.fix:
             self.w = PAR.get(g.names[p], NAIF); self.fix = True
-        g.par = self.w; g.soi = self.soi
+            self.pl = PLAN.get(g.names[p]) if self.plan and g.names else None
+            if self.pl and self.plan == 1:
+                self.pl = SANS
+        g.par = self.w; g.soi = self.soi; g.plan = self.pl is not None
         f = getattr(self, 'c_' + kind, None)
         if f is None:
             return self.other(g, p, kind, opts, it)
@@ -418,8 +515,56 @@ class Simple:
         self.sc = sc                # notes de la dernière décision, lues par la recherche
         return max(range(len(sc)), key=sc.__getitem__)
 
+    plan = 2              # 0 : ancien joueur, sans plan de jeu ; 1 : seulement les gestes de défense ; 2 : plan complet
+    pl = None
+
+    def combo(self, g, p, a):
+        """Astral Heron sur un champ : ma première carte du tour rend la suivante presque gratuite. Gain de cette suivante."""
+        if g.np[p] or not any(o.ctl == p and o.loc >= 2 and o.d.name == 'Astral Heron' for o in g.objs.values()):
+            return 0
+        d = g.cdef[a[1]]; r = g.pen[p] + sum(g.rdy[p]) - (0 if a[2] == 'fd' else d.E); b = 0
+        for i in g.hand[p]:
+            e = g.cdef[i]
+            if i != a[1] and e.E - 2 <= r and (e.reaction or e.action) and FX.get(e.name, ('',))[0] in DEF:
+                b = max(b, flip(g, p, e))
+        return b
+
+    def bonus(self, g, p, a):
+        """Ce que le plan de jeu ajoute à la note d'un coup de la phase principale."""
+        k = a[0]; t = self.pl
+        if k == 'hide' and t['baron']:
+            if baron(g, p) < 3:
+                return 0
+            la = any(o.d.name == 'Baron Nashor' for o in g.units(a[2], p)); n = g.cdef[a[1]].name
+            # Tideturner : ailleurs que chez le Baron, pour l'y amener ; Stranger : là où j'ai 2 unités
+            return t['garde'] if n == 'Tideturner' and not la or n == 'Bedeviling Stranger' and len(g.units(a[2], p)) >= 2 else 0
+        if k == 'hide':
+            if g.cdef[a[1]].name == 'Bedeviling Stranger':       # il lui faut 2 unités : avec lui et l'attaquant, cela fait 4
+                return t['pose'] + (t['piege'] if len(g.units(a[2], p)) >= 2 else 0)
+            return t['pose']
+        if k != 'play':
+            return 0
+        d = g.cdef[a[1]]; L = [l for l in g.bfl() if g.bf[l].ctl == p]; s = 0
+        if t['baron'] and d.name in RANIME and baron(g, p) != 2 and not any(g.cdef[i].name == 'Baron Nashor' for i in g.trash[p]):
+            s -= t['attend']                    # attendre que Baron Nashor soit dans la défausse
+        if t['baron'] and a[2] != 'fd' and baron(g, p) == 3 and d.name in ('Tideturner', 'Bedeviling Stranger'):
+            s -= t['garde']                     # mieux vaut les cacher pour protéger le Baron
+        if d.name == 'Astral Heron' and L:
+            s += t['heron']
+        if d.name == 'Bedeviling Stranger' and a[2] != 'fd':
+            s -= t['piege']                     # il vaut bien plus caché que posé comme simple unité
+        if L and a[2] != 'fd':
+            r = g.pen[p] + sum(g.rdy[p]); n = [g.cdef[i].E for i in g.hand[p] if i != a[1] and outil(g.cdef[i]) and not g.cdef[i].hidden]
+            if n and r >= min(n) > r - d.E and any(tenue(g, p, l) < 2 for l in L):
+                s -= t['res']                   # garder de quoi défendre pendant le tour adverse
+        return s
+
     # -- phase principale
     def score(self, g, p, a):
+        s = self.score0(g, p, a)
+        return s + self.bonus(g, p, a) if self.pl and s > BAD else s
+
+    def score0(self, g, p, a):
         k = a[0]
         if k == 'end':
             return 0
@@ -429,6 +574,12 @@ class Simple:
         if k == 'move':
             if a[1] < 2:
                 return BAD
+            if self.pl and g.bf[a[1]].ctl == p and not g.has(a[1], 1 - p):
+                o = self.renfort(g, p, a[1])
+                return self.pl['renf'] if o else BAD
+            if self.pl and self.pl['marche'] and baron(g, p) == 1:
+                x = attack(g, p, a[1], self.w)       # un Traveling Merchant qui bouge défausse le Baron
+                return x[0] + (self.pl['marche'] if any(o.d.name == 'Traveling Merchant' for o in x[1]) else 0)
             return attack(g, p, a[1], self.w)[0]
         if k == 'equip':
             e = g.objs[a[1]]
@@ -457,8 +608,23 @@ class Simple:
             return len(opts) - 1
         return self.best([self.score(g, p, a) for a in opts])
 
+    def renfort(self, g, p, l):
+        """Unité de ma base à envoyer sur mon champ : seulement si cela le rend défendable."""
+        t = tenue(g, p, l)
+        if t == 2:
+            return None
+        M = [o for o in g.units(ctl=p) if o.loc < 2 and not o.ex and g.canmove(o)]
+        M.sort(key=lambda o: -g.mt(o) - (9 if o.d.name == 'Astral Heron' else 0))
+        for o in M:
+            if t or tenue(g, p, l, m=max(0, g.mt(o)) + o.d.shield) == 2:
+                return o
+        return None
+
     def c_mover(self, g, p, opts, it):
         _, dest, os = it
+        if self.pl and dest >= 2 and g.bf[dest].ctl == p and not g.has(dest, 1 - p):
+            o = None if os else self.renfort(g, p, dest)
+            return opts.index(o.uid) if o and o.uid in opts else len(opts) - 1
         if dest < 2:
             return 0 if not os else len(opts) - 1
         s = {o.uid for o in attack(g, p, dest, self.w)[1]}
@@ -476,6 +642,8 @@ class Simple:
             elif a[0] == 'play':
                 d = g.cdef[a[1]]
                 sc.append(flip(g, p, d) - (0 if a[2] == 'fd' else self.w.fE * d.E + self.w.fP * d.P) + self.w.c.get('f:' + d.name, 0))
+                if self.pl:
+                    sc[-1] = max(sc[-1], .8 * self.combo(g, p, a))
             else:
                 x, y, hx, hy = combat(g, p)
                 sc.append(outcome(x + 2, y, hx + 2, hy, 1) - outcome(x, y, hx, hy, 1) if g.sd.atk == p and hx else BAD)
@@ -521,6 +689,9 @@ class Simple:
             return f[-1] if f else 0
         if s.k == 't':
             return max(range(len(opts)), key=lambda i: -1 if opts[i] is None else g.cdef[opts[i]].E + g.cdef[opts[i]].M)
+        if s.k == 'l' and self.pl and n == 'bedevil':
+            return max(range(len(opts)), key=lambda i: (len(g.units(opts[i])) >= 4) * (1 + sum(g.mt(o) for o in g.units(opts[i], 1 - p))
+                                                                                    + (9 if g.sd and g.sd.loc == opts[i] else 0)))
         if s.k == 'l':
             return max(range(len(opts)), key=lambda i: len(g.units(opts[i], 1 - p)))
         if s.k == 'd':
@@ -529,6 +700,11 @@ class Simple:
         fam, v = FX.get(n, TF.get(n, ('kill', 0)))
         if n == 'Get Excited!':
             v = max([0] + [g.cdef[i].E for i in g.hand[p]])
+        if n == 'tide' and self.pl and g.sd and g.sd.loc == g.here(it):
+            a, b, ha, hb = combat(g, p); atk = g.sd.atk == p; m = g.mt(g.objs[it.src]) if it.src in g.objs else 2
+            now = outcome(a, b, ha, hb, atk)
+            return self.best([0 if u is None else outcome(a + g.mt(g.objs[u]) - m, b, ha + g.mt(g.objs[u]) - m, hb, atk) - now
+                              - .05 * val(g, g.objs[u]) for u in opts])
         cur = it.tg[k]; sc = []
         for u in opts:
             if u is None:
@@ -591,6 +767,9 @@ class Simple:
                 sc.append(5)
             elif g.bf[l].ctl == p:
                 enemy = sum(g.mt(o) for o in g.units(ctl=1 - p) if o.loc < 2)
+                if self.pl:
+                    sc.append(self.w.defend + self.pl['tient'] if tenue(g, p, l, it.id, d.M + d.shield) else self.w.base - self.pl['abri'])
+                    continue
                 sc.append(self.w.defend if m < enemy + 2 else .9)
             else:
                 sc.append(3 if not f else 0)
@@ -630,6 +809,8 @@ class Simple:
     def c_discard(self, g, p, opts, it):
         n = sum(g.rdy[p]) + sum(g.exh[p])
         ray = self.keepcost(g, p)
+        if self.pl and self.pl['baron']:
+            return max(range(len(opts)), key=lambda i: jeter(g, p, opts[i]))
 
         def s(i):
             d = g.cdef[i]
@@ -652,6 +833,19 @@ class Simple:
         return max(range(len(opts)), key=lambda i: g.cdef[opts[i]].E if g.cdef[opts[i]].E <= n + 1 else -1)
 
     def c_pick(self, g, p, opts, it):
+        if self.pl and self.pl['baron']:
+            H = [g.cdef[i].name for i in g.hand[p]]; b = baron(g, p); r = sum(g.rdy[p]) + sum(g.exh[p])
+
+            def note(i):
+                if i is None:
+                    return -1
+                d = g.cdef[i]
+                if d.name == 'Baron Nashor':     # à la défausse avec Lightning Rush, sauf si je peux le payer
+                    return 30 if r >= 9 and b < 3 else -.5
+                if d.name in RANIME:
+                    return 20 if b < 3 and not any(n in RANIME for n in H) else 3
+                return -.2 if d.flow and it.d.name == 'Lightning Rush' else d.E if d.E <= r + 1 else .5
+            return max(range(len(opts)), key=lambda i: note(opts[i]))
         n = sum(g.rdy[p]) + sum(g.exh[p])
         return max(range(len(opts)), key=lambda i: -1 if opts[i] is None else
                    g.cdef[opts[i]].E if g.cdef[opts[i]].E <= n + 1 else .5)
@@ -688,6 +882,9 @@ class Simple:
             m = g.objs.get(it.src)
             if m is None:
                 return 0
+            if self.pl and g.sd and g.sd.loc == m.loc:      # amener une unité forte, même depuis un autre de mes champs
+                a, b, ha, hb = combat(g, p); atk = g.sd.atk == p; z = g.mt(m); y = outcome(a, b, ha, hb, atk)
+                return int(any(o.loc != m.loc and outcome(a + g.mt(o) - z, b, ha + g.mt(o) - z, hb, atk) > y for o in g.units(ctl=p)))
             if m.loc >= 2:
                 return int(any(o.loc < 2 and g.mt(o) > g.mt(m) for o in g.units(ctl=p)))
             return 0

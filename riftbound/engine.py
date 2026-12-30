@@ -122,12 +122,12 @@ COPY2 = ('hand', 'deck', 'trash', 'ban', 'rdeck', 'rdy', 'exh')
 COPY1 = ('champ', 'pts', 'xp', 'pen', 'lex', 'lemp', 'tcount', 'np', 'eqp', 'died', 'disc', 'nbaron', 'nelder',
          'nrek', 'nez', 'extra', 'ashe', 'cdef', 'kn', 'newtr')
 COPY0 = ('own', 'leg', 'over', 'winner', 'turn', 'tp', 'first', 'ph', 'prio', 'passes', 'chst', 'nuid', 'ev', 'rs',
-         'decree', 'flags', 'names', 'endreason', 'mull', 'soi')
+         'decree', 'flags', 'names', 'endreason', 'mull', 'soi', 'plan')
 
 
 class Game:
     def __init__(self):
-        self.soi = 1; self.agents = None; self.log = None; self.choices = None; self.script = None; self.keep = False
+        self.soi = 1; self.plan = 0; self.agents = None; self.log = None; self.choices = None; self.script = None; self.keep = False
         self.safe = None; self.since = []; self.stop = None
 
     # ------------------------------------------------------------------ création

@@ -1,0 +1,24 @@
+{
+ "Vex": {
+  "tient": 2,
+  "abri": 1,
+  "res": 1.5,
+  "pose": 1.5,
+  "renf": 1.5,
+  "heron": 1.5,
+  "piege": 2,
+  "e_tenue": 0.25,
+  "e_unites": 0.15,
+  "e_heron": 0.3,
+  "e_piege": 0.3
+ },
+ "Kennen": {
+  "baron": 1,
+  "attend": 4,
+  "garde": 2,
+  "marche": 3,
+  "e_pret": 0.6,
+  "e_baron": 0.4,
+  "e_jetons": 0.08
+ }
+}

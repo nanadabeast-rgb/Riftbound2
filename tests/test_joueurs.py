@@ -7,6 +7,9 @@ from riftbound.search import Search
 from riftbound.value import value, feats, NAMES, W
 
 
+from riftbound.cards import CARDS
+
+
 def test_rien_de_cache():
     """Même situation visible, mais main adverse, pioches et runes changées en secret : même décision."""
     for d in (('Vex', 'Fiora'), ('Diana', "Rek'Sai")):
@@ -162,3 +165,62 @@ if __name__ == '__main__':
     for k, f in list(globals().items()):
         if k.startswith('test_'):
             f(); print('ok', k)
+
+
+def stranger(n, plan=2):
+    """n unités de Vex sur un champ, Bedeviling Stranger caché ; une grosse unité attaque."""
+    L = lab(runes=0); g = L.g; g.names = ['Vex', 'B']; L.put('Vex, Apathetic', 0, 2)
+    if n > 1:
+        L.put('Mutated Mouser', 0, 2)
+    L.hide('Bedeviling Stranger', 2); L.put('Mega-Mech', 1); g.rdy = [[0] * 6, [0] * 6]; g.tp = 1
+    s = make('simple', 1); s.plan = plan; g.agents[0] = s
+    g.agents[1] = lambda g_, p, k, o, it: 0 if k == 'mover' else len(o) - 1
+    g.do(1, next(a for a in g.acts(1) if a == ('move', 2)))
+    for _ in range(40):
+        g.step()
+        if g.sd is None and g.bf[2].con < 0 and not g.chain:
+            break
+    return '\n'.join(L.log), g
+
+
+def test_stranger_defend_a_deux():
+    """Plan de Vex : 2 unités + Stranger caché + 1 attaquant = 4 unités, l'attaquant repart en main sans rien dépenser."""
+    s, g = stranger(2); assert 'joue Bedeviling Stranger (carte cachée)' in s, s[-900:]
+    assert g.bf[2].ctl == 0 and len(g.units(2, 0)) == 3 and not g.units(ctl=1), s[-900:]
+
+
+def test_stranger_se_cache():
+    """Avec 2 unités sur mon champ, Stranger se cache au lieu d'être posé."""
+    L = lab(runes=2); g = L.g; g.names = ['Vex', 'B']; L.put('Vex, Apathetic', 0, 2, ex=1); L.put('Mutated Mouser', 0, 2, ex=1)
+    L.put('Mega-Mech', 1); L.hand('Bedeviling Stranger'); g.agents[0] = make('simple', 1); s = turn(L)
+    assert g.bf[2].fd and g.bf[2].fd[1] == 0, s
+
+
+def test_plan_baron_defausse():
+    """Plan de Kennen : jeter Baron Nashor, sinon un double ; garder Soulgorger."""
+    il = 'Illaoi, Prophet of the Great Kraken'
+    for main, veut in ((['Soulgorger', il, il], il), (['Soulgorger', 'Baron Nashor', 'Hunting Dog'], 'Baron Nashor')):
+        L = lab(); g = L.g; g.names = ['Kennen', 'B']; ids = [L.hand(x) for x in main]; s = make('simple', 1)
+        i = s(g, 0, 'discard', ids, None); assert g.cdef[ids[i]].name == veut
+
+
+def test_plan_baron_lightning_rush():
+    """Lightning Rush montre Baron et Soulgorger : prendre Soulgorger, laisser Baron aller à la défausse."""
+    L = lab(); g = L.g; g.names = ['Kennen', 'B']
+    ids = [L.hand(x) for x in ('Baron Nashor', 'Soulgorger', 'Hunting Dog')]; g.hand[0] = []
+    g.rdy[0] = [2] * 2 + [0] * 4
+    class I: d = CARDS['Lightning Rush']
+    s = make('simple', 1); assert g.cdef[ids[s(g, 0, 'pick', ids + [None], I)]].name == 'Soulgorger'
+
+
+def test_plan_tideturner_amene_le_baron():
+    """Tideturner caché sur mon autre champ : quand on l'attaque, le Baron prend sa place et gagne le combat."""
+    L = lab(runes=0); g = L.g; g.names = ['Kennen', 'B']; L.put('Baron Nashor', 0, 3); L.put('Recruit', 0, 2); L.hide('Tideturner', 2)
+    L.put('Mega-Mech', 1); g.rdy = [[0] * 6, [0] * 6]; g.tp = 1; g.agents[0] = make('simple', 1)
+    g.agents[1] = lambda g_, p, k, o, it: 0 if k == 'mover' else len(o) - 1
+    g.do(1, next(a for a in g.acts(1) if a == ('move', 2)))
+    for _ in range(40):
+        g.step()
+        if g.sd is None and g.bf[2].con < 0 and not g.chain:
+            break
+    s = '\n'.join(L.log); assert 'joue Tideturner (carte cachée)' in s and g.bf[2].ctl == 0 and not g.units(ctl=1), s[-900:]
