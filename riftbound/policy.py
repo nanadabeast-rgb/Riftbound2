@@ -45,6 +45,8 @@ PAR = charge(os.path.join(os.path.dirname(__file__), '..', 'data', 'reglages.jso
 #  reserve : garder Star-Crossed pour une grosse unité (7 de Might ou plus, ou Rift Herald) ; renvoi : Rebuke ou Star-Crossed sur
 #  Rift Herald plutôt que de la tuer ; tuer : envie d'attaquer un champ où se trouve Rift Herald (négatif : l'éviter)
 #  prudent : une carte cachée adverse, deck violet (Chaos) : proposer des échanges avec de petites unités, pas avec la plus forte
+#  cache : ne pas cacher Stranger sans 2 unités sur place, ni payer une rune qui manquera au tour suivant ; ordre : bouger avant de poser des unités ;
+#  cle : ne pas défausser The Empyrean sans carte pour la ramener, ni une grosse unité jouable au prochain tour
 #  soldat : un Sand Soldier prend un équipement libre au lieu de voler celui d'un autre ; legende : ne pas jouer Azir si cela empêche équipement + légende ;
 #  hall : utiliser la légende avant de prendre Hall of Legends, qui la redresse
 #  finir : garder Azir pour les derniers points ; arise : jouer Arise! à partir de 3 équipements, mieux 4 ; tour1 : envie du premier équipement du tour ; casse : prix d'un équipement visé
@@ -53,7 +55,7 @@ PAR = charge(os.path.join(os.path.dirname(__file__), '..', 'data', 'reglages.jso
 #  qui a conquis ; faible : prendre un champ vide avec la plus petite unité ; arme : garder Spinning Axe et Long Sword pour les combats
 #  tardif : garder Draven, Showboat pour la fin
 #  baron : 1 = plan Baron Nashor (le défausser puis le rejouer) ; attend : gêne à dépenser The Harrowing ou Soulgorger sans Baron
-SANS = dict(soldat=0, legende=0, hall=0, reserve=0, tuer=0, renvoi=0, assaut=0, prise=0, prudent=0, arise=0, tient=0, abri=-9, res=0, pose=0, renf=-9, heron=0, piege=0, baron=0, attend=0, garde=0, marche=0,
+SANS = dict(cache=1, ordre=0, cle=1, soldat=0, legende=0, hall=0, reserve=0, tuer=0, renvoi=0, assaut=0, prise=0, prudent=0, arise=0, tient=0, abri=-9, res=0, pose=0, renf=-9, heron=0, piege=0, baron=0, attend=0, garde=0, marche=0,
             finir=0, tour1=0, casse=0, herald=0, embuscade=0, warp=0, patience=0, double=0, faible=0, arme=0, tardif=0,
             e_finir=0, e_equip=0, e_herald=0, e_embuscade=0, e_double=0, e_tenue=0, e_unites=0, e_heron=0, e_piege=0, e_pret=0, e_baron=0, e_jetons=0)
 PLAN = {k: {**SANS, **v} for k, v in json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'plans.json'))).items()}
@@ -70,6 +72,7 @@ def le_plan(g, p):
 TOUR1 = [1]          # règle du premier tour au mulligan ; [0] pour mesurer sans elle
 RANIME = ('Soulgorger', 'The Harrowing')
 GROS = {'Baron Nashor': 20, 'The Empyrean': 12}               # à défausser pour les ramener ensuite
+COMBAT = {'pump', 'atk', 'bounce', 'stun', 'weak', 'swap', 'dmg', 'kill', 'counter'}
 DEF = {'pump', 'bounce', 'stun', 'weak', 'swap'}
 
 
@@ -278,9 +281,33 @@ def baron(g, p):
     return int(any(g.cdef[i].name in GROS for i in g.hand[p]))
 
 
-def jeter(g, p, i):
+def runes(g, p):
+    return sum(g.rdy[p]) + sum(g.exh[p])
+
+
+def cache_vaine(g, p, i, l):
+    """Cacher cette carte ici est-il un gaspillage ? Stranger seule n'a pas d'effet ; la rune recyclée peut manquer au tour suivant."""
+    if g.pts[p] >= 6 or danger(g, p):
+        return False
+    if g.cdef[i].name == 'Bedeviling Stranger' and len(g.units(l, p)) < 2:
+        return True
+    n = runes(g, p) + 2                          # énergie du prochain tour si je ne recycle rien
+    return any(g.cdef[j].E == n and g.cdef[j].typ == 'U' and n >= 5 for j in g.hand[p] if j != i)
+
+
+def garder_cle(g, p, i):
+    """Carte à ne pas défausser : The Empyrean sans moyen de la ramener, ou une grosse unité jouable au prochain tour."""
+    d = g.cdef[i]
+    if d.name == 'The Empyrean':
+        return not any(g.cdef[j].name in RANIME for j in g.hand[p])
+    return d.typ == 'U' and d.name not in GROS and 5 <= d.E <= runes(g, p) + 2 and sum(g.cdef[j].name == d.name for j in g.hand[p]) < 2
+
+
+def jeter(g, p, i, cle=1):
     """Plan Baron : intérêt de mettre cette carte de ma main à la défausse."""
     d = g.cdef[i]; H = [g.cdef[j].name for j in g.hand[p]]; b = baron(g, p)
+    if cle and garder_cle(g, p, i):
+        return -3
     if d.name in GROS:
         return GROS[d.name]
     if d.name in RANIME:
@@ -685,6 +712,8 @@ class Simple:
     def bonus(self, g, p, a):
         """Ce que le plan de jeu ajoute à la note d'un coup de la phase principale."""
         k = a[0]; t = self.pl
+        if k == 'hide' and t['cache'] and cache_vaine(g, p, a[1], a[2]):
+            return -9
         if k == 'hide' and t['baron'] and not (t['embuscade'] and g.cdef[a[1]].name == 'Temporal Breach'):
             if baron(g, p) < 3:
                 return 0
@@ -797,7 +826,24 @@ class Simple:
     def c_main(self, g, p, opts, it):
         if g.turn == self.halt:
             return len(opts) - 1
-        return self.best([self.score(g, p, a) for a in opts])
+        sc = [self.score(g, p, a) for a in opts]
+        if self.pl and self.pl['ordre']:             # bouger d'abord : l'énergie reste libre pour les sorts du combat
+            m = [i for i, a in enumerate(opts) if a[0] == 'move' and a[1] >= 2 and sc[i] > 0]
+            if m:
+                h = max(sc[i] for i in m)
+                for i, a in enumerate(opts):
+                    if a[0] == 'play' and sc[i] >= h and g.cdef[a[1]].typ == 'U' and not self.aide(g, p, a):
+                        sc[i] = h - .01
+        return self.best(sc)
+
+    def aide(self, g, p, a):
+        """Cette unité doit-elle être posée avant de bouger ? Non si elle prend l'énergie d'un sort de combat de ma main."""
+        d = g.cdef[a[1]]; e = dispo(g, p)
+        if a[2] == 'fd' or d.deploy or d.ambush or 'play' in d.tr or d.accel and e >= d.E + 1:
+            return True
+        # sans sort de combat dont cette unité prendrait l'énergie, l'ordre ne change rien
+        return not any(c.typ == 'S' and (c.reaction or c.action) and FX.get(c.name, ('',))[0] in COMBAT and c.E <= e < c.E + d.E
+                       for c in (g.cdef[i] for i in g.hand[p]))
 
     def renfort(self, g, p, l):
         """Unité de ma base à envoyer sur mon champ : seulement si cela le rend défendable."""
@@ -1030,7 +1076,7 @@ class Simple:
         n = sum(g.rdy[p]) + sum(g.exh[p])
         ray = self.keepcost(g, p)
         if self.pl and self.pl['baron']:
-            return max(range(len(opts)), key=lambda i: jeter(g, p, opts[i]))
+            return max(range(len(opts)), key=lambda i: jeter(g, p, opts[i], self.pl['cle']))
 
         def s(i):
             d = g.cdef[i]

@@ -9,7 +9,7 @@
 Toutes les options sont comparées dans les mêmes mondes. Les moins bonnes sont éliminées en route."""
 import math
 from .engine import Illegal
-from .policy import Simple, FX, BAD, val, PLAN, RANIME, juge, decisif
+from .policy import Simple, FX, BAD, val, PLAN, RANIME, juge, decisif, cache_vaine, garder_cle
 from . import value as V
 
 # décisions laissées au joueur simple : sans enjeu ou presque
@@ -189,6 +189,7 @@ class Search:
                 return self.trie(g, p, kind, opts, it, k)
         if self.plan > 1 and kind == 'discard' and PLAN.get(g.names[p], {}).get('baron'):
             k = [i for i, o in enumerate(opts) if g.cdef[o].name not in RANIME]      # ne jamais jeter ce qui ramène le Baron
+            k = [i for i in k if self.util < 2 or not garder_cle(g, p, opts[i])] or k
             if g.names and k and len(k) < len(opts):
                 return self.trie(g, p, kind, opts, it, k)
         if self.util > 1 and kind == 'target' and it.kind == 'card' and (
@@ -207,6 +208,11 @@ class Search:
             return int(self.pol.rnd() * len(opts))
         since = [(-1, 0) if q != p and k == 'mulligan' else (i, n) for i, n, q, k in g.since]
         r = self.think(g.safe, g.kn, p, kind, opts, base, since)
+        if self.util > 1 and kind == 'main' and self.info and opts[r][0] == 'play' and g.cdef[opts[r][1]].typ == 'U' and not self.pol.aide(g, p, opts[r]):
+            S = self.info[1]          # presque aussi bien : bouger d'abord et garder l'énergie pour les sorts du combat
+            m = [i for i in S if opts[i][0] == 'move' and opts[i][1] >= 2 and S[i] >= S[r] - .03]
+            if m:
+                r = max(m, key=lambda i: S[i])
         if r != base and self.info and kind in ('main', 'focus', 'react'):
             # erreur évitée : ce que le joueur simple aurait fait, ce qui est joué, gain estimé (en points de victoire)
             S = self.info[1]; d = round(100 * (S[r] - S[base]), 1)
@@ -216,6 +222,11 @@ class Search:
 
     def vain(self, g, p, kind, o):
         """Sort de force joué depuis la main alors que rien ne menace : il servirait mieux plus tard."""
+        if self.util > 1 and kind == 'main' and o[0] == 'hide':
+            return cache_vaine(g, p, o[1], o[2])
+        if self.util > 1 and kind in ('focus', 'react') and o[0] == 'play' and o[2] == 'fd' and g.cdef[o[1]].name == 'Bedeviling Stranger':
+            l = next((l for l in g.bfl() if g.bf[l].fd and g.bf[l].fd[0] == o[1]), -1)     # rien à faire fuir ici : garder le bluff
+            return l >= 0 and not g.has(l, 1 - p)
         if self.plan > 1 and kind == 'focus' and o[0] == 'play' and o[2] == 'fd' and g.cdef[o[1]].name == 'Bedeviling Stranger':
             l = next((l for l in g.bfl() if g.bf[l].fd and g.bf[l].fd[0] == o[1]), -1)     # dévoilé loin du combat, sans effet
             return l >= 0 and g.sd is not None and g.sd.loc != l and not g.has(l, 1 - p)

@@ -179,6 +179,15 @@ Azir, début de partie (consigne du joueur) : chaque tour, d'abord un équipemen
   (réglage `soldat`). Gain d'Azir : +3,8 ± 1,5 contre Draven, +1,8 à +2,9 contre les six autres (joueur rapide).
 - Garder Azir pour la fin (`finir`) : environ +3 points contre Kai'Sa (activé), rien de net ou un peu moins bien ailleurs.
 
+## Prévoir le tour suivant (consignes du joueur, tous les decks)
+- Défausse (Traveling Merchant) : garder The Empyrean tant que ni Soulgorger ni The Harrowing n'est en main, et garder une grosse unité
+  jouable au prochain tour (Mega-Mech avec 7 énergies).
+- Cacher Bedeviling Stranger seulement avec 2 unités sur place ; ne cacher aucune carte si la rune recyclée empêche la grosse unité du tour suivant.
+- Ne pas dévoiler Stranger quand personne n'attaque son champ : elle sert encore de bluff.
+- Bouger avant de poser des unités quand on a un sort de combat en main : l'énergie reste libre.
+Mesures (joueur rapide, 11 200 parties par règle) : règle sur les cartes cachées +0,6 ± 0,4, Draven +2,8 ± 1,6 ; défausse 0,0 ± 0,1.
+« Bouger avant » appliqué à la lettre par le joueur rapide coûte 3,0 ± 1,8 points à Draven : seul le joueur avancé l'utilise, quand les deux ordres se valent.
+
 ## Mulligan (consigne du joueur, tous les decks)
 Sans unité jouable au premier tour, changer 2 cartes pour en chercher une (Azir : équipement + légende). S'il y en a une seule, la garder.
 Mesure sur 16 800 parties (joueur rapide) : +0,3 ± 0,4 point en moyenne ; Vex +1,2 ± 1,0 ; aucun deck n'y perd nettement.

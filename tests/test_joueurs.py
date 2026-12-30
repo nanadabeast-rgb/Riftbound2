@@ -283,6 +283,29 @@ def test_stupefy():
     it.d = CARDS['Discipline']; r.normal(g, 0, 'target', [m.uid, f.uid], it); assert vu[1] == [0]
 
 
+def test_defausse_carte_cle():
+    """The Empyrean reste en main sans Soulgorger ni The Harrowing, et Mega-Mech aussi s'il est jouable au prochain tour."""
+    from riftbound.policy import garder_cle, cache_vaine
+    L, g, s = plan('Diana', runes=0); g.hand[0] = []; g.rdy[0] = [0, 0, 5, 0, 0, 0]; g.exh[0] = [0] * 6; g.pts = [0, 0]
+    b, t, m, e = [L.hand(n) for n in ('Bedeviling Stranger', 'Temporal Breach', 'Mega-Mech', 'The Empyrean')]
+    pol = Simple(1); pol.plan = 2; pol(g, 0, 'main', [('end',)], None)
+    assert pol.c_discard(g, 0, [b, t, m, e], None) in (0, 1) and garder_cle(g, 0, m)
+    L.put('Traveling Merchant', 0, 2); g.bf[2].ctl = 0; assert cache_vaine(g, 0, t, 2)      # 5 runes : Mega-Mech au prochain tour
+    g.hand[0].remove(m); assert not cache_vaine(g, 0, t, 2) and cache_vaine(g, 0, b, 2)     # Stranger avec une seule unité
+    g.hand[0].append(L.hand('Soulgorger')); assert pol.c_discard(g, 0, [b, t, e], None) == 2
+
+
+def test_bouger_avant_de_poser():
+    """Prendre un champ libre avant de poser une unité à la base ; garder Stranger cachée si personne n'attaque son champ."""
+    from types import SimpleNamespace as N
+    L, g, s = plan('Draven'); L.put('Noxus Hopeful'); g.hand[0] = []; L.hand('Vex, Apathetic'); L.hand('Rebuke'); g.rdy[0] = [0, 0, 0, 0, 0, 0]; g.rdy[0][0] = 3; g.rdy[0][4] = 2; pol = Simple(1); pol.plan = 2
+    pol(g, 0, 'main', [('end',)], None); s = next(v for v in vars(pol).values() if hasattr(v, 'pl')) if not hasattr(pol, 'pl') else pol
+    s.pl = {**s.pl, 'ordre': 1}; o = g.acts(0) + [('end',)]; assert o[pol(g, 0, 'main', o, None)][0] == 'move'
+    j = next(a for a in o if a[0] == 'play' and g.cdef[a[1]].typ == 'U'); assert not pol.aide(g, 0, j)      # elle prendrait l'énergie de Rebuke
+    L.put('Traveling Merchant', 0, 2); g.bf[2].ctl = 0; i = L.hide('Bedeviling Stranger', 2, 0); r = Search(1, util=2); i = g.bf[2].fd[0]
+    assert r.vain(g, 0, 'react', ('play', i, 'fd')); L.put('Mega-Mech', 1, 2); assert not r.vain(g, 0, 'react', ('play', i, 'fd'))
+
+
 def test_soldat_garde_les_equipements():
     """Un nouveau Sand Soldier prend un équipement libre ; il ne vole pas celui d'un autre soldat."""
     L, g, s = plan('Azir'); m = L.put('Sand Soldier', 0, 2); e = L.put('Doran\'s Shield'); h = L.put('Eye of the Herald'); g.attach(e, m)
