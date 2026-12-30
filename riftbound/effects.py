@@ -813,6 +813,13 @@ def _(g, it):
         g.token(it.ctl, 'Gold', it.ctl)
 
 
+def vues(g, p, c, i=None):
+    """Récit seulement : cartes regardées puis recyclées (vues par le joueur p seul)."""
+    if g.log is not None:
+        r = [g.cdef[j].name for j in c if j != i]
+        g.say(f"{g.nm(p)} regarde {len(c)} carte(s)" + (' et ne prend rien' if i is None else '') + f" ; recycle : {', '.join(r) or 'rien'}.")
+
+
 def pick_reveal(g, it, n, ok):
     """Regarde n cartes, peut en révéler une vérifiant ok et la piocher ; recycle le reste."""
     p = it.ctl; c = g.look(p, n)
@@ -820,6 +827,7 @@ def pick_reveal(g, it, n, ok):
     i = g.ask(p, 'pick', l + [None], it)
     if i is not None:
         g.revealed(p, i); g.to_hand(i); g.say(f'{g.nm(p)} révèle et prend {g.cdef[i].name}.')
+    vues(g, p, c, i)
     g.recycle([j for j in c if j != i])
 
 
@@ -1073,6 +1081,7 @@ def _(g, it):
     i = g.ask(p, 'pick', l + [None], it)
     if i is not None:
         g.qplay(p, i, 'ban')
+    vues(g, p, c, i)
     g.recycle([j for j in c if j != i])
 
 

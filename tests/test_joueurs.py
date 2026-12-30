@@ -117,6 +117,35 @@ def test_lame_sur_unite_condamnee():
     assert len(g.hand[0]) == 2
 
 
+def lame_en_combat(fort):
+    """Combat perdu en défense, avec une Hidden Blade cachée. Renvoie le journal et la partie."""
+    L = lab(runes=1); g = L.g; L.put('Recruit', 0, 2); L.put('Recruit', 0, 2); L.hide('Hidden Blade', 2)
+    if fort:
+        g.agents[0] = make('simple', 1)       # la règle seule : ici la pioche ne contient que des Mega-Mech, piocher y vaut trop
+    x = L.put('Mega-Mech' if fort else 'Recruit', 1); y = L.put('Mega-Mech' if fort else 'Recruit', 1)
+    if not fort:
+        x.tm = y.tm = 4                       # grosses pour ce tour seulement
+    g.tp = 1; g.rdy = [[0] * 6, [0] * 6]
+    g.agents[1] = lambda g_, p, k, o, it: 0 if k == 'mover' else len(o) - 1
+    g.do(1, next(a for a in g.acts(1) if a == ('move', 2)))
+    for _ in range(40):
+        g.step()
+        if g.sd is None and not g.bf[2].con >= 0 and not g.chain:
+            break
+    return '\n'.join(L.log), g
+
+
+def test_lame_combat_perdu_petite_unite():
+    """Remarque du joueur : unité condamnée, adversaire faible gonflé pour un tour -> tuer la sienne et piocher 2."""
+    s, g = lame_en_combat(False); assert 'A joue Hidden Blade (carte cachée) sur Recruit (A' in s, s[-900:]
+    assert len(g.hand[0]) == 2
+
+
+def test_lame_combat_perdu_unite_majeure():
+    """Contre une unité majeure, la tuer vaut les 2 cartes données."""
+    s, g = lame_en_combat(True); assert 'A joue Hidden Blade (carte cachée) sur Mega-Mech (B' in s, s[-900:]
+
+
 def test_pas_de_suicide():
     """Ne pas attaquer une unité bien plus forte sans rien pour gagner."""
     L = lab(runes=0); L.put('Recruit', 0); L.put('Mega-Mech', 1, 2); L.put('Mega-Mech', 1, 3); L.g.pts = [2, 2]

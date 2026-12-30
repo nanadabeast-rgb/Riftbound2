@@ -122,12 +122,12 @@ COPY2 = ('hand', 'deck', 'trash', 'ban', 'rdeck', 'rdy', 'exh')
 COPY1 = ('champ', 'pts', 'xp', 'pen', 'lex', 'lemp', 'tcount', 'np', 'eqp', 'died', 'disc', 'nbaron', 'nelder',
          'nrek', 'nez', 'extra', 'ashe', 'cdef', 'kn', 'newtr')
 COPY0 = ('own', 'leg', 'over', 'winner', 'turn', 'tp', 'first', 'ph', 'prio', 'passes', 'chst', 'nuid', 'ev', 'rs',
-         'decree', 'flags', 'names', 'endreason', 'mull')
+         'decree', 'flags', 'names', 'endreason', 'mull', 'soi')
 
 
 class Game:
     def __init__(self):
-        self.agents = None; self.log = None; self.choices = None; self.script = None; self.keep = False
+        self.soi = 1; self.agents = None; self.log = None; self.choices = None; self.script = None; self.keep = False
         self.safe = None; self.since = []; self.stop = None
 
     # ------------------------------------------------------------------ création
@@ -356,13 +356,14 @@ class Game:
         c = self.look(p, n); keep = []; rec = []
         for i in c:
             (rec if self.ask(p, 'predict', (0, 1), ('id', i)) else keep).append(i)
+        noms = ', '.join(self.cdef[i].name for i in rec) if self.log is not None else ''
         while keep:       # le premier choisi sera pioché en premier
             order = []
             while keep:
                 i = self.ask(p, 'order', keep, None); keep = [k for k in keep if k != i]; order.append(i)
             self.deck[p] += order[::-1]
         self.recycle(rec)
-        self.say(f'{self.nm(p)} regarde {len(c)} carte(s), en recycle {len(rec)}.')
+        self.say(f'{self.nm(p)} regarde {len(c)} carte(s) ; recycle : {noms or "rien"}.')
 
     def mill(self, p, n):
         for _ in range(n):

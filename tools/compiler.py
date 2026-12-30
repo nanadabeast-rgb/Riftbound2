@@ -21,7 +21,7 @@ LOC = {'payable': 'r=list, x=list, w=list, have=cython.int, n=cython.int, uni=cy
 
 def pxd(out):
     g = Game.new([DECKS['Azir'], DECKS['Vex']], 1, agents=[make('simple', 1), make('simple', 2)]); g.run()
-    att = sorted(set(vars(g)) | {'par', 'agents', 'log', 'choices', 'script', 'keep', 'safe', 'since', 'stop', 'sd'})
+    att = sorted(set(vars(g)) | {'par', 'soi', 'agents', 'log', 'choices', 'script', 'keep', 'safe', 'since', 'stop', 'sd'})
     typ = {'objs': 'dict', **{k: 'list' for k in ('hand', 'deck', 'trash', 'cdef', 'kn', 'bf', 'chain', 'newtr', 'pts', 'rdy', 'exh', 'leg', 'own', 'champ', 'xp', 'pen', 'ppw')},
            **{k: 'int' for k in ('turn', 'tp', 'first', 'ph', 'prio', 'passes', 'chst', 'ev', 'nuid', 'over', 'winner', 'decree')}}
     ob = {k: 'int' for k in Obj.__slots__}; ob.update(d='D', eq='object', mighty='bint')

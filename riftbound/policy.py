@@ -185,10 +185,36 @@ def outcome(a, b, ha, hb, atk):
     return -2 if atk else 3
 
 
+def condamne(g, p):
+    """Mes unités vont-elles toutes mourir dans ce combat sans tuer tous les adversaires ?"""
+    if not g.soi or g.sd is None or not g.sd.combat:
+        return False
+    a, b, ha, hb = combat(g, p)
+    return ha > 0 and hb > 0 and a < hb and b >= ha
+
+
+def lame(g, p, o):
+    """Hidden Blade quand mes unités sont condamnées : piocher 2 en tuant la mienne, ou donner 2 cartes pour tuer une unité majeure.
+    Seule compte la force durable : un bonus de ce tour ne vaut rien au tour suivant."""
+    if o.ctl == p:
+        return SOI if o.loc == g.sd.loc else -9
+    v = val(g, o) - o.tm
+    if o.loc == g.sd.loc:
+        a, b, ha, hb = combat(g, p); m = max(0, g.mt(o)); atk = g.sd.atk == p
+        if outcome(a, b - (0 if o.stun else m), ha, hb - max(1, m - o.dmg), atk) >= 3:
+            v += 6                       # le combat est gagné ou le champ est gardé
+    return v
+
+
+SOI = 4.5
+
+
 def tval(g, p, it, fam, k, o):
     """Intérêt de viser l'objet o avec un effet de famille fam et de force k."""
     foe = o.ctl != p; v = val(g, o); at = 1.5 if o.loc >= 2 else 0
     if fam in ('kill', 'bounce'):
+        if it is not None and it.d.name == 'Hidden Blade' and it.kind == 'card' and condamne(g, p):
+            return lame(g, p, o)
         if fam == 'bounce':
             v = v * .75 - (1 if o.d.token is False else 0) + (1.5 if o.d.token else 0)
         else:
@@ -259,6 +285,8 @@ def flip(g, p, d):
             else:
                 r = outcome(a, b - (0 if o.stun else m), ha, hb - h, atk) + .5
             best = max(best, r)
+        if d.name == 'Hidden Blade' and condamne(g, p):
+            best = max(best, now + 2.5)         # au pire, tuer mon unité perdue et piocher 2
         if fam == 'decree' and a >= len(foes):
             best = max(best, 5)
     elif fam == 'swap' and foes and ha:
@@ -375,7 +403,7 @@ class Simple:
     def __call__(self, g, p, kind, opts, it):
         if not self.fix:
             self.w = PAR.get(g.names[p], NAIF); self.fix = True
-        g.par = self.w
+        g.par = self.w; g.soi = self.soi
         f = getattr(self, 'c_' + kind, None)
         if f is None:
             return self.other(g, p, kind, opts, it)
@@ -420,6 +448,7 @@ class Simple:
             return self.w.cache + self.w.c.get('h:' + d.name, 0) + (self.w.caches if d.typ == 'S' else 0) if sum(g.rdy[p]) + sum(g.exh[p]) > 2 else -1
         return 0
 
+    soi = 1               # 0 : ancien joueur, qui ne tuait pas sa propre unité condamnée au combat
     sc = None
     halt = -1             # simulations : tour pendant lequel on s'arrête après le coup étudié
 

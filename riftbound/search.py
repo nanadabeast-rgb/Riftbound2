@@ -9,7 +9,7 @@
 Toutes les options sont comparées dans les mêmes mondes. Les moins bonnes sont éliminées en route."""
 import math
 from .engine import Illegal
-from .policy import Simple, FX, BAD
+from .policy import Simple, FX, BAD, val
 from . import value as V
 
 # décisions laissées au joueur simple : sans enjeu ou presque
@@ -79,11 +79,12 @@ class Suite:
 class Search:
     keep = True
 
-    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0):
+    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1):
         self.seed = seed * 7919 + 17
         self.n = int(n); self.h = int(h); self.eps = eps; self.tie = tie; self.m = int(m)
         self.cap = int(cap); self.rep = int(rep); self.prior = prior
-        self.pol = Simple(seed)
+        self.pol = Simple(seed); self.soi = self.pol.soi = int(soi)
+        self.cible = int(cible)   # entre deux unités adverses qui mourraient, ne pas gaspiller le sort sur la petite
         self.W = V.load(wf) if wf else V.W       # wf=0 : poids écrits à la main
         self.util = int(util)     # 1 : pas de sort de force dans un affrontement sans adversaire ; 2 : ni pendant sa phase principale
         self.plus = int(plus)     # séries en plus quand les deux meilleurs coups sont presque à égalité
@@ -101,6 +102,10 @@ class Search:
             return self.pol(g.view(p), p, kind, opts, it)
         if self.util and kind in ('focus', 'react', 'main'):
             k = [i for i, o in enumerate(opts) if not self.vain(g, p, kind, o)]
+            if len(k) < len(opts):
+                return self.trie(g, p, kind, opts, it, k)
+        if self.cible and kind == 'target' and it.kind == 'card' and it.d.typ == 'S':
+            k = self.proies(g, p, opts, it)
             if len(k) < len(opts):
                 return self.trie(g, p, kind, opts, it, k)
         base = self.pol(g.view(p), p, kind, opts, it)
@@ -125,6 +130,31 @@ class Search:
         if any(c.ctl != p for c in g.chain):
             return False
         return g.sd is None or not g.has(g.sd.loc, 1 - p)
+
+    def proies(self, g, p, opts, it):
+        """Sort qui tue une unité, hors combat : écarte les petites cibles quand une bien plus importante mourrait aussi."""
+        fam, k = FX.get(it.d.name, ('', 0)); n = range(len(opts))
+        if g.sd is not None and g.sd.combat:
+            return list(n)                          # en combat, une petite unité peut décider du champ
+        if fam == 'fight':
+            if not it.tg[0]:
+                return list(n)
+            k = g.mt(g.objs[it.tg[0][0]]) + (2 if it.opt else 0)
+        elif fam == 'kill':
+            k = 99
+        elif fam != 'dmg' or it.d.name in ('Falling Star', 'Bellows Breath'):
+            return list(n)
+        elif it.d.name == 'Get Excited!':
+            k = max([0] + [g.cdef[i].E for i in g.hand[p]])
+        V = {}
+        for i in n:
+            o = g.objs.get(opts[i]) if opts[i] is not None else None
+            if o is not None and o.ctl != p and o.d.typ == 'U' and g.mt(o) - o.dmg <= k:
+                V[i] = val(g, o) - o.tm
+        if len(V) < 2:
+            return list(n)
+        m = max(V.values())
+        return [i for i in n if i not in V or V[i] >= m - 3]
 
     def trie(self, g, p, kind, opts, it, k):
         """Réfléchit seulement parmi les options k."""
@@ -157,7 +187,7 @@ class Search:
                         v = []
                         for m in ((0, 1) if two and i < N - 1 else (0,)):
                             c = wd.clone()
-                            x = Simple(sd, self.eps); y = Simple(sd + 1, self.eps)
+                            x = Simple(sd, self.eps); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi
                             c.agents = [x, y]
                             if m:
                                 c.agents[p].halt = t0

@@ -18,7 +18,7 @@ def tell(r, short=True):
                     for o in g.objs.values() if o.ctl == z and not o.att))
         g.step()
     skip = ('canalise', 'recycle', 'subit', 'se résout', '→ base de')
-    return [l for l in log if not short or not any(s in l for s in skip) or 'joue' in l or l.startswith('   ')]
+    return [l for l in log if not short or not any(s in l for s in skip) or 'joue' in l or 'regarde' in l or l.startswith('   ')]
 
 
 if __name__ == '__main__':

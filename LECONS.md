@@ -71,3 +71,15 @@ Chaque essai joue contre le joueur du premier tableau (`mc:n=6,rep=2`), mêmes d
 | **Tout ce qui est gardé, sur 1 024 parties neuves** | **54,9 ± 3,0** | joueur figé : `mc:n=12,rep=2,deep=4,plus=4,util=1` |
 
 Vitesse : `tools/compiler.py` fabrique une copie compilée, 1,6 fois plus rapide. 6 400 parties comparées : toutes identiques.
+
+## Relecture par le joueur (deuxième série, `parties/relire2/`)
+Chaque position est rejouée jusqu'à la fin, avec chaque choix, dans les mêmes mondes (`python3 -m tools.position`).
+| Remarque | Mesure | Suite |
+|---|---|---|
+| Partie 2, tour 6 : unité d'Azir condamnée au combat -> Hidden Blade sur **sa propre** unité pour piocher 2 | passer 20,0 %, viser le Bird 10,0 %, viser son Sand Soldier **46,5 %** : +26,5 ± 8,3 (200 mondes) | règle ajoutée ; contre une unité majeure, la tuer reste préféré |
+| Partie 1, tour 7 : Rampage sur Plundering Poro au lieu de Thousand-Tailed Watcher | Poro 36,5 %, Watcher **55,0 %** : +18,5 ± 8,4 (200 mondes) | règle ajoutée : à coût égal, hors combat, ne pas tuer la petite unité si une bien plus importante mourrait aussi |
+| Partie 1, tour 13 : Pit Rookie à la base plutôt qu'à Frozen Fortress | 28,0 contre 27,3 % : +0,7 ± 5,2 (300 mondes) | non tranché, pas de règle |
+| Les deux règles, tous decks | 50,4 ± 3,1 (1 024 parties) | gain moyen non prouvé : ces situations sont rares |
+
+Le cas « unité condamnée, Hidden Blade disponible, et pourtant je passe » arrivait dans environ 6 % des parties d'Azir.
+Les récits indiquent maintenant les cartes regardées et recyclées.
