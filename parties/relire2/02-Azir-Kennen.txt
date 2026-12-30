@@ -1,0 +1,278 @@
+Azir contre Kennen – série 2, graine 5000060. Azir commence. Résultat : Kennen gagne 6-8 (score toujours dans l'ordre Azir-Kennen), 12 tours.
+Ce texte montre les deux mains, mais chaque joueur ne voyait que la sienne.
+Azir : mulligan de 2 carte(s). Main : Back Off, Battle Preparations, Doran's Shield, Soul Sword.
+Kennen : mulligan de 1 carte(s). Main : Illaoi, Prophet of the Great Kraken, Lightning Rush, Soulgorger, Illaoi, Prophet of the Great Kraken.
+===== Tour 1 : Azir (0-0) =====
+Azir pioche [Hidden Blade].
+   runes 2 | main : Back Off, Battle Preparations, Doran's Shield, Soul Sword, Hidden Blade
+   plateau Azir : 
+   plateau Kennen : 
+Azir joue Doran's Shield → base de Azir [coût 1].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Doran's Shield (Azir, base de Azir).
+Doran's Shield est attaché à Sand Soldier (3).
+===== Tour 2 : Kennen (0-0) =====
+Kennen pioche [Hunting Dog].
+   runes 3 | main : Illaoi, Prophet of the Great Kraken, Lightning Rush, Soulgorger, Illaoi, Prophet of the Great Kraken, Hunting Dog
+   plateau Kennen : 
+   plateau Azir : Sand Soldier 3@base*
+Kennen joue Hunting Dog → base de Kennen [coût 3].
+===== Tour 3 : Azir (0-0) =====
+Azir pioche [Arise!].
+   runes 4 | main : Back Off, Battle Preparations, Soul Sword, Hidden Blade, Arise!
+   plateau Azir : Sand Soldier 3@base
+   plateau Kennen : Hunting Dog 3@base*
+Azir joue Soul Sword → base de Azir [coût 1].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Soul Sword (Azir, base de Azir).
+Soul Sword est attaché à Sand Soldier (3).
+Azir déplace Sand Soldier vers Hall of Legends.
+Sand Soldier → Hall of Legends.
+-- Affrontement à Hall of Legends.
+Azir prend le contrôle de Hall of Legends.
+Azir conquiert : 1-0.
+Déclencheur de Hall of Legends (Azir).
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+===== Tour 4 : Kennen (1-0) =====
+Kennen pioche [Hunting Dog].
+   runes 5 | main : Illaoi, Prophet of the Great Kraken, Lightning Rush, Soulgorger, Illaoi, Prophet of the Great Kraken, Hunting Dog
+   plateau Kennen : Hunting Dog 3@base
+   plateau Azir : Sand Soldier 3@A*, Sand Soldier 3@base*, Sand Soldier 2@base*
+Kennen joue Hunting Dog → base de Kennen [coût 3].
+Kennen déplace Hunting Dog vers Ruined Monastery.
+Hunting Dog → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+Kennen prend le contrôle de Ruined Monastery.
+Kennen conquiert : 1-1.
+Déclencheur de Ruined Monastery (Kennen).
+Kennen défausse Soulgorger.
+Kennen joue Lightning Rush [coût 1].
+Kennen prend [Switcheroo].
+Baron Nashor va à la défausse.
+Carrion Dredger va à la défausse.
+===== Tour 5 : Azir (1-1) =====
+Azir tient Hall of Legends : 2-1.
+Azir pioche [Defy].
+   runes 6 | main : Back Off, Battle Preparations, Hidden Blade, Arise!, Defy
+   plateau Azir : Sand Soldier 3@A, Sand Soldier 3@base, Sand Soldier 2@base
+   plateau Kennen : Hunting Dog 3@B*, Hunting Dog 3@base*
+Azir cache une carte à Hall of Legends [Hidden Blade].
+Azir déplace Sand Soldier, Sand Soldier vers Ruined Monastery.
+Sand Soldier, Sand Soldier → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+-- Combat à Ruined Monastery : Azir attaque.
+Azir joue Back Off sur Hunting Dog (Kennen, Ruined Monastery) [coût 3].
+Hunting Dog est étourdi.
+Azir pioche [Brutalizer].
+Dégâts : attaque 5, défense 0.
+Hunting Dog (Kennen) meurt.
+Déclencheur de Hunting Dog (Kennen).
+Kennen crée un jeton Bird (base de Kennen).
+Azir gagne le combat à Ruined Monastery.
+Azir prend le contrôle de Ruined Monastery.
+Azir conquiert : 3-1.
+Déclencheur de Ruined Monastery (Azir).
+Azir défausse Defy.
+===== Tour 6 : Kennen (3-1) =====
+Kennen pioche [Edge of Night].
+   runes 8 | main : Illaoi, Prophet of the Great Kraken, Illaoi, Prophet of the Great Kraken, Switcheroo, Edge of Night
+   plateau Kennen : Hunting Dog 3@base, Bird 1@base
+   plateau Azir : Sand Soldier 3@A, Sand Soldier 3@B*, Sand Soldier 2@B*
+Kennen joue Illaoi, Prophet of the Great Kraken → base de Kennen [coût 6].
+Déclencheur de Illaoi, Prophet of the Great Kraken (Kennen).
+Kennen crée un jeton Tentacle (base de Kennen).
+Kennen déplace Hunting Dog, Bird vers Hall of Legends.
+Hunting Dog, Bird → Hall of Legends.
+-- Affrontement à Hall of Legends.
+-- Combat à Hall of Legends : Kennen attaque.
+Azir joue Battle Preparations +Show Off sur Sand Soldier (Azir, Hall of Legends) [coût 2].
+Sand Soldier +2 (5).
+Kennen joue Switcheroo sur Sand Soldier (Azir, Hall of Legends), Bird (Kennen, Hall of Legends) [coût 2+2P].
+Échange : Sand Soldier (1), Bird (5).
+Dégâts : attaque 8, défense 1.
+Sand Soldier (Azir) meurt.
+Kennen gagne le combat à Hall of Legends.
+Kennen prend le contrôle de Hall of Legends.
+Kennen conquiert : 3-2.
+La carte cachée à Hall of Legends est perdue.
+Kennen cache une carte à Hall of Legends [Edge of Night].
+===== Tour 7 : Azir (3-2) =====
+Azir tient Ruined Monastery : 4-2.
+Azir pioche [Doran's Shield].
+   runes 8 | main : Arise!, Brutalizer, Doran's Shield
+   plateau Azir : Doran's Shield@base, Sand Soldier 3@B, Sand Soldier 2@B
+   plateau Kennen : Hunting Dog 3@A*, Bird 1@A*, Illaoi, Prophet of the Great Kraken 6@base*, Tentacle 1@base*
+Azir joue Azir, Sovereign (champion) → Ruined Monastery [coût 4].
+Azir joue Brutalizer → base de Azir [coût 2].
+Azir active Emperor of the Sands.
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Doran's Shield (Azir, base de Azir).
+Doran's Shield est attaché à Sand Soldier (3).
+Azir déplace Sand Soldier vers base de Azir.
+Azir joue Doran's Shield → base de Azir [coût 1].
+Azir active Brutalizer sur Sand Soldier (Azir, base de Azir).
+Brutalizer est attaché à Sand Soldier (6).
+===== Tour 8 : Kennen (4-2) =====
+Kennen tient Hall of Legends : 4-3.
+Kennen pioche [Traveling Merchant].
+   runes 7 | main : Illaoi, Prophet of the Great Kraken, Traveling Merchant
+   plateau Kennen : Hunting Dog 3@A, Bird 1@A, Illaoi, Prophet of the Great Kraken 6@base, Tentacle 1@base
+   plateau Azir : Sand Soldier 4@base*, Sand Soldier 2@B, Azir, Sovereign 4@B*, Sand Soldier 3@base*, Doran's Shield@base
+Kennen joue Illaoi, Prophet of the Great Kraken → Hall of Legends [coût 6].
+Déclencheur de Illaoi, Prophet of the Great Kraken (Kennen).
+Kennen crée un jeton Tentacle (base de Kennen).
+Kennen déplace Illaoi, Prophet of the Great Kraken vers Ruined Monastery.
+Illaoi, Prophet of the Great Kraken → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+-- Combat à Ruined Monastery : Kennen attaque.
+Dégâts : attaque 7, défense 6.
+Sand Soldier (Azir) meurt.
+Azir, Sovereign (Azir) meurt.
+Kennen gagne le combat à Ruined Monastery.
+Kennen prend le contrôle de Ruined Monastery.
+Kennen conquiert : 4-4.
+Déclencheur de Ruined Monastery (Kennen).
+Déclencheur de Illaoi, Prophet of the Great Kraken (Kennen).
+Kennen crée un jeton Tentacle (Ruined Monastery).
+Kennen défausse Traveling Merchant.
+Kennen joue Edge of Night (carte cachée) → Hall of Legends [coût 0].
+Déclencheur de Edge of Night (Kennen) sur Illaoi, Prophet of the Great Kraken (Kennen, Hall of Legends).
+Déclencheur de Heart of the Tempest (Kennen).
+Edge of Night est attaché à Illaoi, Prophet of the Great Kraken (10).
+Kennen active Heart of the Tempest sur Sand Soldier (Azir, base de Azir).
+Sand Soldier gagne Assault 2.
+Kennen déplace Hunting Dog vers base de Kennen.
+===== Tour 9 : Azir (4-4) =====
+Azir pioche [Defy].
+   runes 9 | main : Arise!, Defy
+   plateau Azir : Sand Soldier 4@base, Sand Soldier 3@base, Doran's Shield@base
+   plateau Kennen : Hunting Dog 3@base*, Bird 1@A, Illaoi, Prophet of the Great Kraken 8@B*, Tentacle 1@base, Illaoi, Prophet of the Great Kraken 10@A*, Tentacle 1@base*, Tentacle 1@B*
+Azir joue Arise! [coût 6+1P].
+Azir crée un jeton Sand Soldier (base de Azir).
+Azir crée un jeton Sand Soldier (base de Azir).
+Azir crée un jeton Sand Soldier (base de Azir).
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Doran's Shield (Azir, base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Doran's Shield (Azir, base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Doran's Shield (Azir, base de Azir).
+Déclencheur de Arise! (Azir) sur Sand Soldier (Azir, base de Azir), Sand Soldier (Azir, base de Azir).
+Doran's Shield est attaché à Sand Soldier (3).
+Doran's Shield est attaché à Sand Soldier (3).
+Doran's Shield est attaché à Sand Soldier (3).
+Azir déplace Sand Soldier, Sand Soldier, Sand Soldier, Sand Soldier vers Ruined Monastery.
+Sand Soldier, Sand Soldier, Sand Soldier, Sand Soldier → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+-- Combat à Ruined Monastery : Azir attaque.
+Dégâts : attaque 11, défense 9.
+Sand Soldier (Azir) meurt.
+Illaoi, Prophet of the Great Kraken (Kennen) meurt.
+Sand Soldier (Azir) meurt.
+Tentacle (Kennen) meurt.
+Sand Soldier (Azir) meurt.
+Azir gagne le combat à Ruined Monastery.
+Azir prend le contrôle de Ruined Monastery.
+Azir conquiert : 5-4.
+===== Tour 10 : Kennen (5-4) =====
+Kennen tient Hall of Legends : 5-5.
+Déclencheur de Illaoi, Prophet of the Great Kraken (Kennen).
+Kennen crée un jeton Tentacle (Hall of Legends).
+Kennen pioche [Carrion Dredger].
+   runes 10 | main : Carrion Dredger
+   plateau Kennen : Hunting Dog 3@base, Bird 1@A, Tentacle 1@base, Illaoi, Prophet of the Great Kraken 10@A, Tentacle 1@base, Tentacle 1@A*
+   plateau Azir : Doran's Shield@base, Soul Sword@base, Brutalizer@base, Doran's Shield@base, Sand Soldier 2@B*, Sand Soldier 2@base*, Sand Soldier 2@base*
+Kennen déplace Hunting Dog vers Ruined Monastery.
+Hunting Dog → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+-- Combat à Ruined Monastery : Kennen attaque.
+Dégâts : attaque 3, défense 2.
+Sand Soldier (Azir) meurt.
+Kennen gagne le combat à Ruined Monastery.
+Kennen prend le contrôle de Ruined Monastery.
+Kennen conquiert : 5-6.
+Kennen cache une carte à Ruined Monastery [Kennen, Keeper of Balance].
+Kennen joue Carrion Dredger → Ruined Monastery [coût 2].
+Kennen joue Lightning Rush (depuis la défausse) [coût 2+1P].
+Kennen prend [Up from the Deep].
+Tideturner va à la défausse.
+Lightning Rush va à la défausse.
+Déclencheur de Heart of the Tempest (Kennen).
+Kennen joue Up from the Deep [coût 3].
+Kennen crée un jeton Tentacle (Ruined Monastery).
+Kennen crée un jeton Tentacle (Ruined Monastery).
+Kennen joue Lightning Rush (depuis la défausse) [coût 2+1P].
+Kennen prend [The Harrowing].
+Tideturner va à la défausse.
+Traveling Merchant va à la défausse.
+Déclencheur de Heart of the Tempest (Kennen).
+Kennen active Heart of the Tempest sur Sand Soldier (Azir, base de Azir).
+Sand Soldier gagne Assault 2.
+===== Tour 11 : Azir (5-6) =====
+Azir pioche [Arise!].
+   runes 10 | main : Defy, Arise!
+   plateau Azir : Doran's Shield@base, Soul Sword@base, Brutalizer@base, Doran's Shield@base, Sand Soldier 2@base, Sand Soldier 2@base
+   plateau Kennen : Hunting Dog 3@B*, Bird 1@A, Tentacle 1@base, Illaoi, Prophet of the Great Kraken 12@A, Tentacle 1@base, Tentacle 1@A*, Carrion Dredger 1@B*, Tentacle 1@B*, Tentacle 1@B*
+Azir joue Arise! [coût 6+1P].
+Azir crée un jeton Sand Soldier (base de Azir).
+Azir crée un jeton Sand Soldier (base de Azir).
+Azir crée un jeton Sand Soldier (base de Azir).
+Azir crée un jeton Sand Soldier (base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Doran's Shield (Azir, base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Doran's Shield (Azir, base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Doran's Shield (Azir, base de Azir).
+Déclencheur de Sand Soldier (Azir) sur Doran's Shield (Azir, base de Azir).
+Déclencheur de Arise! (Azir) sur Sand Soldier (Azir, base de Azir), Sand Soldier (Azir, base de Azir).
+Doran's Shield est attaché à Sand Soldier (3).
+Doran's Shield est attaché à Sand Soldier (3).
+Doran's Shield est attaché à Sand Soldier (3).
+Doran's Shield est attaché à Sand Soldier (3).
+Azir déplace Sand Soldier, Sand Soldier, Sand Soldier vers Ruined Monastery.
+Sand Soldier, Sand Soldier, Sand Soldier → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+-- Combat à Ruined Monastery : Azir attaque.
+Kennen joue Kennen, Keeper of Balance (carte cachée) → Ruined Monastery [coût 0].
+Déclencheur de Heart of the Tempest (Kennen).
+Dégâts : attaque 7, défense 8.
+Hunting Dog (Kennen) meurt.
+Sand Soldier (Azir) meurt.
+Sand Soldier (Azir) meurt.
+Carrion Dredger (Kennen) meurt.
+Tentacle (Kennen) meurt.
+Sand Soldier (Azir) meurt.
+Kennen, Keeper of Balance (Kennen) meurt.
+Déclencheur de Hunting Dog (Kennen).
+Déclencheur de Carrion Dredger (Kennen).
+Kennen crée un jeton Bird (base de Kennen).
+Kennen crée un jeton Bird (base de Kennen).
+Kennen gagne le combat à Ruined Monastery.
+Azir déplace Sand Soldier vers Ruined Monastery.
+Sand Soldier → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+-- Combat à Ruined Monastery : Azir attaque.
+Dégâts : attaque 2, défense 1.
+Tentacle (Kennen) meurt.
+Azir gagne le combat à Ruined Monastery.
+Azir prend le contrôle de Ruined Monastery.
+Azir conquiert : 6-6.
+===== Tour 12 : Kennen (6-6) =====
+Kennen tient Hall of Legends : 6-7.
+Déclencheur de Illaoi, Prophet of the Great Kraken (Kennen).
+Kennen crée un jeton Tentacle (base de Kennen).
+Kennen pioche [Up from the Deep].
+   runes 9 | main : The Harrowing, Up from the Deep
+   plateau Kennen : Bird 1@A, Tentacle 1@base, Illaoi, Prophet of the Great Kraken 13@A, Tentacle 1@base, Tentacle 1@A, Bird 1@base, Bird 1@base, Tentacle 1@base*
+   plateau Azir : Doran's Shield@base, Soul Sword@base, Brutalizer@base, Doran's Shield@base, Sand Soldier 2@B*, Sand Soldier 2@base*, Sand Soldier 2@base*
+Kennen déplace Tentacle, Tentacle, Bird vers Ruined Monastery.
+Tentacle, Tentacle, Bird → Ruined Monastery.
+-- Affrontement à Ruined Monastery.
+-- Combat à Ruined Monastery : Kennen attaque.
+Dégâts : attaque 3, défense 2.
+Tentacle (Kennen) meurt.
+Tentacle (Kennen) meurt.
+Sand Soldier (Azir) meurt.
+Kennen gagne le combat à Ruined Monastery.
+Kennen prend le contrôle de Ruined Monastery.
+Kennen conquiert : 6-8.
+*** Kennen gagne (points) 6-8 ***

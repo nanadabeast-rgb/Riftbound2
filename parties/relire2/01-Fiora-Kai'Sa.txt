@@ -1,0 +1,294 @@
+Fiora contre Kai'Sa – série 2, graine 5000130. Fiora commence. Résultat : Kai'Sa gagne 6-8 (score toujours dans l'ordre Fiora-Kai'Sa), 16 tours.
+Ce texte montre les deux mains, mais chaque joueur ne voyait que la sienne.
+Fiora : mulligan de 0 carte(s). Main : Doran's Blade, Rampage, Rift Herald, Shepherd's Heirloom.
+Kai'Sa : mulligan de 1 carte(s). Main : Hextech Ray, Plundering Poro, Thousand-Tailed Watcher, Piltovan Guidebot.
+===== Tour 1 : Fiora (0-0) =====
+Déclencheur de Frozen Fortress (Fiora).
+Fiora pioche [Trifarian Captain].
+   runes 2 | main : Doran's Blade, Rampage, Rift Herald, Shepherd's Heirloom, Trifarian Captain
+   plateau Fiora : 
+   plateau Kai'Sa : 
+Fiora joue Trifarian Captain → base de Fiora [coût 2].
+Déclencheur de Trifarian Captain (Fiora).
+===== Tour 2 : Kai'Sa (0-0) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa pioche [Sky Splitter].
+   runes 3 | main : Hextech Ray, Plundering Poro, Thousand-Tailed Watcher, Piltovan Guidebot, Sky Splitter
+   plateau Kai'Sa : 
+   plateau Fiora : Trifarian Captain 1@base*
+Kai'Sa joue Plundering Poro → base de Kai'Sa [coût 2].
+===== Tour 3 : Fiora (0-0) =====
+Déclencheur de Frozen Fortress (Fiora).
+Fiora pioche [Punch First].
+   runes 4 | main : Doran's Blade, Rampage, Rift Herald, Shepherd's Heirloom, Punch First
+   plateau Fiora : Trifarian Captain 1@base
+   plateau Kai'Sa : Plundering Poro 2@base*
+Fiora joue Fiora, Victorious (champion) → base de Fiora [coût 4].
+Fiora déplace Trifarian Captain vers Frozen Fortress.
+Trifarian Captain → Frozen Fortress.
+-- Affrontement à Frozen Fortress.
+Kai'Sa joue Hextech Ray sur Trifarian Captain (Fiora, Frozen Fortress) [coût 1+1P].
+Kai'Sa épuise sa légende (1 puissance).
+Trifarian Captain (Fiora) meurt.
+===== Tour 4 : Kai'Sa (0-0) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa pioche [Lecturing Yordle].
+   runes 5 | main : Thousand-Tailed Watcher, Piltovan Guidebot, Sky Splitter, Lecturing Yordle
+   plateau Kai'Sa : Plundering Poro 2@base
+   plateau Fiora : Fiora, Victorious 4@base*
+Kai'Sa joue Piltovan Guidebot → base de Kai'Sa [coût 4].
+Déclencheur de Piltovan Guidebot (Kai'Sa).
+Piltovan Guidebot devient 4.
+===== Tour 5 : Fiora (0-0) =====
+Déclencheur de Frozen Fortress (Fiora).
+Fiora pioche [Trifarian Captain].
+   runes 6 | main : Doran's Blade, Rampage, Rift Herald, Shepherd's Heirloom, Punch First, Trifarian Captain
+   plateau Fiora : Fiora, Victorious 4@base
+   plateau Kai'Sa : Plundering Poro 2@base, Piltovan Guidebot 3@base*
+Fiora déplace Fiora, Victorious vers Risen Altar.
+Fiora, Victorious → Risen Altar.
+-- Affrontement à Risen Altar.
+Fiora prend le contrôle de Risen Altar.
+Fiora conquiert : 1-0.
+Fiora joue Shepherd's Heirloom → base de Fiora [coût 2].
+Déclencheur de Shepherd's Heirloom (Fiora).
+Fiora active Shepherd's Heirloom sur Fiora, Victorious (Fiora, Risen Altar).
+Shepherd's Heirloom est attaché à Fiora, Victorious (6).
+Déclencheur de Grand Duelist (Fiora).
+Fiora joue Trifarian Captain → Risen Altar [coût 2].
+Déclencheur de Trifarian Captain (Fiora).
+Fiora révèle et prend Pillaged Armory.
+Fiora joue Pillaged Armory → Risen Altar [coût 1].
+Déclencheur de Pillaged Armory (Fiora) sur Fiora, Victorious (Fiora, Risen Altar).
+Fiora, Victorious reçoit un buff (7).
+===== Tour 6 : Kai'Sa (1-0) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa pioche [Sky Splitter].
+   runes 7 | main : Thousand-Tailed Watcher, Sky Splitter, Lecturing Yordle, Sky Splitter
+   plateau Kai'Sa : Plundering Poro 2@base, Piltovan Guidebot 3@base
+   plateau Fiora : Fiora, Victorious 7@A*, Trifarian Captain 1@A*, Pillaged Armory@A
+Kai'Sa joue Thousand-Tailed Watcher → base de Kai'Sa [coût 7+1P].
+Déclencheur de Thousand-Tailed Watcher (Kai'Sa).
+Déclencheur de Piltovan Guidebot (Kai'Sa).
+Piltovan Guidebot devient 7.
+Fiora, Victorious -3 (4).
+Trifarian Captain +0 (1).
+Kai'Sa déplace Piltovan Guidebot vers Risen Altar.
+Piltovan Guidebot → Risen Altar.
+-- Affrontement à Risen Altar.
+-- Combat à Risen Altar : Kai'Sa attaque.
+Fiora joue Punch First sur Fiora, Victorious (Fiora, Risen Altar) [coût 1+2P].
+Fiora, Victorious +5 (10).
+Dégâts : attaque 7, défense 11.
+Piltovan Guidebot (Kai'Sa) meurt.
+Trifarian Captain (Fiora) meurt.
+Fiora gagne le combat à Risen Altar.
+===== Tour 7 : Fiora (1-0) =====
+Déclencheur de Frozen Fortress (Fiora).
+Fiora tient Risen Altar : 2-0.
+Fiora pioche [Pit Rookie].
+   runes 7 | main : Doran's Blade, Rampage, Rift Herald, Pit Rookie
+   plateau Fiora : Fiora, Victorious 7@A, Pillaged Armory@A
+   plateau Kai'Sa : Plundering Poro 2@base, Thousand-Tailed Watcher 7@base*
+Fiora déplace Fiora, Victorious vers base de Fiora.
+Fiora perd le contrôle de Risen Altar.
+Fiora joue Pit Rookie → base de Fiora [coût 2].
+Déclencheur de Pit Rookie (Fiora) sur Fiora, Victorious (Fiora, base de Fiora).
+Fiora joue Rampage +coût optionnel sur Fiora, Victorious (Fiora, base de Fiora), Plundering Poro (Kai'Sa, base de Kai'Sa) [coût 3+1P].
+Fiora, Victorious +2 (9).
+Plundering Poro (Kai'Sa) meurt.
+Fiora joue Doran's Blade → base de Fiora [coût 2].
+===== Tour 8 : Kai'Sa (2-0) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa pioche [Bellows Breath].
+   runes 8 | main : Sky Splitter, Lecturing Yordle, Sky Splitter, Bellows Breath
+   plateau Kai'Sa : Thousand-Tailed Watcher 7@base
+   plateau Fiora : Fiora, Victorious 7@base*, Pillaged Armory@A, Pit Rookie 2@base*, Doran's Blade@base
+Kai'Sa joue Kai'Sa, Survivor (champion) → base de Kai'Sa [coût 4].
+Kai'Sa joue Lecturing Yordle → base de Kai'Sa [coût 3].
+Déclencheur de Lecturing Yordle (Kai'Sa).
+Kai'Sa pioche [Hextech Ray].
+Kai'Sa déplace Thousand-Tailed Watcher vers Risen Altar.
+Thousand-Tailed Watcher → Risen Altar.
+-- Affrontement à Risen Altar.
+Kai'Sa prend le contrôle de Risen Altar.
+Kai'Sa conquiert : 2-1.
+===== Tour 9 : Fiora (2-1) =====
+Déclencheur de Frozen Fortress (Fiora).
+Fiora pioche [Kayle, Justified].
+   runes 8 | main : Rift Herald, Kayle, Justified
+   plateau Fiora : Fiora, Victorious 7@base, Pillaged Armory@A, Pit Rookie 2@base, Doran's Blade@base
+   plateau Kai'Sa : Thousand-Tailed Watcher 7@A*, Kai'Sa, Survivor 4@base*, Lecturing Yordle 2@base*
+Fiora joue Rift Herald → base de Fiora [coût 8+1P].
+===== Tour 10 : Kai'Sa (2-1) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa tient Risen Altar : 2-2.
+Déclencheur de Pillaged Armory (Fiora).
+Pillaged Armory (Fiora) meurt.
+Kai'Sa pioche [Get Excited!].
+   runes 10 | main : Sky Splitter, Sky Splitter, Bellows Breath, Hextech Ray, Get Excited!
+   plateau Kai'Sa : Thousand-Tailed Watcher 7@A, Kai'Sa, Survivor 4@base, Lecturing Yordle 2@base
+   plateau Fiora : Fiora, Victorious 7@base, Pit Rookie 2@base, Doran's Blade@base, Rift Herald 7@base*
+Kai'Sa déplace Kai'Sa, Survivor vers Frozen Fortress.
+Kai'Sa, Survivor → Frozen Fortress.
+-- Affrontement à Frozen Fortress.
+Kai'Sa prend le contrôle de Frozen Fortress.
+Kai'Sa conquiert : 2-3.
+Déclencheur de Kai'Sa, Survivor (Kai'Sa).
+Kai'Sa pioche [Falling Star].
+===== Tour 11 : Fiora (2-3) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Fiora pioche [First Mate].
+   runes 9 | main : Kayle, Justified, First Mate
+   plateau Fiora : Fiora, Victorious 7@base, Pit Rookie 2@base, Doran's Blade@base, Rift Herald 7@base
+   plateau Kai'Sa : Thousand-Tailed Watcher 7@A, Kai'Sa, Survivor 4@B*, Lecturing Yordle 2@base
+Fiora active Doran's Blade sur Fiora, Victorious (Fiora, base de Fiora).
+Doran's Blade est attaché à Fiora, Victorious (9).
+Fiora déplace Fiora, Victorious, Pit Rookie vers Risen Altar.
+Fiora, Victorious, Pit Rookie → Risen Altar.
+-- Affrontement à Risen Altar.
+-- Combat à Risen Altar : Fiora attaque.
+Kai'Sa joue Hextech Ray sur Pit Rookie (Fiora, Risen Altar) [coût 1+1P].
+Kai'Sa épuise sa légende (1 puissance).
+Pit Rookie (Fiora) meurt.
+Kai'Sa joue Get Excited! sur Fiora, Victorious (Fiora, Risen Altar) [coût 2+2P].
+Kai'Sa défausse Falling Star.
+Dégâts : attaque 9, défense 7.
+Fiora, Victorious (Fiora) meurt.
+Thousand-Tailed Watcher (Kai'Sa) meurt.
+Fiora déplace Rift Herald vers Risen Altar.
+Rift Herald → Risen Altar.
+Déclencheur de Rift Herald (Fiora).
+Fiora révèle et prend Rift Herald.
+-- Affrontement à Risen Altar.
+Fiora prend le contrôle de Risen Altar.
+Fiora conquiert : 3-3.
+Fiora joue Rift Herald → base de Fiora [coût 8+1P].
+Fiora active Doran's Blade sur Rift Herald (Fiora, Risen Altar).
+Doran's Blade est attaché à Rift Herald (9).
+===== Tour 12 : Kai'Sa (3-3) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa tient Frozen Fortress : 3-4.
+Kai'Sa pioche [The Empyrean].
+   runes 10 | main : Sky Splitter, Sky Splitter, Bellows Breath, The Empyrean
+   plateau Kai'Sa : Kai'Sa, Survivor 4@B, Lecturing Yordle 2@base
+   plateau Fiora : Shepherd's Heirloom@base, Rift Herald 9@A*, Rift Herald 7@base*
+Kai'Sa déplace Kai'Sa, Survivor vers base de Kai'Sa.
+Kai'Sa perd le contrôle de Frozen Fortress.
+Kai'Sa montre Sky Splitter.
+Kai'Sa joue The Empyrean → base de Kai'Sa +Show Off [coût 8].
+Déclencheur de The Empyrean (Kai'Sa).
+Kai'Sa pioche [Lecturing Yordle].
+Kai'Sa pioche [Bilgewater Tracker].
+===== Tour 13 : Fiora (3-4) =====
+Déclencheur de Frozen Fortress (Fiora).
+Fiora tient Risen Altar : 4-4.
+Fiora pioche [Pit Rookie].
+   runes 8 | main : Kayle, Justified, First Mate, Pit Rookie
+   plateau Fiora : Shepherd's Heirloom@base, Rift Herald 9@A, Rift Herald 7@base
+   plateau Kai'Sa : Kai'Sa, Survivor 4@base*, Lecturing Yordle 2@base, The Empyrean 8@base*
+Fiora déplace Rift Herald vers base de Fiora.
+Fiora perd le contrôle de Risen Altar.
+Fiora joue Kayle, Justified → base de Fiora [coût 3].
+Fiora joue First Mate → base de Fiora [coût 3].
+Déclencheur de First Mate (Fiora) sur Rift Herald (Fiora, base de Fiora).
+Rift Herald est redressé.
+Fiora déplace Rift Herald vers Frozen Fortress.
+Rift Herald → Frozen Fortress.
+Déclencheur de Rift Herald (Fiora).
+-- Affrontement à Frozen Fortress.
+Fiora prend le contrôle de Frozen Fortress.
+Fiora conquiert : 5-4.
+Fiora joue Pit Rookie → Frozen Fortress [coût 2].
+Déclencheur de Pit Rookie (Fiora) sur Rift Herald (Fiora, base de Fiora).
+Rift Herald reçoit un buff (10).
+Fiora déplace Rift Herald vers Risen Altar.
+Rift Herald → Risen Altar.
+Déclencheur de Rift Herald (Fiora).
+Fiora révèle et prend Kayle, Justified.
+-- Affrontement à Risen Altar.
+Fiora prend le contrôle de Risen Altar.
+===== Tour 14 : Kai'Sa (5-4) =====
+Déclencheur de Frozen Fortress (Fiora).
+Kai'Sa pioche [The Empyrean].
+   runes 12 | main : Sky Splitter, Sky Splitter, Bellows Breath, Lecturing Yordle, Bilgewater Tracker, The Empyrean
+   plateau Kai'Sa : Kai'Sa, Survivor 4@base, Lecturing Yordle 2@base, The Empyrean 8@base
+   plateau Fiora : Shepherd's Heirloom@base, Rift Herald 10@A*, Rift Herald 7@B*, Kayle, Justified 3@base*, First Mate 3@base*, Pit Rookie 2@B*
+Kai'Sa joue Bilgewater Tracker → base de Kai'Sa [coût 3].
+Déclencheur de Bilgewater Tracker (Kai'Sa) sur Pit Rookie (Fiora, Frozen Fortress), Rift Herald (Fiora, Risen Altar).
+Pit Rookie (Fiora) meurt.
+Kai'Sa déplace The Empyrean vers Frozen Fortress.
+The Empyrean → Frozen Fortress.
+-- Affrontement à Frozen Fortress.
+-- Combat à Frozen Fortress : Kai'Sa attaque.
+Dégâts : attaque 8, défense 7.
+Rift Herald (Fiora) meurt.
+Déclencheur de Rift Herald (Fiora).
+Fiora joue Kayle, Justified → base de Fiora [coût 0].
+Kai'Sa gagne le combat à Frozen Fortress.
+Kai'Sa prend le contrôle de Frozen Fortress.
+Kai'Sa conquiert : 5-5.
+Kai'Sa déplace Kai'Sa, Survivor, Lecturing Yordle vers Risen Altar.
+Kai'Sa, Survivor, Lecturing Yordle → Risen Altar.
+-- Affrontement à Risen Altar.
+-- Combat à Risen Altar : Kai'Sa attaque.
+Kai'Sa joue Sky Splitter sur Rift Herald (Fiora, Risen Altar) [coût 0+1P].
+Kai'Sa épuise sa légende (1 puissance).
+Kai'Sa joue Sky Splitter sur Rift Herald (Fiora, Risen Altar) [coût 0+1P].
+Rift Herald (Fiora) meurt.
+Déclencheur de Rift Herald (Fiora).
+Kai'Sa gagne le combat à Risen Altar.
+Kai'Sa prend le contrôle de Risen Altar.
+Kai'Sa conquiert : 5-6.
+Déclencheur de Kai'Sa, Survivor (Kai'Sa).
+Kai'Sa pioche [Bilgewater Tracker].
+Kai'Sa montre Bellows Breath.
+Kai'Sa joue The Empyrean → Risen Altar +Show Off [coût 8].
+Déclencheur de The Empyrean (Kai'Sa).
+Kai'Sa pioche [Stupefy].
+Kai'Sa pioche [Temporal Breach].
+===== Tour 15 : Fiora (5-6) =====
+Déclencheur de Frozen Fortress (Kai'Sa).
+Kai'Sa joue Stupefy sur Kayle, Justified (Fiora, base de Fiora) [coût 1].
+Kayle, Justified -1 (2).
+Kai'Sa pioche [Falling Star].
+Fiora pioche [Sacrifice].
+   runes 10 | main : Sacrifice
+   plateau Fiora : Shepherd's Heirloom@base, Doran's Blade@base, Kayle, Justified 2@base, First Mate 3@base, Kayle, Justified 3@base
+   plateau Kai'Sa : Kai'Sa, Survivor 4@A*, Lecturing Yordle 2@A*, The Empyrean 8@B*, Bilgewater Tracker 3@base*, The Empyrean 8@A*
+Fiora active Kayle, Justified.
+Kayle, Justified est renforcé (1/3).
+Fiora déplace Kayle, Justified, First Mate, Kayle, Justified vers Frozen Fortress.
+Kayle, Justified, First Mate, Kayle, Justified → Frozen Fortress.
+-- Affrontement à Frozen Fortress.
+-- Combat à Frozen Fortress : Fiora attaque.
+Dégâts : attaque 10, défense 8.
+The Empyrean (Kai'Sa) meurt.
+Kayle, Justified (Fiora) meurt.
+Kayle, Justified (Fiora) meurt.
+Fiora gagne le combat à Frozen Fortress.
+Fiora prend le contrôle de Frozen Fortress.
+Fiora conquiert : 6-6.
+Fiora active Doran's Blade sur First Mate (Fiora, Frozen Fortress).
+Doran's Blade est attaché à First Mate (5).
+Déclencheur de Grand Duelist (Fiora).
+===== Tour 16 : Kai'Sa (6-6) =====
+Déclencheur de Frozen Fortress (Fiora).
+Kai'Sa tient Risen Altar : 6-7.
+Kai'Sa pioche [Thousand-Tailed Watcher].
+   runes 12 | main : Bellows Breath, Lecturing Yordle, Bilgewater Tracker, Temporal Breach, Falling Star, Thousand-Tailed Watcher
+   plateau Kai'Sa : Kai'Sa, Survivor 4@A, Lecturing Yordle 2@A, Bilgewater Tracker 3@base, The Empyrean 8@A
+   plateau Fiora : Shepherd's Heirloom@base, First Mate 5@B*
+Kai'Sa joue Thousand-Tailed Watcher → base de Kai'Sa +Accelerate [coût 8+2P].
+Déclencheur de Thousand-Tailed Watcher (Kai'Sa).
+First Mate -3 (2).
+Kai'Sa déplace Thousand-Tailed Watcher vers Frozen Fortress.
+Thousand-Tailed Watcher → Frozen Fortress.
+-- Affrontement à Frozen Fortress.
+-- Combat à Frozen Fortress : Kai'Sa attaque.
+Dégâts : attaque 7, défense 2.
+First Mate (Fiora) meurt.
+Kai'Sa gagne le combat à Frozen Fortress.
+Kai'Sa prend le contrôle de Frozen Fortress.
+Kai'Sa conquiert : 6-8.
+*** Kai'Sa gagne (points) 6-8 ***
