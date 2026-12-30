@@ -271,6 +271,18 @@ def test_sort_de_force_inutile():
     g.sd = None
 
 
+def test_stupefy():
+    """Stupefy vise l'adversaire, et sert seulement si elle change quelque chose, par exemple avec Gust."""
+    from types import SimpleNamespace as N
+    from riftbound.policy import decisif
+    L, g, s = plan('Diana'); m = L.put('Tideturner', 0, 2); f = L.put('Noxus Hopeful', 1, 3); L.hand('Stupefy'); d = CARDS['Stupefy']
+    g.rdy[0] = [3] * 6; assert not decisif(g, 0, d); L.hand('Gust'); assert decisif(g, 0, d)          # 4 - 1 = 3
+    r = Search(1, n=1, rep=1, util=2); it = N(kind='card', d=d, tg=[[]], key=''); vu = []
+    r.trie = lambda g, p, kind, opts, it, k: vu.append(k) or k[0]
+    r.normal(g, 0, 'target', [m.uid, f.uid], it); assert vu == [[1]]
+    it.d = CARDS['Discipline']; r.normal(g, 0, 'target', [m.uid, f.uid], it); assert vu[1] == [0]
+
+
 def test_soldat_garde_les_equipements():
     """Un nouveau Sand Soldier prend un équipement libre ; il ne vole pas celui d'un autre soldat."""
     L, g, s = plan('Azir'); m = L.put('Sand Soldier', 0, 2); e = L.put('Doran\'s Shield'); h = L.put('Eye of the Herald'); g.attach(e, m)
@@ -284,6 +296,22 @@ def test_hall_of_legends():
     L, g, s = plan('Azir'); L.hand('Eye of the Herald'); pol = Simple(1); pol.plan = 2; pol(g, 0, 'main', [('end',)], None)
     it = N3(key='hall'); g.lex[0] = 1; g.eqp[0] = 1; g.rdy[0] = [0, 2, 0, 0, 0, 0]; assert pol.c_may(g, 0, [0, 1], it) == 1
     g.rdy[0] = [0, 1, 0, 0, 0, 0]; assert pol.c_may(g, 0, [0, 1], it) == 0
+
+
+def test_mulligan_premier_tour():
+    """Aucune unité jouable au premier tour : changer 2 cartes. Une seule : la garder."""
+    L, g, s = plan('Draven'); g.first = 0; pol = Simple(1); pol.plan = 2; g.hand[0] = []
+
+    def change(*noms):
+        g.hand[0] = [L.hand(n) for n in noms]; back = []
+        while len(back) < 2:
+            o = [i for i in g.hand[0] if i not in back] + [None]; i = o[pol(g, 0, 'mulligan', o, back)]
+            if i is None: break
+            back.append(i)
+        return [g.cdef[i].name for i in back]
+    assert len(change('Noxus Hopeful', 'Rebuke', 'Vex, Apathetic', 'Noxus Hopeful')) == 2
+    assert 'Tideturner' not in change('Noxus Hopeful', 'Rebuke', 'Tideturner', 'Ferrous Forerunner')
+    assert len(change('Pyke, Returned', 'Rebuke', 'Vex, Apathetic', 'Noxus Hopeful')) == 2      # 3 énergies : trop cher si je commence
 
 
 def test_tour_gagnant():

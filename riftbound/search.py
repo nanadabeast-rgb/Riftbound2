@@ -191,8 +191,10 @@ class Search:
             k = [i for i, o in enumerate(opts) if g.cdef[o].name not in RANIME]      # ne jamais jeter ce qui ramène le Baron
             if g.names and k and len(k) < len(opts):
                 return self.trie(g, p, kind, opts, it, k)
-        if self.util > 1 and kind == 'target' and it.kind == 'card' and FX.get(it.d.name, ('',))[0] in ('pump', 'atk'):
-            k = [i for i, u in enumerate(opts) if u is None or u not in g.objs or g.objs[u].ctl == p]    # jamais sur une unité adverse
+        if self.util > 1 and kind == 'target' and it.kind == 'card' and (
+                FX.get(it.d.name, ('',))[0] in ('pump', 'atk') or it.d.name in ('Stupefy', 'Smoke Screen')):
+            moi = FX[it.d.name][0] != 'weak'       # renforcer : mes unités ; affaiblir : celles de l'adversaire
+            k = [i for i, u in enumerate(opts) if u is None or u not in g.objs or (g.objs[u].ctl == p) == moi]
             if k and len(k) < len(opts):
                 return self.trie(g, p, kind, opts, it, k)
         if self.cible and kind == 'target' and it.kind == 'card' and it.d.typ == 'S':

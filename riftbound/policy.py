@@ -67,6 +67,7 @@ def le_plan(g, p):
     return PLAN.get(g.names[p] + '/' + g.names[1 - p]) or PLAN.get(g.names[p])
 
 
+TOUR1 = [1]          # règle du premier tour au mulligan ; [0] pour mesurer sans elle
 RANIME = ('Soulgorger', 'The Harrowing')
 GROS = {'Baron Nashor': 20, 'The Empyrean': 12}               # à défausser pour les ramener ensuite
 DEF = {'pump', 'bounce', 'stun', 'weak', 'swap'}
@@ -374,6 +375,8 @@ def decisif(g, p, d):
     if fam == 'weak':                              # avec un sort de dégâts de ma main, tuer une unité qui lui aurait survécu
         for i in g.hand[p]:
             c = g.cdef[i]; f, n = FX.get(c.name, ('', 0))
+            if c.name == 'Gust' and c.E + d.E <= dispo(g, p) and any(o.loc >= 2 and 3 < g.mt(o) <= 3 + k and not (o.unt or o.d.nochoose) for o in g.units(ctl=1 - p)):
+                return True                        # puis Gust la renvoie en main
             if f == 'dmg' and c.E + d.E <= dispo(g, p) and any(n < g.mt(o) - o.dmg <= n + k for o in g.units(ctl=1 - p)):
                 return True
     if g.sd is None or not g.sd.combat:
@@ -977,7 +980,26 @@ class Simple:
         e = sum(g.mt(o) for o in g.units(ctl=1 - p) if o.loc < 2)
         return self.best([1 if l < 2 else 2 if sum(g.mt(o) for o in g.units(l, p)) < e + 2 else .8 for l in opts])
 
+    def premier(self, g, p, i):
+        """La carte i donne-t-elle une unité dès mon premier tour (2 runes si je commence, 3 sinon) ?"""
+        d = g.cdef[i]; r = 2 if g.first == p else 3
+        if g.leg[p].name == 'Emperor of the Sands' and d.equipment:
+            return d.E + 1 <= r                    # équipement + légende : un Sand Soldier
+        return d.E <= r and not d.P and (d.typ == 'U' or d.name in ('Up from the Deep', 'Guards!'))
+
     def c_mulligan(self, g, p, opts, back):
+        if TOUR1[0]:                               # sans unité au premier tour : changer 2 cartes ; sinon garder celle qu'on a
+            T = MULL.get(g.names[p]) if g.names else None
+            T = T[str(int(g.first == p))] if T else {}
+            une = [i for i in g.hand[p] if i not in back and self.premier(g, p, i)]
+            if not une:
+                k = [j for j, i in enumerate(opts) if i is not None]
+                return max(k, key=lambda j: -T.get(g.cdef[opts[j]].name, (0, 9))[0]) if k else len(opts) - 1
+            if len(une) == 1 and une[0] in opts:
+                q = [i for i in opts if i != une[0]]; return opts.index(q[self.mull1(g, p, q, back)])
+        return self.mull1(g, p, opts, back)
+
+    def mull1(self, g, p, opts, back):
         sc = []
         T = MULL.get(g.names[p]) if self.w.table and g.names else None
         if T:                                      # table mesurée par simulation (tools/mulligan.py)

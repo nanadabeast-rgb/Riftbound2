@@ -179,9 +179,14 @@ Azir, début de partie (consigne du joueur) : chaque tour, d'abord un équipemen
   (réglage `soldat`). Gain d'Azir : +3,8 ± 1,5 contre Draven, +1,8 à +2,9 contre les six autres (joueur rapide).
 - Garder Azir pour la fin (`finir`) : environ +3 points contre Kai'Sa (activé), rien de net ou un peu moins bien ailleurs.
 
+## Mulligan (consigne du joueur, tous les decks)
+Sans unité jouable au premier tour, changer 2 cartes pour en chercher une (Azir : équipement + légende). S'il y en a une seule, la garder.
+Mesure sur 16 800 parties (joueur rapide) : +0,3 ± 0,4 point en moyenne ; Vex +1,2 ± 1,0 ; aucun deck n'y perd nettement.
+
 ## Sorts de force (consigne du joueur, tous les decks)
 Discipline, Stupefy, Cleave... ne se jouent que s'ils changent quelque chose : combat, unité tuée ou unité sauvée. Jamais juste pour piocher,
-jamais sur l'unité adverse. Option `util=2` du joueur avancé (Fiora garde l'ancienne règle, car elle renforce ses unités hors combat).
+jamais sur l'unité adverse. Stupefy : jamais sur sa propre unité ; permise pour préparer une carte jouée juste après (Gust, sort de dégâts).
+La pioche est un bonus, pas une raison. Option `util=2` du joueur avancé (Fiora garde l'ancienne règle, car elle renforce ses unités hors combat).
 
 ## Carte cachée d'un deck violet (consigne du joueur, tous les decks)
 - Contre Kennen, Vex et les autres decks violets : attaquer avec de petites unités et proposer des échanges, pour ne pas tout perdre
