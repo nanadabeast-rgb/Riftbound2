@@ -38,5 +38,28 @@ réglages du joueur, mulligan mesuré (retiré : une règle générale le rempla
 
 Dans la deuxième série (875 parties) : Baron arrivé en jeu, environ 57 % de victoires ; jamais arrivé, 32 %.
 
+## Azir (reçu, pas encore programmé)
+- Priorité 1 : poser un équipement par tour pour activer la légende (un Sand Soldier par tour) ; 3, 4 ou 5 équipements par partie.
+- Cacher Guards!, Hidden Blade, Back Off : pour piocher, ou pour tenir un champ en bonus.
+- Prendre des champs tout en gardant une base solide de soldats, et arriver à 6 points avec Arise! en main.
+- Dernier tour : conquérir un côté avec soldats et équipements, puis Azir accéléré ou Arise!, et amener les jetons de l'autre côté
+  avec l'effet d'attaque d'Azir. Garder Arise! et Azir pour ces tours-là, ne pas les jouer à la légère.
+- Attaquer en plusieurs fois, en déplaçant les équipements d'un soldat à l'autre, pour ne pas tout perdre sur un Switcheroo ou un stun.
+- Accepter les échanges : un Sand Soldier se refait et l'équipement reste sur le terrain ; l'adversaire perd de vraies cartes.
+- Garder Defy pour les sorts qui détruisent les équipements.
+
+Ce que font les joueurs actuels (875 parties de la série 2, relues) :
+| Mesure | Résultat |
+|---|---|
+| Tours avec un équipement joué | 4,4 sur 6,5 |
+| Victoires avec 1-2 / 3 / 4 / 5 / 6 / 7+ équipements | 29 / 47 / 43 / 37 / 32 / 32 % |
+| À 6 points ou plus : Arise! en main / pas en main | 63 % (162 parties) / 45 % (344) |
+| Arise! joué avant 6 points | 607 fois sur 825 |
+| Azir joué à 0 point / à 6 ou 7 points | 464 / 41 fois sur 893 |
+| Azir accéléré | 179 fois sur 893 |
+| Tours avec plusieurs attaques | 0,48 par partie |
+
+À programmer : garder Arise! et Azir pour finir, chercher le tour gagnant à deux champs, attaquer par vagues, réserver Defy.
+
 ## En attente
-Plans d'Azir, Draven, Diana, Fiora, Kai'Sa et Rek'Sai. Aucun réglage ni série de parties avant de les avoir tous.
+Plans de Draven, Diana, Fiora, Kai'Sa et Rek'Sai. Aucun réglage ni série de parties avant de les avoir tous.
