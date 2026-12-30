@@ -125,5 +125,26 @@ Ce que font les joueurs actuels (875 parties de la série 2, relues ; Diana y ga
 Soulgorger défaussé 102 fois ; Stupefy joué 595 fois pendant son propre tour contre 229 pendant le tour adverse ; effet de Diana : 1,2 fois par partie.
 À programmer : même plan de défausse que Kennen, avec The Empyrean en plus ; ne jamais jeter Soulgorger ; sorts de contrôle gardés pour les combats utiles.
 
+## Rek'Sai (reçu, pas encore programmé)
+- Marquer par doubles conquêtes : 2, 4, 6 puis 8 points. Laisser une unité sur chaque champ pris, vouée à mourir, sans la défendre.
+- Pendant ce temps, développer beaucoup de petites unités à la base pour la double conquête du tour suivant.
+- À chaque conquête, utiliser la légende : petites unités, ou sorts qui tuent (Falling Star, Cull the Weak).
+- Cull the Weak : tuer sa propre unité qui vient de conquérir, elle a déjà rapporté son point.
+- Ne pas chercher à tenir un champ : le deck conquiert à chaque tour.
+
+Ce que font les joueurs actuels (875 parties de la série 2, relues ; Rek'Sai y gagne 51 %) :
+| Mesure | Résultat |
+|---|---|
+| Victoires avec 0 / 1 / 2 / 3 tours de double conquête | 36 % (308) / 55 % (407) / 70 % (147) / 92 % (13) |
+| Tours de double conquête, par partie | 0,85 sur 6,35 tours |
+| Conquêtes / champs tenus, par partie | 4,65 / 2,40 |
+| Légende utilisée | 3 449 fois pour 4 071 conquêtes ; une carte jouée 2 361 fois |
+| Cull the Weak tue une unité à la base / sur un champ | 299 / 230 fois |
+| Victoires en 5 tours ou moins / 6-7 / 8 et plus | 63 / 52 / 30 % |
+
+À vérifier par des essais : les champs tenus donnent environ un tiers des points de Rek'Sai dans ces parties. Ne rien dépenser pour tenir,
+mais garder le point quand l'adversaire ne reprend pas le champ.
+À programmer : préparer la double conquête, une seule unité par champ si possible, Cull the Weak sur l'unité qui a conquis.
+
 ## En attente
-Plans de Draven et Rek'Sai. Aucun réglage ni série de parties avant de les avoir tous.
+Plan de Draven. Aucun réglage ni série de parties avant de les avoir tous.
