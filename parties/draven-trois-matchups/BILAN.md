@@ -56,15 +56,15 @@ Si Draven choisit, il doit commencer contre Kennen et Fiora.
 | Elder Dragon joué, Draven mène de 3 ou plus | 50 % (12) |
 
 - Sur 28 morts de Rift Herald, 22 ont amené Elder Dragon (16) ou Mordekaiser (6). L'adversaire a donc presque toujours une grosse unité.
-- Il peut aussi la tuer lui-même avec Sacrifice, sans combat.
+- Il peut aussi tuer Rift Herald lui-même avec Sacrifice, sans combat.
 - Il vaut donc mieux renvoyer Rift Herald que la tuer : l'adversaire repaie 8 énergies et n'a pas l'effet. 500 parties plus anciennes vont dans le même sens : 53 % quand elle est renvoyée, 31 % quand elle meurt.
 - Tuer Rift Herald est correct si cela donne le dernier point, ou si Star-Crossed est en main.
 - Ne pas mettre toutes ses unités sur le plateau avant Elder Dragon ; Ferrous Forerunner résiste mieux, car elle laisse deux Mech.
 - Side : -Pyke Dockside Butcher, -Rek'Sai Breacher, -Rengar, -Kha'Zix ; +Ferrous Forerunner, +Bedeviling Stranger, +2 Star-Crossed. Gain : 5,1 ± 2,7 points (joueur rapide, 2 000 parties). Avec le joueur avancé : 15 % avant side (20 parties), 37 % après (30).
 
 ## Ce qui est programmé
-- Star-Crossed est gardée tant que l'adversaire n'a ni unité de 7 de Might ni Rift Herald. Effet mesuré : nul (-0,1 ± 0,4 contre Fiora).
+- Star-Crossed est gardée tant que l'adversaire n'a ni unité de 7 de Might ni Rift Herald. Effet mesuré : nul ou presque (moins de 0,5 point, joueur rapide).
 - Préférer renvoyer Rift Herald a été essayé : effet nul avec le joueur rapide (-0,1 ± 0,7). Le réglage existe (`renvoi`), mais il n'est pas activé.
-- 24 autres réglages environ ont été essayés sur ces matchups ; aucun n'apporte un gain net.
+- D'autres réglages (attaquer plus ou moins, envie de jouer telle carte) ont été essayés ; aucun n'apporte un gain net.
 
 Les récits complets de 4 BO3 par adversaire sont dans ce dossier.
