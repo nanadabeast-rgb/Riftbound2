@@ -20,5 +20,46 @@
   "e_pret": 0.6,
   "e_baron": 0.4,
   "e_jetons": 0.08
+ },
+ "Azir": {
+  "finir": 1.5,
+  "tour1": 1.5,
+  "casse": 3,
+  "res": 1,
+  "e_finir": 0.25,
+  "e_equip": 0.12
+ },
+ "Fiora": {
+  "herald": 3,
+  "casse": 2,
+  "e_herald": 0.35
+ },
+ "Kai'Sa": {
+  "embuscade": 2.5,
+  "warp": 3,
+  "patience": 0.5,
+  "e_embuscade": 0.3
+ },
+ "Diana": {
+  "baron": 1,
+  "attend": 3,
+  "embuscade": 2,
+  "patience": 0.5,
+  "garde": 1,
+  "e_pret": 0.4,
+  "e_baron": 0.4,
+  "e_embuscade": 0.3
+ },
+ "Rek'Sai": {
+  "double": 2.5,
+  "faible": 1,
+  "e_double": 0.1
+ },
+ "Draven": {
+  "arme": 3,
+  "tardif": 3,
+  "piege": 1.5,
+  "pose": 0.5,
+  "renf": 1
  }
 }

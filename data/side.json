@@ -143,7 +143,16 @@
    ]
   ],
   "Diana": [],
-  "Fiora": [],
+  "Fiora": [
+   [
+    "Pyke, Dockside Butcher",
+    "Star-Crossed"
+   ],
+   [
+    "Rek'Sai, Breacher",
+    "Star-Crossed"
+   ]
+  ],
   "Kai'Sa": [
    [
     "Pyke, Dockside Butcher",
@@ -152,10 +161,31 @@
    [
     "Reckless Innovator",
     "Bedeviling Stranger"
+   ],
+   [
+    "Rek'Sai, Breacher",
+    "Star-Crossed"
+   ],
+   [
+    "Rengar, Pouncing",
+    "Star-Crossed"
    ]
   ],
   "Kennen": [],
-  "Rek'Sai": [],
+  "Rek'Sai": [
+   [
+    "Edge of Night",
+    "Ferrous Forerunner"
+   ],
+   [
+    "Edge of Night",
+    "Reckless Innovator"
+   ],
+   [
+    "Rebuke",
+    "Bedeviling Stranger"
+   ]
+  ],
   "Vex": []
  },
  "Fiora": {

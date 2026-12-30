@@ -41,11 +41,18 @@ PAR = charge(os.path.join(os.path.dirname(__file__), '..', 'data', 'reglages.jso
 #  res : gêne à dépenser les runes de ma carte de défense ; pose : envie de cacher une carte sur un champ tenu
 #  piege : envie de cacher Bedeviling Stranger sur un champ avec 2 unités plutôt que de le poser ; e_... : dans l'évaluation
 #  renf : envie d'envoyer une unité en renfort ; heron : envie d'avoir Astral Heron sur un champ
+#  finir : garder Arise! et Azir pour les derniers points ; tour1 : envie du premier équipement du tour ; casse : prix d'un équipement visé
+#  herald : envie de poser Rift Herald ; embuscade : cacher Temporal Breach sous une unité à effet d'arrivée ; warp : garder Time Warp
+#  patience : ne pas jouer Stupefy ou Discipline juste pour piocher ; double : préparer la double conquête, Cull the Weak sur l'unité
+#  qui a conquis ; faible : prendre un champ vide avec la plus petite unité ; arme : garder Spinning Axe et Long Sword pour les combats
+#  tardif : garder Draven, Showboat pour la fin
 #  baron : 1 = plan Baron Nashor (le défausser puis le rejouer) ; attend : gêne à dépenser The Harrowing ou Soulgorger sans Baron
 SANS = dict(tient=0, abri=-9, res=0, pose=0, renf=-9, heron=0, piege=0, baron=0, attend=0, garde=0, marche=0,
-            e_tenue=0, e_unites=0, e_heron=0, e_piege=0, e_pret=0, e_baron=0, e_jetons=0)
+            finir=0, tour1=0, casse=0, herald=0, embuscade=0, warp=0, patience=0, double=0, faible=0, arme=0, tardif=0,
+            e_finir=0, e_equip=0, e_herald=0, e_embuscade=0, e_double=0, e_tenue=0, e_unites=0, e_heron=0, e_piege=0, e_pret=0, e_baron=0, e_jetons=0)
 PLAN = {k: {**SANS, **v} for k, v in json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'plans.json'))).items()}
 RANIME = ('Soulgorger', 'The Harrowing')
+GROS = {'Baron Nashor': 20, 'The Empyrean': 12}               # à défausser pour les ramener ensuite
 DEF = {'pump', 'bounce', 'stun', 'weak', 'swap'}
 
 
@@ -137,7 +144,7 @@ def attack(g, p, dest, w=NAIF):
         if b.ctl == p:
             return BAD, []
         # garder de quoi prendre l'autre champ : on envoie une seule unité, la plus forte
-        return w.vide + pt, mine[:1]
+        return w.vide + pt, mine[-1:] if g.plan and PLAN.get(g.names[p], SANS)['faible'] else mine[:1]
     need = 0; back = 0; worth = 0
     for o in foes:
         x = power(g, o, 2)
@@ -211,20 +218,31 @@ def tenue(g, p, l, sauf=-1, m=0, E=0):
     return 0
 
 
+def fini(g, p, o):
+    """Unité épuisée sur un champ où j'ai déjà marqué ce tour."""
+    return o.loc >= 2 and o.ex and g.bf[o.loc].scored >> p & 1
+
+
+def piegee(g, p, l):
+    """Ai-je Temporal Breach caché ici ?"""
+    f = g.bf[l].fd
+    return bool(f and f[1] == p and g.cdef[f[0]].name == 'Temporal Breach')
+
+
 def baron(g, p):
     """Où en est le plan Baron Nashor : 3 en jeu, 2 dans ma défausse, 1 dans ma main, 0 ailleurs."""
     if any(o.ctl == p and o.d.name == 'Baron Nashor' for o in g.objs.values()):
         return 3
-    if any(g.cdef[i].name == 'Baron Nashor' for i in g.trash[p]):
+    if any(g.cdef[i].name in GROS for i in g.trash[p]):
         return 2
-    return int(any(g.cdef[i].name == 'Baron Nashor' for i in g.hand[p]))
+    return int(any(g.cdef[i].name in GROS for i in g.hand[p]))
 
 
 def jeter(g, p, i):
     """Plan Baron : intérêt de mettre cette carte de ma main à la défausse."""
     d = g.cdef[i]; H = [g.cdef[j].name for j in g.hand[p]]; b = baron(g, p)
-    if d.name == 'Baron Nashor':
-        return 20
+    if d.name in GROS:
+        return GROS[d.name]
     if d.name in RANIME:
         return -9 if sum(n in RANIME for n in H) < 2 else -4       # la carte clé : elle ramène le Baron
     if d.flow:
@@ -244,9 +262,20 @@ def juge(g, p, t):
         elif any(g.cdef[i].name in RANIME for i in g.hand[p]):
             s += t['e_pret'] * b / 2          # le Baron est prêt à revenir
         s += t['e_jetons'] * min(5, sum(o.d.token for o in g.units(ctl=p)))
+    if t['e_finir'] and g.pts[p] < 7:
+        s += t['e_finir'] * (any(g.cdef[i].name == 'Arise!' for i in g.hand[p]) + .5 * (g.champ[p] >= 0)) * (1 + (g.pts[p] >= 5))
+    if t['e_equip']:
+        s += t['e_equip'] * min(4, sum(o.ctl == p and o.d.equipment for o in g.objs.values()))
+    if t['e_herald']:
+        h = any(o.d.name == 'Rift Herald' for o in g.units(ctl=p)); H = [g.cdef[i] for i in g.hand[p]]
+        s += t['e_herald'] * (h + .7 * (h and any(d.typ == 'U' and d.E >= 8 for d in H)) + .4 * (not h and any(d.name == 'Rift Herald' for d in H)))
+    if t['e_double']:
+        s += t['e_double'] * min(4, sum(o.loc < 2 and not o.ex for o in g.units(ctl=p)))
     for l in g.bfl():
         if g.bf[l].ctl == p:
             n = len(g.units(l, p))
+            if t['e_embuscade'] and piegee(g, p, l) and any(AGAIN.get(o.d.name, 0) >= 3 for o in g.units(l, p)):
+                s += t['e_embuscade']
             if n:
                 s += t['e_tenue'] * tenue(g, p, l) + t['e_unites'] * min(n - 1, 2)
             f = g.bf[l].fd
@@ -362,6 +391,20 @@ def flip(g, p, d):
     if d.typ == 'G':
         return outcome(a + d.mb, b, ha + d.mb, hb, atk) - now if ha else 0
     fam, k = FX[d.name]
+    if fam == 'breach' and g.plan:
+        for o in foes:                          # rejouée, elle perd ses bonus et ses équipements
+            m = max(0, g.mt(o)); x = max(0, o.d.M); z = m - x
+            if o.d.token:
+                best = max(best, outcome(a, b - (0 if o.stun else m), ha, hb - max(1, m - o.dmg), atk) + .5)
+            elif z > 0:
+                best = max(best, outcome(a, b - (0 if o.stun else z), ha, max(1, hb - z), atk) + .3 * z)
+        for o in g.units(sd.loc, p):
+            if o.d.name == 'Thousand-Tailed Watcher':
+                z = sum(min(3, max(0, g.mt(x) - 1)) for x in foes); r = outcome(a, b - z, ha, max(1, hb - z), atk)
+            else:
+                r = now
+            best = max(best, r + .4 * AGAIN.get(o.d.name, -2))
+        return best - now
     if fam == 'pump' or (fam == 'atk' and atk):
         if not ha:
             return 0
@@ -403,6 +446,8 @@ AGAIN = {'The Empyrean': 5.5, 'Soulgorger': 4, 'Thousand-Tailed Watcher': 3, 'Le
 def breach(g, p, o):
     """Bannir puis rejouer : bon sur mes effets d'arrivée, sur un jeton adverse ou une unité très équipée."""
     if o.ctl == p:
+        if g.plan and any(c.fin and c.ctl != p and any(o.uid in t for t in c.tg) for c in g.chain):
+            return 6 + AGAIN.get(o.d.name, 0) + .3 * val(g, o)       # le sort adverse part dans le vide
         return AGAIN.get(o.d.name, -.5) - (o.buff + sum(g.objs[u].d.mb for u in o.eq)) * .7
     if o.d.token:
         return val(g, o) + (1 if o.loc >= 2 else 0)
@@ -501,9 +546,13 @@ class Simple:
     def __call__(self, g, p, kind, opts, it):
         if not self.fix:
             self.w = PAR.get(g.names[p], NAIF); self.fix = True
-            self.pl = PLAN.get(g.names[p]) if self.plan and g.names else None
+        if not self.su:
+            self.su = 1; self.pl = PLAN.get(g.names[p]) if self.plan and g.names else None
             if self.pl and self.plan == 1:
                 self.pl = SANS
+            z = {k[2:]: v for k, v in self.w.c.items() if k[:2] == 'p:'} if self.pl else None
+            if z:
+                self.pl = {k: v + z.get(k, 0) for k, v in self.pl.items()}
         g.par = self.w; g.soi = self.soi; g.plan = self.pl is not None
         f = getattr(self, 'c_' + kind, None)
         if f is None:
@@ -521,6 +570,7 @@ class Simple:
 
     plan = 2              # 0 : ancien joueur, sans plan de jeu ; 1 : seulement les gestes de défense ; 2 : plan complet
     pl = None
+    su = 0
 
     def combo(self, g, p, a):
         """Astral Heron sur un champ : ma première carte du tour rend la suivante presque gratuite. Gain de cette suivante."""
@@ -536,7 +586,7 @@ class Simple:
     def bonus(self, g, p, a):
         """Ce que le plan de jeu ajoute à la note d'un coup de la phase principale."""
         k = a[0]; t = self.pl
-        if k == 'hide' and t['baron']:
+        if k == 'hide' and t['baron'] and not (t['embuscade'] and g.cdef[a[1]].name == 'Temporal Breach'):
             if baron(g, p) < 3:
                 return 0
             la = any(o.d.name == 'Baron Nashor' for o in g.units(a[2], p)); n = g.cdef[a[1]].name
@@ -545,14 +595,35 @@ class Simple:
         if k == 'hide':
             if g.cdef[a[1]].name == 'Bedeviling Stranger':       # il lui faut 2 unités : avec lui et l'attaquant, cela fait 4
                 return t['pose'] + (t['piege'] if len(g.units(a[2], p)) >= 2 else 0)
+            if t['embuscade'] and g.cdef[a[1]].name == 'Temporal Breach':
+                return t['pose'] + (t['embuscade'] if any(AGAIN.get(o.d.name, 0) >= 2 for o in g.units(a[2], p)) else 0)
             return t['pose']
         if k != 'play':
             return 0
         d = g.cdef[a[1]]; L = [l for l in g.bfl() if g.bf[l].ctl == p]; s = 0
-        if t['baron'] and d.name in RANIME and baron(g, p) != 2 and not any(g.cdef[i].name == 'Baron Nashor' for i in g.trash[p]):
+        if t['baron'] and d.name in RANIME and not any(g.cdef[i].name in GROS for i in g.trash[p]):
             s -= t['attend']                    # attendre que Baron Nashor soit dans la défausse
         if t['baron'] and a[2] != 'fd' and baron(g, p) == 3 and d.name in ('Tideturner', 'Bedeviling Stranger'):
             s -= t['garde']                     # mieux vaut les cacher pour protéger le Baron
+        n = d.name; fin = g.pts[p] >= 6 or danger(g, p)
+        if t['finir'] and n in ('Arise!', 'Azir, Sovereign'):
+            s += .5 * t['finir'] if fin else -t['finir']
+        if t['tour1'] and d.equipment and not g.eqp[p]:
+            s += t['tour1']
+        if n == 'Rift Herald':
+            s += t['herald']
+        if n == 'Temporal Breach' and t['embuscade'] and not fin:
+            s -= t['embuscade']
+        if n == 'Time Warp':
+            s += t['warp'] if g.pts[p] >= 5 else -t['warp']
+        if n in ('Stupefy', 'Discipline'):
+            s -= t['patience']
+        if n == 'Cull the Weak' and t['double'] and any(fini(g, p, o) for o in g.units(ctl=p)):
+            s += t['double']
+        if n in ('Spinning Axe', 'Long Sword'):
+            s -= t['arme']
+        if n == 'Draven, Showboat':
+            s += t['tardif'] if g.pts[p] >= 4 else -t['tardif']
         if d.name == 'Astral Heron' and L:
             s += t['heron']
         if d.name == 'Bedeviling Stranger' and a[2] != 'fd':
@@ -662,6 +733,8 @@ class Simple:
         threat = (sum(val(g, o) for o in hurt) if c.kind == 'card' or c.key in ('morde',) else 0) + (
             c.d.E * .5 if c.kind == 'card' else 0)
         fam0 = FX.get(c.d.name, ('', 0)) if c.kind == 'card' else ('', 0)
+        if self.pl and self.pl['casse'] and c.kind == 'card':
+            threat += self.pl['casse'] * sum(g.objs[u].d.typ == 'G' and g.objs[u].ctl == p for t in c.tg for u in t if u in g.objs)
         for a in opts:
             if a[0] == 'pass':
                 sc.append(self.w.react); continue
@@ -670,6 +743,10 @@ class Simple:
             d = g.cdef[a[1]]; fam, k = FX.get(d.name, ('', 0))
             if d.typ != 'S':
                 sc.append(BAD if a[2] != 'fd' else -1)
+            elif fam == 'breach' and self.pl:
+                l = next((l for l in g.bfl() if g.bf[l].fd and g.bf[l].fd[0] == a[1]), -1) if a[2] == 'fd' else -1
+                o = next((o for o in hurt if o.loc == l), None)
+                sc.append(.6 * val(g, o) + AGAIN.get(o.d.name, 0) if o and not o.d.token and fam0[0] in ('kill', 'dmg', 'bounce', 'weak', 'swap', 'stun') else BAD)
             elif fam == 'counter':
                 sc.append(threat - self.w.contre if c.kind == 'card' else threat - 4)
             elif fam == 'pump' and fam0[0] == 'dmg' and hurt and not hurt[0].d.token:
@@ -740,6 +817,8 @@ class Simple:
                     sc.append(o.d.mb if o.ctl == p else -1)
             else:
                 sc.append(tval(g, p, it, fam, v, o))
+            if self.pl and self.pl['arme'] and n in ('quick', 'equip') and o.ctl == p and o.d.typ == 'U' and o.d.M + o.buff < 4:
+                sc[-1] -= self.pl['arme']         # Spinning Axe se perd avec son porteur : une unité solide
         return self.best(sc)
 
     def dest(self, g, p, u, l):
@@ -771,7 +850,7 @@ class Simple:
                 sc.append(5)
             elif g.bf[l].ctl == p:
                 enemy = sum(g.mt(o) for o in g.units(ctl=1 - p) if o.loc < 2)
-                if self.pl:
+                if self.pl and self.pl['abri'] > -9:        # deck qui tient ses champs ; les autres gardent la règle générale
                     sc.append(self.w.defend + self.pl['tient'] if tenue(g, p, l, it.id, d.M + d.shield) else self.w.base - self.pl['abri'])
                     continue
                 sc.append(self.w.defend if m < enemy + 2 else .9)
@@ -837,6 +916,11 @@ class Simple:
         return max(range(len(opts)), key=lambda i: g.cdef[opts[i]].E if g.cdef[opts[i]].E <= n + 1 else -1)
 
     def c_pick(self, g, p, opts, it):
+        if self.pl and self.pl['herald'] and it.key in ('heralddie', 'heraldmove'):
+            H = [g.cdef[i] for i in g.hand[p]]; big = sum(d.typ == 'U' and d.E >= 8 for d in H)
+            # à sa mort, Rift Herald pose une unité sans payer son énergie : la plus grosse
+            return max(range(len(opts)), key=lambda i: -1 if opts[i] is None else g.cdef[opts[i]].E + g.cdef[opts[i]].M
+                       if it.key == 'heralddie' or not big else g.cdef[opts[i]].M + (4 if g.cdef[opts[i]].E <= 5 else 0))
         if self.pl and self.pl['baron']:
             H = [g.cdef[i].name for i in g.hand[p]]; b = baron(g, p); r = sum(g.rdy[p]) + sum(g.exh[p])
 
@@ -858,9 +942,17 @@ class Simple:
         return max(range(len(opts)), key=lambda i: g.cdef[opts[i]].E)
 
     def c_cull(self, g, p, opts, it):
+        if self.pl and self.pl['double']:        # celle qui a conquis a déjà fait son travail
+            return min(range(len(opts)), key=lambda i: val(g, g.objs[opts[i]]) - (2 if g.objs[opts[i]].d.tr.get('die') else 0)
+                       - (self.pl['double'] if fini(g, p, g.objs[opts[i]]) else 0))
         return min(range(len(opts)), key=lambda i: val(g, g.objs[opts[i]]) - (2 if g.objs[opts[i]].d.tr.get('die') else 0))
 
-    c_sacrifice = c_cull
+    def c_sacrifice(self, g, p, opts, it):
+        if self.pl:
+            for i, u in enumerate(opts):         # d'abord l'unité que l'adversaire vise déjà
+                if any(c.fin and c.ctl != p and any(u in t for t in c.tg) for c in g.chain):
+                    return i
+        return self.c_cull(g, p, opts, it)
 
     def c_fatigue(self, g, p, opts, it):
         """Unité à épuiser (Life from Stone) : une qui n'attaquera pas, sur un champ de préférence."""
@@ -915,8 +1007,12 @@ class Simple:
         # utile seulement si l'unité peut encore attaquer ce tour-ci
         if g.tp != p or g.sd or g.ph != 5:
             return 0
+        m = it.d.M if not isinstance(it, tuple) else 2
+        if self.pl and self.pl['arme']:          # une arme à prix payable, à poser pendant le combat (énergie : unité, Accelerate, arme)
+            r = g.pen[p] + sum(g.rdy[p]) - it.d.E - 1 if not isinstance(it, tuple) else 0
+            m += max([0] + [g.cdef[i].mb for i in g.hand[p] if g.cdef[i].name in ('Spinning Axe', 'Long Sword') and g.cdef[i].E <= r])
         return int(any(not g.bf[l].scored >> p & 1 and g.bf[l].ctl != p and
-                       sum(g.mt(o) for o in g.units(l, 1 - p)) < (it.d.M if not isinstance(it, tuple) else 2)
+                       sum(g.mt(o) for o in g.units(l, 1 - p)) < m
                        for l in g.bfl()))
 
     def other(self, g, p, kind, opts, it):

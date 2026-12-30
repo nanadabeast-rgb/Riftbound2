@@ -224,3 +224,43 @@ def test_plan_tideturner_amene_le_baron():
         if g.sd is None and g.bf[2].con < 0 and not g.chain:
             break
     s = '\n'.join(L.log); assert 'joue Tideturner (carte cachée)' in s and g.bf[2].ctl == 0 and not g.units(ctl=1), s[-900:]
+
+
+def plan(deck, **k):
+    L = lab(**k); L.g.names = [deck, 'B']; s = make('simple', 1); L.g.agents[0] = s
+    return L, L.g, s
+
+
+def test_plan_fiora_herald_pose_la_plus_grosse():
+    """À la mort de Rift Herald, Elder Dragon entre en jeu même avec trop peu de runes pour son énergie."""
+    L, g, s = plan('Fiora'); g.rdy[0] = [0, 0, 0, 5, 0, 3]; u = L.put('Rift Herald', 0, 2); L.hand('Elder Dragon'); L.hand('First Mate')
+    g.kill([u]); L.settle(); assert L.find('Elder Dragon')
+
+
+def test_plan_azir_garde_arise():
+    """Arise! se garde avant 6 points."""
+    L, g, s = plan('Azir'); L.put('Sand Soldier'); L.put('Long Sword'); L.put('Soul Sword'); L.hand('Arise!'); g.pts = [2, 2]
+    s(g, 0, 'main', [('end',)], None); a = next(a for a in g.acts(0) if a[0] == 'play')
+    s = next(v for v in vars(s).values() if hasattr(v, 'score'))
+    x = s.score(g, 0, a); g.pts = [6, 2]; assert s.score(g, 0, a) > x + 1.5
+
+
+def test_plan_kaisa_esquive():
+    """Temporal Breach caché : le sort adverse vise Watcher, elle est rejouée et le sort part dans le vide."""
+    L, g, s = plan("Kai'Sa", runes=1); L.put('Thousand-Tailed Watcher', 0, 2); L.hide('Temporal Breach', 2); g.tp = 1
+    m = L.put('Mega-Mech', 1); g.rdy = [[0] * 6, [3] * 6]; L.hand('Rebuke', 1)
+    g.agents[1] = lambda g_, p, k, o, it: 0 if k == 'target' else len(o) - 1
+    g.do(1, next(a for a in g.acts(1) if a[0] == 'play')); L.settle(); t = '\n'.join(L.log)
+    assert 'joue Temporal Breach (carte cachée)' in t and L.find('Thousand-Tailed Watcher').loc == 2 and g.mt(m) == 5, t[-700:]
+
+
+def test_plan_reksai_cull():
+    """Cull the Weak tue l'unité qui vient de conquérir, pas celle de la base."""
+    L, g, s = plan("Rek'Sai"); a = L.put('Bilgewater Tracker', 0, 2, 1); g.bf[2].scored = 1; b = L.put('Inferna'); L.put('Recruit', 1)
+    s(g, 0, 'main', [('end',)], None); assert s(g, 0, 'cull', [b.uid, a.uid], None) == 1
+
+
+def test_plan_draven_axe():
+    """Spinning Axe va sur une unité de 4 de Might, pas sur une petite."""
+    L, g, s = plan('Draven'); L.put('Evelynn, Entrancing', 0, 0, 1); k = L.put("Kai'Sa, Survivor", 0, 0, 1)
+    L.play('Spinning Axe', settle=0); L.g.agents[0] = s; L.settle(); assert L.find('Spinning Axe').att == k.uid

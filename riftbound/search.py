@@ -127,6 +127,9 @@ class Search:
 
     def vain(self, g, p, kind, o):
         """Sort de force joué depuis la main alors que rien ne menace : il servirait mieux plus tard."""
+        if self.plan > 1 and kind == 'focus' and o[0] == 'play' and o[2] == 'fd' and g.cdef[o[1]].name == 'Bedeviling Stranger':
+            l = next((l for l in g.bfl() if g.bf[l].fd and g.bf[l].fd[0] == o[1]), -1)     # dévoilé loin du combat, sans effet
+            return l >= 0 and g.sd is not None and g.sd.loc != l and not g.has(l, 1 - p)
         if o[0] != 'play' or FX.get(g.cdef[o[1]].name, ('',))[0] not in ('pump', 'atk'):
             return False
         if kind == 'main':

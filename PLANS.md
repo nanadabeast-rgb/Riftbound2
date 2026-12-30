@@ -38,7 +38,7 @@ réglages du joueur, mulligan mesuré (retiré : une règle générale le rempla
 
 Dans la deuxième série (875 parties) : Baron arrivé en jeu, environ 57 % de victoires ; jamais arrivé, 32 %.
 
-## Azir (reçu, pas encore programmé)
+## Azir
 - Priorité 1 : poser un équipement par tour pour activer la légende (un Sand Soldier par tour) ; 3, 4 ou 5 équipements par partie.
 - Cacher Guards!, Hidden Blade, Back Off : pour piocher, ou pour tenir un champ en bonus.
 - Prendre des champs tout en gardant une base solide de soldats, et arriver à 6 points avec Arise! en main.
@@ -61,7 +61,7 @@ Ce que font les joueurs actuels (875 parties de la série 2, relues) :
 
 À programmer : garder Arise! et Azir pour finir, chercher le tour gagnant à deux champs, attaquer par vagues, réserver Defy.
 
-## Fiora (reçu, pas encore programmé)
+## Fiora
 - Laisser le début de partie à l'adversaire. Canaliser vite : rendre Fiora ou Kayle Mighty (5+) avec équipements, sorts, buffs ou champs.
 - Carte la plus importante : Rift Herald, presque obligatoire à chaque partie. Le jouer vite, conquérir et tenir avec lui ;
   son déplacement cherche de grosses unités (Elder Dragon, Mordekaiser).
@@ -81,7 +81,7 @@ Runes au début des tours 1 à 5 : 2,6 / 4,6 / 6,9 / 9,1 / 10,0. Rift Herald pos
 
 À programmer : chercher et garder Rift Herald, garder une grosse unité en main pour son Deathknell, répondre à un renvoi en main avec Sacrifice.
 
-## Kai'Sa (reçu, pas encore programmé)
+## Kai'Sa
 - Début et milieu de partie : jouer peu, tuer les unités adverses avec les sorts pour l'empêcher de marquer et de se développer.
   Hextech Ray quand il veut conquérir un champ ; Falling Star avec Stupefy ou Smoke Screen contre une unité de 4 de Might ou plus.
 - Dépenser peu de runes, payer les sorts avec la légende, atteindre vite 8 runes.
@@ -106,7 +106,7 @@ Ce que font les joueurs actuels (875 parties de la série 2, relues ; Kai'Sa y g
 Cause : dans les règles simples, Temporal Breach n'existe ni comme réponse à un sort ni comme carte de combat (`c_react`, `flip`).
 À programmer : cacher Breach sous Watcher ou Empyrean, esquiver, annuler les bonus adverses, Time Warp en fin de partie.
 
-## Diana (reçu, pas encore programmé ; le joueur précise qu'il connaît moins ce deck)
+## Diana (le joueur précise qu'il connaît moins ce deck)
 - Contrôler la partie avec Gust, Moonfall et Stupefy.
 - Début de partie : gagner les affrontements avec Diana, Lunari et piocher des sorts grâce à son effet.
 - Fin de partie : comme Kennen, défausser une grosse unité puis la ramener avec Soulgorger : The Empyrean (aussi important que chez Kai'Sa) ou Baron Nashor.
@@ -125,7 +125,7 @@ Ce que font les joueurs actuels (875 parties de la série 2, relues ; Diana y ga
 Soulgorger défaussé 102 fois ; Stupefy joué 595 fois pendant son propre tour contre 229 pendant le tour adverse ; effet de Diana : 1,2 fois par partie.
 À programmer : même plan de défausse que Kennen, avec The Empyrean en plus ; ne jamais jeter Soulgorger ; sorts de contrôle gardés pour les combats utiles.
 
-## Rek'Sai (reçu, pas encore programmé)
+## Rek'Sai
 - Marquer par doubles conquêtes : 2, 4, 6 puis 8 points. Laisser une unité sur chaque champ pris, vouée à mourir, sans la défendre.
 - Pendant ce temps, développer beaucoup de petites unités à la base pour la double conquête du tour suivant.
 - À chaque conquête, utiliser la légende : petites unités, ou sorts qui tuent (Falling Star, Cull the Weak).
@@ -146,5 +146,28 @@ Ce que font les joueurs actuels (875 parties de la série 2, relues ; Rek'Sai y 
 mais garder le point quand l'adversaire ne reprend pas le champ.
 À programmer : préparer la double conquête, une seule unité par champ si possible, Cull the Weak sur l'unité qui a conquis.
 
-## En attente
-Plan de Draven. Aucun réglage ni série de parties avant de les avoir tous.
+## Draven (deck choisi par le joueur pour son tournoi)
+- Développer de bonnes unités et gagner des combats : la légende fait piocher à chaque combat gagné.
+- Spinning Axe et Long Sword en réaction pendant un combat ; Gust, Rebuke et Star-Crossed pour gagner le combat en retirant une unité.
+- Attaquer avec Cleave et les unités à Assault ; défendre avec Bedeviling Stranger ou Switcheroo cachés. Tenir un champ quand on a de bonnes cartes à cacher, sinon attaquer.
+- Contre Rek'Sai : beaucoup d'unités. Contre Fiora et Kai'Sa, aux unités plus grosses : Star-Crossed, Switcheroo, Rebuke.
+- Draven, Showboat est très fort en fin de partie. Ferrous Forerunner est une très bonne carte.
+- Spinning Axe se détruit si son porteur meurt : la garder pour Kai'Sa ou une unité de 4 de Might ou plus.
+
+Série 2 relue (875 parties, 58 %) : 0 / 1 / 2 / 3 / 4 / 5 combats gagnés = 0 / 21 / 49 / 69 / 76 / 83 % de victoires.
+Armes posées sur moins de 4 de Might : 725 sur 1 363. Showboat joué ou non : 58 % dans les deux cas.
+À noter : Cleave n'est pas dans la liste actuelle de Draven (ni dans le side).
+
+## Plans programmés (joueur rapide, avec le plan contre sans le plan)
+| Deck | Écart en points de victoire |
+|---|---|
+| Draven | +4,3 ± 1,4 (graines nouvelles, 4 900 parties) |
+| Rek'Sai | +3,4 ± 1,5 |
+| Kai'Sa | +1,2 ± 0,9 |
+| Kennen | +1,0 ± 1,4 |
+| Diana | +0,9 ± 1,4 |
+| Fiora | -0,1 ± 1,3 |
+| Azir | -0,1 ± 1,8 |
+
+Azir : garder Arise! et Azir jusqu'à 6 points à tout prix coûtait 3,0 ± 2,0 points ; la règle a été adoucie.
+Reste à faire : mesurer les plans avec le joueur avancé, et chercher les tours gagnants en plusieurs coups (victoire manquée contre Rek'Sai, parties/draven-bo3).
