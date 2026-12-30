@@ -81,5 +81,30 @@ Runes au début des tours 1 à 5 : 2,6 / 4,6 / 6,9 / 9,1 / 10,0. Rift Herald pos
 
 À programmer : chercher et garder Rift Herald, garder une grosse unité en main pour son Deathknell, répondre à un renvoi en main avec Sacrifice.
 
+## Kai'Sa (reçu, pas encore programmé)
+- Début et milieu de partie : jouer peu, tuer les unités adverses avec les sorts pour l'empêcher de marquer et de se développer.
+  Hextech Ray quand il veut conquérir un champ ; Falling Star avec Stupefy ou Smoke Screen contre une unité de 4 de Might ou plus.
+- Dépenser peu de runes, payer les sorts avec la légende, atteindre vite 8 runes.
+- À 8 runes : The Empyrean (pioche 2). Ensuite Thousand-Tailed Watcher ; Watcher + Bellows Breath tue beaucoup d'unités d'un coup.
+- Combo principal : Watcher ou Empyrean sur un champ, Temporal Breach caché, attendre l'attaque.
+  - l'adversaire vise mon unité avec un sort : Breach dessus, le sort part dans le vide et l'effet d'arrivée se refait ;
+  - il renforce la sienne (Punch First, Discipline) : Breach sur elle, elle perd tous ses bonus.
+- Time Warp : garder pour clore la partie en tenant un champ une fois de plus. Carte clé de certains matchups.
+
+Ce que font les joueurs actuels (875 parties de la série 2, relues ; Kai'Sa y gagne 66 %) :
+| Mesure | Résultat |
+|---|---|
+| Runes au début des tours 4 et 5 | 8,1 et 9,7 |
+| Empyrean joué / jamais joué | 69 % (653) / 57 % (222) |
+| Time Warp joué / jamais joué | 78 % (376) / 57 % (499) |
+| Time Warp joué à 5 points ou plus | 225 fois sur 429 |
+| Hextech Ray pendant le tour adverse | 376 fois sur 757 |
+| Temporal Breach caché | 31 fois, pour 508 jouées en tout |
+| Temporal Breach pendant le tour adverse / pour esquiver un sort | 16 / 5 fois |
+| Temporal Breach sur Empyrean / Watcher | 166 / 76 fois, presque toujours pendant son propre tour |
+
+Cause : dans les règles simples, Temporal Breach n'existe ni comme réponse à un sort ni comme carte de combat (`c_react`, `flip`).
+À programmer : cacher Breach sous Watcher ou Empyrean, esquiver, annuler les bonus adverses, Time Warp en fin de partie.
+
 ## En attente
-Plans de Draven, Diana, Kai'Sa et Rek'Sai. Aucun réglage ni série de parties avant de les avoir tous.
+Plans de Draven, Diana et Rek'Sai. Aucun réglage ni série de parties avant de les avoir tous.
