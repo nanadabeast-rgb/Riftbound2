@@ -176,7 +176,7 @@ Mesure : la règle sur Arise! ne change rien (0,1 ± 1,2). Garder Azir pour la f
 ## Carte cachée d'un deck violet (consigne du joueur, tous les decks)
 - Contre Kennen, Vex et les autres decks violets : attaquer avec de petites unités et proposer des échanges, pour ne pas tout perdre
   sur Bedeviling Stranger ou Switcheroo.
-- Réglage `prudent` : +1,0 ± 0,6 point sur des graines nouvelles (11 000 parties, joueur rapide).
+- Réglage `prudent` : +1,0 ± 0,6 point sur des graines nouvelles (7 000 parties avec, 7 000 sans, joueur rapide).
 
 ## Draven contre Rek'Sai
 Le joueur juge ce matchup très favorable à Draven. Mesures et explications : parties/draven-bo3-serie2/README.md.

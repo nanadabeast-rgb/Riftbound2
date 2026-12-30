@@ -37,7 +37,7 @@ Side mesuré contre Rek'Sai : -Kha'Zix, -Rek'Sai Breacher, -1 Edge of Night ; +F
 
 ## Ce qui a changé dans la manière de jouer
 - Recherche du tour gagnant : à 6 points ou plus, le joueur essaie 600 suites de coups. Sur 43 vrais tours, il en gagne 8 au lieu de 4.
-- Carte cachée d'un deck violet : les petites unités d'abord. Gain : 1,0 ± 0,6 point, tous decks confondus (joueur rapide, 11 000 parties).
+- Carte cachée d'un deck violet : les petites unités d'abord. Gain : 1,0 ± 0,6 point, tous decks confondus (joueur rapide, 7 000 parties avec, 7 000 sans).
 - Azir : Arise! à partir de 3 équipements, mieux à 4. Azir, Sovereign est joué dès qu'il est utile.
 
 Les points de victoire cités dans les résumés pour un coup précis sont des estimations du joueur rapide.
