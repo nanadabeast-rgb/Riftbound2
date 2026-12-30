@@ -2,7 +2,7 @@
 
 ## Résumé
 - **Partie 1, gagnée 8-3.** Double conquête au tour 5, puis Showboat à 10 bat 5 unités de Vex au tour 11.
-- **Partie 2, perdue 5-8.** Vex tient le même champ du tour 9 au tour 17 avec 6 à 10 unités, et pioche 2 cartes à chaque fois. Draven ne trouve jamais la force de le reprendre.
+- **Partie 2, perdue 5-8.** Vex tient le même champ du tour 9 au tour 17 avec 3 à 10 unités, et pioche 2 cartes à chaque fois. Draven ne trouve jamais la force de le reprendre.
 - **Partie 3, gagnée 9-3.** Tour 9 : Showboat et Ferrous Forerunner battent le champ d'Astral Heron grâce à Switcheroo. Tour 11 : Rebuke rend le second champ.
 - **À juger :** partie 2, tour 6, Spinning Axe va sur Evelynn (2). Elle meurt, mais l'arme reste et passe sur Kha'Zix. Jouer l'arme était le meilleur coup du tour.
 

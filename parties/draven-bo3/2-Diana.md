@@ -2,7 +2,7 @@
 
 ## Résumé
 - **Partie 1, gagnée 8-7.** Draven tient deux champs au tour 9 et mène 6-2, puis perd les deux au tour suivant (Empyrean, Star-Crossed, Moonfall). Showboat à 10 garde le dernier champ.
-- **Partie 2, gagnée 8-5.** La meilleure défense de la série : Tideturner, Edge of Night et Evelynn cachés, 5 combats gagnés, et quatre attaques repoussées au tour 13.
+- **Partie 2, gagnée 8-5.** La meilleure défense de la série : Tideturner, Edge of Night et Evelynn cachés, 5 combats gagnés, et trois attaques repoussées au tour 13.
 - **À juger :** partie 1, tour 9, à 6 points, Draven ramène Showboat (9) à la base et laisse Evelynn seule sur Ruined Monastery. Il perd ce champ au tour suivant.
 
 Le récit montre les deux mains, mais chaque joueur ne voyait que la sienne. Entre crochets : le lieu et si l'unité est épuisée. « 6+1P » : 6 énergies et 1 puissance.

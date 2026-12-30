@@ -2,7 +2,7 @@
 
 ## Résumé
 - **Partie 1, perdue 7-8.** Draven mène 7-4 au tour 10 après une double conquête. Hidden Blade tue Showboat à 12, puis Rek'Sai reprend les deux champs.
-- **Partie 2, perdue 6-8.** Rek'Sai suit votre plan : quatre tours de conquête, dont une double au tour 8, et la légende qui trouve presque toujours une unité.
+- **Partie 2, perdue 6-8.** Rek'Sai suit votre plan : cinq tours de conquête, dont une double au tour 8, et la légende trouve une unité à chaque fois.
 - **Victoire manquée :** partie 1, tour 12, à 7-6, avec 9 runes. Pyke, Dockside Butcher (coût payé) bat Bird à Forbidding Waste. Kai'Sa accélérée avec Edge of Night, plus Gust sur l'autre Bird, bat Undertitan à Forge of the Fluft. Double conquête : 8-6. Je l'ai rejoué avec le programme, cela marche. La seule carte en main de Rek'Sai, Noxus Hopeful, ne pouvait pas répondre.
 
 Le récit montre les deux mains, mais chaque joueur ne voyait que la sienne. Entre crochets : le lieu et si l'unité est épuisée. « 6+1P » : 6 énergies et 1 puissance.
