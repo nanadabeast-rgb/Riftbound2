@@ -169,5 +169,16 @@ Armes posées sur moins de 4 de Might : 725 sur 1 363. Showboat joué ou non : 5
 | Fiora | -0,1 ± 1,3 |
 | Azir | -0,1 ± 1,8 |
 
-Azir : garder Arise! et Azir jusqu'à 6 points à tout prix coûtait 3,0 ± 2,0 points ; la règle a été adoucie.
-Reste à faire : mesurer les plans avec le joueur avancé, et chercher les tours gagnants en plusieurs coups (victoire manquée contre Rek'Sai, parties/draven-bo3).
+Azir, précision du joueur : jouer Arise! dès 3 équipements, idéalement 4 ; garder plutôt Azir, Sovereign pour finir.
+Mesure : la règle sur Arise! ne change rien (0,1 ± 1,2). Garder Azir pour la fin coûtait 2,1 points environ dans le même essai
+(25,6 % contre 27,8 %, 300 graines) : cette partie de la consigne n'est donc pas activée (réglage `finir`).
+
+## Carte cachée d'un deck violet (consigne du joueur, tous les decks)
+- Contre Kennen, Vex et les autres decks violets : attaquer avec de petites unités et proposer des échanges, pour ne pas tout perdre
+  sur Bedeviling Stranger ou Switcheroo.
+- Réglage `prudent` : +1,0 ± 0,6 point sur des graines nouvelles (11 000 parties, joueur rapide).
+
+## Draven contre Rek'Sai
+Le joueur juge ce matchup très favorable à Draven. Mesures et explications : parties/draven-bo3-serie2/README.md.
+
+Reste à faire : mesurer les plans avec le joueur avancé.
