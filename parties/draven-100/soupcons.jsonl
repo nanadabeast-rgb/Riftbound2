@@ -1,0 +1,355 @@
+{"num": 4, "adv": "Kennen", "w": 1, "tour": 5, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "jouer:Spinning Axe", "gain": 9, "err": 4, "wr": 90, "pts": [2, 1]}
+{"num": 2, "adv": "Kai'Sa", "w": 0, "tour": 4, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "prendre B", "gain": 21, "err": 10, "wr": 47, "pts": [0, 0]}
+{"num": 3, "adv": "Vex", "w": 0, "tour": 2, "moi": true, "kind": "main", "joue": "jouer:Tideturner", "mieux": "jouer:Pyke, Dockside Butcher", "gain": 21, "err": 8, "wr": 5, "pts": [0, 0]}
+{"num": 3, "adv": "Vex", "w": 0, "tour": 4, "moi": true, "kind": "focus", "joue": "jouer:Spinning Axe", "mieux": "passer", "gain": 9, "err": 8, "wr": 14, "pts": [0, 1]}
+{"num": 3, "adv": "Vex", "w": 0, "tour": 8, "moi": true, "kind": "focus", "joue": "jouer:Kha'Zix, Mutating Horror", "mieux": "jouer:Rebuke", "gain": 23, "err": 10, "wr": 30, "pts": [1, 3]}
+{"num": 3, "adv": "Vex", "w": 0, "tour": 10, "moi": true, "kind": "loc:Ferrous Forerunner", "joue": "0", "mieux": "3", "gain": 22, "err": 7, "wr": 7, "pts": [3, 3]}
+{"num": 3, "adv": "Vex", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "cacher:Evelynn, Entrancing A", "mieux": "finir", "gain": 16, "err": 8, "wr": 11, "pts": [4, 3]}
+{"num": 1, "adv": "Fiora", "w": 1, "tour": 3, "moi": true, "kind": "loc:Vex, Apathetic", "joue": "2", "mieux": "0", "gain": 24, "err": 9, "wr": 30, "pts": [1, 0]}
+{"num": 1, "adv": "Fiora", "w": 1, "tour": 3, "moi": true, "kind": "main", "joue": "finir", "mieux": "cacher:Pyke, Returned A", "gain": 11, "err": 10, "wr": 46, "pts": [1, 0]}
+{"num": 1, "adv": "Fiora", "w": 1, "tour": 11, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "finir", "gain": 29, "err": 10, "wr": 57, "pts": [6, 4]}
+{"num": 1, "adv": "Fiora", "w": 1, "tour": 11, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "renforcer A", "gain": 21, "err": 7, "wr": 67, "pts": [6, 4]}
+{"num": 5, "adv": "Diana", "w": 1, "tour": 5, "moi": true, "kind": "main", "joue": "jouer:Reckless Innovator", "mieux": "jouer:Spinning Axe", "gain": 10, "err": 8, "wr": 82, "pts": [0, 1]}
+{"num": 7, "adv": "Rek'Sai", "w": 1, "tour": 8, "moi": false, "kind": "focus", "joue": "jouer:Gust", "mieux": "passer", "gain": 7, "err": 6, "wr": 88, "pts": [2, 2]}
+{"num": 6, "adv": "Vex", "w": 1, "tour": 2, "moi": true, "kind": "main", "joue": "jouer:Pyke, Dockside Butcher", "mieux": "jouer:Bedeviling Stranger", "gain": 21, "err": 10, "wr": 20, "pts": [0, 0]}
+{"num": 6, "adv": "Vex", "w": 1, "tour": 4, "moi": true, "kind": "react", "joue": "jouer:Long Sword", "mieux": "jouer:Gust", "gain": 19, "err": 10, "wr": 46, "pts": [2, 1]}
+{"num": 6, "adv": "Vex", "w": 1, "tour": 4, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "jouer:Gust", "gain": 15, "err": 9, "wr": 51, "pts": [2, 1]}
+{"num": 9, "adv": "Azir", "w": 0, "tour": 4, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "jouer:Kai'Sa, Survivor", "gain": 13, "err": 10, "wr": 30, "pts": [1, 1]}
+{"num": 9, "adv": "Azir", "w": 0, "tour": 4, "moi": true, "kind": "loc:Vex, Apathetic", "joue": "0", "mieux": "3", "gain": 32, "err": 10, "wr": 29, "pts": [1, 1]}
+{"num": 9, "adv": "Azir", "w": 0, "tour": 4, "moi": true, "kind": "main", "joue": "cacher:Edge of Night B", "mieux": "finir", "gain": 25, "err": 10, "wr": 29, "pts": [1, 1]}
+{"num": 9, "adv": "Azir", "w": 0, "tour": 5, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Edge of Night", "gain": 36, "err": 9, "wr": 8, "pts": [1, 2]}
+{"num": 9, "adv": "Azir", "w": 0, "tour": 8, "moi": true, "kind": "focus", "joue": "passer", "mieux": "jouer:Long Sword", "gain": 10, "err": 9, "wr": 38, "pts": [2, 4]}
+{"num": 9, "adv": "Azir", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "jouer:Long Sword", "gain": 13, "err": 8, "wr": 35, "pts": [3, 4]}
+{"num": 9, "adv": "Azir", "w": 0, "tour": 11, "moi": false, "kind": "react", "joue": "dévoiler:Evelynn, Entrancing", "mieux": "passer", "gain": 6, "err": 4, "wr": 0, "pts": [5, 7]}
+{"num": 8, "adv": "Vex", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "cacher:Evelynn, Entrancing A", "mieux": "attaquer B", "gain": 19, "err": 9, "wr": 51, "pts": [2, 2]}
+{"num": 8, "adv": "Vex", "w": 1, "tour": 6, "moi": true, "kind": "focus", "joue": "passer", "mieux": "jouer:Switcheroo", "gain": 31, "err": 10, "wr": 53, "pts": [2, 2]}
+{"num": 8, "adv": "Vex", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "jouer:Draven, Showboat", "gain": 9, "err": 6, "wr": 77, "pts": [6, 3]}
+{"num": 8, "adv": "Vex", "w": 1, "tour": 10, "moi": true, "kind": "loc:Draven, Showboat", "joue": "0", "mieux": "2", "gain": 15, "err": 7, "wr": 76, "pts": [6, 3]}
+{"num": 8, "adv": "Vex", "w": 1, "tour": 11, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Evelynn, Entrancing", "gain": 13, "err": 9, "wr": 60, "pts": [6, 4]}
+{"num": 8, "adv": "Vex", "w": 1, "tour": 11, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Evelynn, Entrancing", "gain": 23, "err": 9, "wr": 58, "pts": [6, 4]}
+{"num": 8, "adv": "Vex", "w": 1, "tour": 11, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Evelynn, Entrancing", "gain": 43, "err": 8, "wr": 34, "pts": [6, 4]}
+{"num": 8, "adv": "Vex", "w": 1, "tour": 12, "moi": true, "kind": "main", "joue": "dévoiler:Evelynn, Entrancing", "mieux": "jouer:Kai'Sa, Survivor", "gain": 70, "err": 7, "wr": 30, "pts": [7, 4]}
+{"num": 11, "adv": "Kai'Sa", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Rek'Sai, Breacher", "mieux": "jouer:Rebuke", "gain": 16, "err": 9, "wr": 23, "pts": [2, 4]}
+{"num": 11, "adv": "Kai'Sa", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "jouer:Rebuke", "gain": 14, "err": 9, "wr": 22, "pts": [2, 4]}
+{"num": 11, "adv": "Kai'Sa", "w": 0, "tour": 10, "moi": true, "kind": "loc:Vex, Apathetic", "joue": "0", "mieux": "2", "gain": 9, "err": 8, "wr": 24, "pts": [4, 5]}
+{"num": 11, "adv": "Kai'Sa", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "cacher:Tideturner A", "mieux": "finir", "gain": 16, "err": 8, "wr": 14, "pts": [4, 5]}
+{"num": 11, "adv": "Kai'Sa", "w": 0, "tour": 10, "moi": true, "kind": "target:Glorious Executioner", "joue": "Ferrous Forerunner (moi)", "mieux": "Vex, Apathetic (moi)", "gain": 29, "err": 8, "wr": 8, "pts": [4, 5]}
+{"num": 12, "adv": "Kennen", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "attaquer P", "mieux": "jouer:Draven, Showboat", "gain": 14, "err": 8, "wr": 36, "pts": [0, 5]}
+{"num": 14, "adv": "Fiora", "w": 1, "tour": 9, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "jouer:Noxus Hopeful", "gain": 7, "err": 6, "wr": 86, "pts": [6, 2]}
+{"num": 15, "adv": "Azir", "w": 1, "tour": 3, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "jouer:Evelynn, Entrancing", "gain": 7, "err": 5, "wr": 90, "pts": [0, 0]}
+{"num": 15, "adv": "Azir", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "jouer:Rebuke", "gain": 11, "err": 5, "wr": 89, "pts": [3, 2]}
+{"num": 10, "adv": "Kai'Sa", "w": 0, "tour": 5, "moi": true, "kind": "main", "joue": "jouer:Ferrous Forerunner", "mieux": "prendre A", "gain": 11, "err": 6, "wr": 83, "pts": [0, 0]}
+{"num": 10, "adv": "Kai'Sa", "w": 0, "tour": 9, "moi": true, "kind": "focus", "joue": "dévoiler:Tideturner", "mieux": "passer", "gain": 11, "err": 7, "wr": 80, "pts": [3, 0]}
+{"num": 10, "adv": "Kai'Sa", "w": 0, "tour": 13, "moi": true, "kind": "target:Long Sword", "joue": "Ferrous Forerunner (moi)", "mieux": "Bedeviling Stranger (moi)", "gain": 7, "err": 4, "wr": 90, "pts": [6, 1]}
+{"num": 10, "adv": "Kai'Sa", "w": 0, "tour": 13, "moi": true, "kind": "main", "joue": "jouer:Bedeviling Stranger", "mieux": "jouer:Long Sword", "gain": 12, "err": 6, "wr": 85, "pts": [6, 1]}
+{"num": 10, "adv": "Kai'Sa", "w": 0, "tour": 15, "moi": true, "kind": "main", "joue": "jouer:Spinning Axe", "mieux": "finir", "gain": 44, "err": 9, "wr": 48, "pts": [7, 2]}
+{"num": 13, "adv": "Fiora", "w": 0, "tour": 5, "moi": true, "kind": "main", "joue": "cacher:Edge of Night B", "mieux": "cacher:Switcheroo B", "gain": 10, "err": 9, "wr": 40, "pts": [1, 0]}
+{"num": 13, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "finir", "mieux": "renforcer B", "gain": 22, "err": 8, "wr": 46, "pts": [3, 1]}
+{"num": 13, "adv": "Fiora", "w": 0, "tour": 11, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "reculer base", "gain": 13, "err": 7, "wr": 64, "pts": [4, 2]}
+{"num": 13, "adv": "Fiora", "w": 0, "tour": 11, "moi": true, "kind": "main", "joue": "finir", "mieux": "reculer base", "gain": 16, "err": 7, "wr": 60, "pts": [4, 2]}
+{"num": 13, "adv": "Fiora", "w": 0, "tour": 13, "moi": true, "kind": "main", "joue": "finir", "mieux": "équiper:Edge of Night", "gain": 14, "err": 5, "wr": 0, "pts": [4, 4]}
+{"num": 16, "adv": "Diana", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Tideturner", "mieux": "cacher:Tideturner B", "gain": 16, "err": 10, "wr": 45, "pts": [4, 4]}
+{"num": 17, "adv": "Kennen", "w": 1, "tour": 4, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "prendre A", "gain": 15, "err": 10, "wr": 35, "pts": [0, 1]}
+{"num": 17, "adv": "Kennen", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "jouer:Spinning Axe", "gain": 28, "err": 9, "wr": 42, "pts": [2, 2]}
+{"num": 17, "adv": "Kennen", "w": 1, "tour": 6, "moi": true, "kind": "focus", "joue": "dévoiler:Tideturner", "mieux": "jouer:Spinning Axe", "gain": 29, "err": 9, "wr": 38, "pts": [2, 2]}
+{"num": 17, "adv": "Kennen", "w": 1, "tour": 6, "moi": true, "kind": "react", "joue": "passer", "mieux": "jouer:Spinning Axe", "gain": 32, "err": 9, "wr": 40, "pts": [2, 2]}
+{"num": 17, "adv": "Kennen", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "reculer base", "gain": 9, "err": 8, "wr": 79, "pts": [3, 2]}
+{"num": 17, "adv": "Kennen", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "finir", "gain": 11, "err": 5, "wr": 89, "pts": [5, 2]}
+{"num": 17, "adv": "Kennen", "w": 1, "tour": 8, "moi": true, "kind": "loc:Noxus Hopeful", "joue": "0", "mieux": "3", "gain": 10, "err": 5, "wr": 89, "pts": [5, 2]}
+{"num": 17, "adv": "Kennen", "w": 1, "tour": 9, "moi": false, "kind": "focus", "joue": "jouer:Rebuke", "mieux": "passer", "gain": 51, "err": 8, "wr": 47, "pts": [5, 3]}
+{"num": 18, "adv": "Azir", "w": 0, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Kai'Sa, Survivor", "mieux": "prendre A", "gain": 9, "err": 6, "wr": 84, "pts": [0, 2]}
+{"num": 18, "adv": "Azir", "w": 0, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "prendre A", "gain": 11, "err": 6, "wr": 82, "pts": [0, 2]}
+{"num": 18, "adv": "Azir", "w": 0, "tour": 8, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Tideturner", "gain": 36, "err": 8, "wr": 60, "pts": [2, 2]}
+{"num": 18, "adv": "Azir", "w": 0, "tour": 8, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Tideturner", "gain": 39, "err": 8, "wr": 59, "pts": [2, 2]}
+{"num": 18, "adv": "Azir", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "jouer:Draven, Showboat", "gain": 16, "err": 6, "wr": 0, "pts": [2, 4]}
+{"num": 18, "adv": "Azir", "w": 0, "tour": 9, "moi": true, "kind": "focus", "joue": "jouer:Rebuke", "mieux": "jouer:Spinning Axe", "gain": 15, "err": 6, "wr": 0, "pts": [2, 4]}
+{"num": 18, "adv": "Azir", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "cacher:Evelynn, Entrancing B", "mieux": "finir", "gain": 11, "err": 7, "wr": 8, "pts": [3, 4]}
+{"num": 21, "adv": "Azir", "w": 1, "tour": 3, "moi": true, "kind": "main", "joue": "jouer:Reckless Innovator", "mieux": "prendre B", "gain": 8, "err": 5, "wr": 86, "pts": [0, 0]}
+{"num": 22, "adv": "Fiora", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "cacher:Edge of Night B", "mieux": "reculer base", "gain": 9, "err": 8, "wr": 32, "pts": [3, 0]}
+{"num": 22, "adv": "Fiora", "w": 1, "tour": 7, "moi": false, "kind": "focus", "joue": "dévoiler:Edge of Night", "mieux": "passer", "gain": 26, "err": 9, "wr": 14, "pts": [3, 0]}
+{"num": 22, "adv": "Fiora", "w": 1, "tour": 12, "moi": true, "kind": "main", "joue": "jouer:Pyke, Dockside Butcher", "mieux": "équiper:Edge of Night", "gain": 100, "err": 0, "wr": 0, "pts": [6, 3]}
+{"num": 22, "adv": "Fiora", "w": 1, "tour": 12, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "équiper:Edge of Night", "gain": 100, "err": 0, "wr": 0, "pts": [6, 3]}
+{"num": 23, "adv": "Rek'Sai", "w": 1, "tour": 4, "moi": true, "kind": "main", "joue": "cacher:Tideturner B", "mieux": "finir", "gain": 15, "err": 9, "wr": 55, "pts": [1, 1]}
+{"num": 23, "adv": "Rek'Sai", "w": 1, "tour": 7, "moi": false, "kind": "react", "joue": "passer", "mieux": "jouer:Spinning Axe", "gain": 16, "err": 10, "wr": 51, "pts": [3, 2]}
+{"num": 23, "adv": "Rek'Sai", "w": 1, "tour": 7, "moi": false, "kind": "focus", "joue": "dévoiler:Tideturner", "mieux": "jouer:Spinning Axe", "gain": 17, "err": 10, "wr": 49, "pts": [3, 2]}
+{"num": 23, "adv": "Rek'Sai", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Ferrous Forerunner", "mieux": "jouer:Pyke, Returned", "gain": 47, "err": 8, "wr": 4, "pts": [5, 5]}
+{"num": 23, "adv": "Rek'Sai", "w": 1, "tour": 10, "moi": true, "kind": "loc:Ferrous Forerunner", "joue": "0", "mieux": "3", "gain": 46, "err": 8, "wr": 4, "pts": [5, 5]}
+{"num": 24, "adv": "Kai'Sa", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Tideturner", "mieux": "attaquer A", "gain": 23, "err": 9, "wr": 38, "pts": [0, 1]}
+{"num": 24, "adv": "Kai'Sa", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Pyke, Dockside Butcher", "mieux": "cacher:Evelynn, Entrancing A", "gain": 26, "err": 10, "wr": 47, "pts": [2, 1]}
+{"num": 24, "adv": "Kai'Sa", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "jouer:Evelynn, Entrancing", "gain": 24, "err": 8, "wr": 55, "pts": [3, 1]}
+{"num": 26, "adv": "Azir", "w": 0, "tour": 2, "moi": true, "kind": "main", "joue": "jouer:Pyke, Dockside Butcher", "mieux": "finir", "gain": 11, "err": 9, "wr": 16, "pts": [0, 0]}
+{"num": 26, "adv": "Azir", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "cacher:Evelynn, Entrancing B", "mieux": "finir", "gain": 21, "err": 8, "wr": 16, "pts": [4, 3]}
+{"num": 27, "adv": "Diana", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "jouer:Reckless Innovator", "gain": 14, "err": 6, "wr": 84, "pts": [5, 0]}
+{"num": 27, "adv": "Diana", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "jouer:Rebuke", "gain": 14, "err": 6, "wr": 85, "pts": [5, 0]}
+{"num": 27, "adv": "Diana", "w": 1, "tour": 7, "moi": true, "kind": "loc:Vex, Apathetic", "joue": "0", "mieux": "2", "gain": 16, "err": 6, "wr": 82, "pts": [5, 0]}
+{"num": 27, "adv": "Diana", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "cacher:Switcheroo A", "mieux": "jouer:Rebuke", "gain": 14, "err": 6, "wr": 85, "pts": [5, 0]}
+{"num": 27, "adv": "Diana", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Bedeviling Stranger", "mieux": "finir", "gain": 16, "err": 6, "wr": 83, "pts": [5, 0]}
+{"num": 27, "adv": "Diana", "w": 1, "tour": 7, "moi": true, "kind": "loc:Bedeviling Stranger", "joue": "2", "mieux": "0", "gain": 25, "err": 7, "wr": 62, "pts": [5, 0]}
+{"num": 28, "adv": "Rek'Sai", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "jouer:Noxus Hopeful", "gain": 8, "err": 6, "wr": 88, "pts": [3, 3]}
+{"num": 29, "adv": "Vex", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "jouer:Rebuke", "gain": 18, "err": 10, "wr": 46, "pts": [1, 1]}
+{"num": 29, "adv": "Vex", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "cacher:Evelynn, Entrancing A", "gain": 24, "err": 9, "wr": 55, "pts": [2, 1]}
+{"num": 31, "adv": "Rek'Sai", "w": 1, "tour": 8, "moi": true, "kind": "loc:Reckless Innovator", "joue": "0", "mieux": "2", "gain": 9, "err": 9, "wr": 41, "pts": [4, 5]}
+{"num": 33, "adv": "Fiora", "w": 1, "tour": 5, "moi": true, "kind": "main", "joue": "cacher:Tideturner B", "mieux": "finir", "gain": 11, "err": 9, "wr": 66, "pts": [3, 1]}
+{"num": 33, "adv": "Fiora", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Kai'Sa, Survivor", "mieux": "reculer base", "gain": 24, "err": 8, "wr": 66, "pts": [5, 1]}
+{"num": 33, "adv": "Fiora", "w": 1, "tour": 10, "moi": false, "kind": "react", "joue": "passer", "mieux": "jouer:Long Sword", "gain": 14, "err": 8, "wr": 42, "pts": [7, 2]}
+{"num": 33, "adv": "Fiora", "w": 1, "tour": 10, "moi": false, "kind": "react", "joue": "passer", "mieux": "jouer:Long Sword", "gain": 13, "err": 8, "wr": 42, "pts": [7, 2]}
+{"num": 33, "adv": "Fiora", "w": 1, "tour": 10, "moi": false, "kind": "focus", "joue": "passer", "mieux": "jouer:Long Sword", "gain": 16, "err": 8, "wr": 43, "pts": [7, 2]}
+{"num": 33, "adv": "Fiora", "w": 1, "tour": 11, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "attaquer B", "gain": 70, "err": 8, "wr": 8, "pts": [7, 3]}
+{"num": 32, "adv": "Kennen", "w": 0, "tour": 3, "moi": true, "kind": "main", "joue": "cacher:Edge of Night A", "mieux": "finir", "gain": 18, "err": 8, "wr": 39, "pts": [1, 0]}
+{"num": 32, "adv": "Kennen", "w": 0, "tour": 5, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "finir", "gain": 17, "err": 9, "wr": 53, "pts": [2, 1]}
+{"num": 32, "adv": "Kennen", "w": 0, "tour": 7, "moi": true, "kind": "discard:Zaun Warrens", "joue": "Rebuke", "mieux": "Rek'Sai, Breacher", "gain": 15, "err": 7, "wr": 28, "pts": [3, 3]}
+{"num": 32, "adv": "Kennen", "w": 0, "tour": 9, "moi": true, "kind": "react", "joue": "passer", "mieux": "dévoiler:Switcheroo", "gain": 7, "err": 6, "wr": 22, "pts": [4, 4]}
+{"num": 32, "adv": "Kennen", "w": 0, "tour": 9, "moi": true, "kind": "react", "joue": "passer", "mieux": "dévoiler:Switcheroo", "gain": 7, "err": 6, "wr": 22, "pts": [4, 4]}
+{"num": 32, "adv": "Kennen", "w": 0, "tour": 9, "moi": true, "kind": "react", "joue": "passer", "mieux": "dévoiler:Switcheroo", "gain": 7, "err": 6, "wr": 22, "pts": [4, 4]}
+{"num": 35, "adv": "Rek'Sai", "w": 1, "tour": 5, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "jouer:Spinning Axe", "gain": 29, "err": 9, "wr": 55, "pts": [1, 1]}
+{"num": 36, "adv": "Fiora", "w": 1, "tour": 3, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "jouer:Kai'Sa, Survivor", "gain": 13, "err": 8, "wr": 68, "pts": [0, 0]}
+{"num": 36, "adv": "Fiora", "w": 1, "tour": 3, "moi": true, "kind": "main", "joue": "finir", "mieux": "cacher:Switcheroo B", "gain": 8, "err": 6, "wr": 61, "pts": [1, 0]}
+{"num": 36, "adv": "Fiora", "w": 1, "tour": 5, "moi": true, "kind": "main", "joue": "cacher:Pyke, Dockside Butcher B", "mieux": "cacher:Switcheroo B", "gain": 11, "err": 6, "wr": 80, "pts": [2, 1]}
+{"num": 36, "adv": "Fiora", "w": 1, "tour": 5, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "finir", "gain": 21, "err": 9, "wr": 58, "pts": [2, 1]}
+{"num": 38, "adv": "Fiora", "w": 1, "tour": 5, "moi": true, "kind": "loc:Ferrous Forerunner", "joue": "0", "mieux": "3", "gain": 12, "err": 8, "wr": 74, "pts": [3, 0]}
+{"num": 37, "adv": "Vex", "w": 1, "tour": 4, "moi": true, "kind": "main", "joue": "cacher:Tideturner B", "mieux": "finir", "gain": 12, "err": 8, "wr": 68, "pts": [1, 1]}
+{"num": 37, "adv": "Vex", "w": 1, "tour": 5, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Tideturner", "gain": 11, "err": 7, "wr": 59, "pts": [1, 1]}
+{"num": 40, "adv": "Kai'Sa", "w": 0, "tour": 5, "moi": true, "kind": "main", "joue": "jouer:Ferrous Forerunner", "mieux": "renforcer A", "gain": 8, "err": 7, "wr": 82, "pts": [1, 0]}
+{"num": 40, "adv": "Kai'Sa", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "jouer:Kai'Sa, Survivor", "mieux": "jouer:Pyke, Dockside Butcher", "gain": 15, "err": 10, "wr": 52, "pts": [4, 1]}
+{"num": 41, "adv": "Kai'Sa", "w": 0, "tour": 7, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Edge of Night", "gain": 18, "err": 10, "wr": 36, "pts": [2, 3]}
+{"num": 41, "adv": "Kai'Sa", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "jouer:Draven, Showboat", "gain": 12, "err": 9, "wr": 61, "pts": [5, 3]}
+{"num": 41, "adv": "Kai'Sa", "w": 0, "tour": 13, "moi": true, "kind": "focus", "joue": "passer", "mieux": "jouer:Rengar, Pouncing", "gain": 12, "err": 5, "wr": 84, "pts": [6, 5]}
+{"num": 41, "adv": "Kai'Sa", "w": 0, "tour": 13, "moi": true, "kind": "react", "joue": "passer", "mieux": "jouer:Rengar, Pouncing", "gain": 12, "err": 6, "wr": 84, "pts": [6, 5]}
+{"num": 41, "adv": "Kai'Sa", "w": 0, "tour": 13, "moi": true, "kind": "focus", "joue": "passer", "mieux": "jouer:Rengar, Pouncing", "gain": 12, "err": 6, "wr": 84, "pts": [6, 5]}
+{"num": 39, "adv": "Vex", "w": 1, "tour": 2, "moi": true, "kind": "main", "joue": "jouer:Evelynn, Entrancing", "mieux": "jouer:Pyke, Dockside Butcher", "gain": 15, "err": 7, "wr": 4, "pts": [0, 0]}
+{"num": 39, "adv": "Vex", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "cacher:Tideturner B", "mieux": "attaquer A", "gain": 35, "err": 9, "wr": 5, "pts": [2, 4]}
+{"num": 39, "adv": "Vex", "w": 1, "tour": 9, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Tideturner", "gain": 6, "err": 4, "wr": 2, "pts": [2, 5]}
+{"num": 39, "adv": "Vex", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "cacher:Evelynn, Entrancing B", "gain": 7, "err": 5, "wr": 76, "pts": [4, 5]}
+{"num": 39, "adv": "Vex", "w": 1, "tour": 10, "moi": true, "kind": "loc:Noxus Hopeful", "joue": "0", "mieux": "2", "gain": 9, "err": 7, "wr": 77, "pts": [4, 5]}
+{"num": 39, "adv": "Vex", "w": 1, "tour": 12, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "reculer base", "gain": 7, "err": 4, "wr": 93, "pts": [6, 5]}
+{"num": 42, "adv": "Azir", "w": 0, "tour": 6, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "jouer:Long Sword", "gain": 13, "err": 9, "wr": 14, "pts": [0, 3]}
+{"num": 42, "adv": "Azir", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Reckless Innovator", "mieux": "cacher:Switcheroo A", "gain": 8, "err": 8, "wr": 24, "pts": [2, 4]}
+{"num": 42, "adv": "Azir", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "finir", "gain": 26, "err": 7, "wr": 7, "pts": [2, 4]}
+{"num": 42, "adv": "Azir", "w": 0, "tour": 9, "moi": false, "kind": "react", "joue": "passer", "mieux": "jouer:Spinning Axe", "gain": 9, "err": 7, "wr": 10, "pts": [2, 6]}
+{"num": 42, "adv": "Azir", "w": 0, "tour": 9, "moi": false, "kind": "react", "joue": "passer", "mieux": "jouer:Spinning Axe", "gain": 8, "err": 7, "wr": 11, "pts": [2, 6]}
+{"num": 42, "adv": "Azir", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "équiper:Edge of Night", "mieux": "prendre B", "gain": 38, "err": 8, "wr": 14, "pts": [2, 6]}
+{"num": 42, "adv": "Azir", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "prendre B", "gain": 39, "err": 8, "wr": 14, "pts": [2, 6]}
+{"num": 42, "adv": "Azir", "w": 0, "tour": 10, "moi": true, "kind": "focus", "joue": "jouer:Spinning Axe", "mieux": "passer", "gain": 10, "err": 6, "wr": 4, "pts": [2, 6]}
+{"num": 42, "adv": "Azir", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "prendre B", "mieux": "finir", "gain": 29, "err": 8, "wr": 8, "pts": [3, 6]}
+{"num": 42, "adv": "Azir", "w": 0, "tour": 12, "moi": true, "kind": "main", "joue": "équiper:Long Sword", "mieux": "reculer base", "gain": 20, "err": 6, "wr": 0, "pts": [5, 7]}
+{"num": 43, "adv": "Kennen", "w": 1, "tour": 7, "moi": true, "kind": "focus", "joue": "passer", "mieux": "jouer:Gust", "gain": 6, "err": 4, "wr": 93, "pts": [4, 1]}
+{"num": 44, "adv": "Rek'Sai", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Ferrous Forerunner", "mieux": "dévoiler:Tideturner", "gain": 17, "err": 9, "wr": 53, "pts": [4, 4]}
+{"num": 44, "adv": "Rek'Sai", "w": 1, "tour": 8, "moi": true, "kind": "loc:Ferrous Forerunner", "joue": "2", "mieux": "0", "gain": 10, "err": 9, "wr": 45, "pts": [4, 4]}
+{"num": 44, "adv": "Rek'Sai", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "finir", "gain": 11, "err": 9, "wr": 49, "pts": [4, 4]}
+{"num": 44, "adv": "Rek'Sai", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "finir", "gain": 22, "err": 10, "wr": 50, "pts": [4, 4]}
+{"num": 44, "adv": "Rek'Sai", "w": 1, "tour": 10, "moi": true, "kind": "react", "joue": "passer", "mieux": "jouer:Spinning Axe", "gain": 17, "err": 10, "wr": 51, "pts": [4, 6]}
+{"num": 44, "adv": "Rek'Sai", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "jouer:Draven, Showboat", "gain": 43, "err": 8, "wr": 9, "pts": [4, 6]}
+{"num": 44, "adv": "Rek'Sai", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "équiper:Edge of Night", "mieux": "finir", "gain": 6, "err": 6, "wr": 5, "pts": [5, 6]}
+{"num": 48, "adv": "Azir", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "prendre B", "mieux": "attaquer A", "gain": 12, "err": 8, "wr": 8, "pts": [4, 6]}
+{"num": 47, "adv": "Kai'Sa", "w": 0, "tour": 7, "moi": true, "kind": "focus", "joue": "jouer:Rebuke", "mieux": "passer", "gain": 14, "err": 6, "wr": 82, "pts": [3, 1]}
+{"num": 47, "adv": "Kai'Sa", "w": 0, "tour": 11, "moi": true, "kind": "main", "joue": "jouer:Rek'Sai, Breacher", "mieux": "attaquer A", "gain": 65, "err": 7, "wr": 37, "pts": [7, 3]}
+{"num": 47, "adv": "Kai'Sa", "w": 0, "tour": 11, "moi": true, "kind": "main", "joue": "renforcer B", "mieux": "finir", "gain": 41, "err": 8, "wr": 60, "pts": [7, 3]}
+{"num": 47, "adv": "Kai'Sa", "w": 0, "tour": 13, "moi": false, "kind": "target:Rebuke", "joue": "Kai'Sa, Survivor (adv)", "mieux": "The Empyrean (adv)", "gain": 6, "err": 5, "wr": 5, "pts": [7, 5]}
+{"num": 51, "adv": "Diana", "w": 0, "tour": 6, "moi": false, "kind": "focus", "joue": "passer", "mieux": "dévoiler:Pyke, Dockside Butcher", "gain": 20, "err": 8, "wr": 70, "pts": [1, 2]}
+{"num": 51, "adv": "Diana", "w": 0, "tour": 7, "moi": true, "kind": "main", "joue": "attaquer P", "mieux": "renforcer B", "gain": 26, "err": 7, "wr": 74, "pts": [2, 3]}
+{"num": 51, "adv": "Diana", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "jouer:Gust", "gain": 17, "err": 10, "wr": 51, "pts": [4, 5]}
+{"num": 46, "adv": "Vex", "w": 0, "tour": 4, "moi": true, "kind": "main", "joue": "jouer:Evelynn, Entrancing", "mieux": "finir", "gain": 20, "err": 9, "wr": 54, "pts": [1, 0]}
+{"num": 46, "adv": "Vex", "w": 0, "tour": 8, "moi": true, "kind": "react", "joue": "passer", "mieux": "jouer:Spinning Axe", "gain": 9, "err": 7, "wr": 82, "pts": [3, 1]}
+{"num": 46, "adv": "Vex", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Ferrous Forerunner", "mieux": "jouer:Spinning Axe", "gain": 9, "err": 7, "wr": 77, "pts": [3, 1]}
+{"num": 46, "adv": "Vex", "w": 0, "tour": 8, "moi": true, "kind": "loc:Ferrous Forerunner", "joue": "0", "mieux": "2", "gain": 7, "err": 7, "wr": 76, "pts": [3, 1]}
+{"num": 46, "adv": "Vex", "w": 0, "tour": 14, "moi": true, "kind": "main", "joue": "cacher:Switcheroo B", "mieux": "jouer:Spinning Axe", "gain": 8, "err": 5, "wr": 80, "pts": [6, 4]}
+{"num": 46, "adv": "Vex", "w": 0, "tour": 14, "moi": true, "kind": "main", "joue": "finir", "mieux": "renforcer B", "gain": 24, "err": 10, "wr": 51, "pts": [6, 4]}
+{"num": 46, "adv": "Vex", "w": 0, "tour": 15, "moi": false, "kind": "react", "joue": "passer", "mieux": "jouer:Spinning Axe", "gain": 43, "err": 8, "wr": 52, "pts": [6, 5]}
+{"num": 46, "adv": "Vex", "w": 0, "tour": 16, "moi": true, "kind": "main", "joue": "jouer:Rek'Sai, Breacher", "mieux": "jouer:Spinning Axe", "gain": 6, "err": 4, "wr": 87, "pts": [7, 5]}
+{"num": 46, "adv": "Vex", "w": 0, "tour": 16, "moi": true, "kind": "main", "joue": "finir", "mieux": "jouer:Spinning Axe", "gain": 6, "err": 4, "wr": 87, "pts": [7, 5]}
+{"num": 46, "adv": "Vex", "w": 0, "tour": 17, "moi": false, "kind": "react", "joue": "passer", "mieux": "jouer:Spinning Axe", "gain": 29, "err": 10, "wr": 61, "pts": [7, 6]}
+{"num": 46, "adv": "Vex", "w": 0, "tour": 17, "moi": false, "kind": "react", "joue": "passer", "mieux": "jouer:Spinning Axe", "gain": 14, "err": 5, "wr": 84, "pts": [7, 7]}
+{"num": 49, "adv": "Fiora", "w": 1, "tour": 4, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "cacher:Edge of Night B", "gain": 20, "err": 10, "wr": 36, "pts": [1, 0]}
+{"num": 49, "adv": "Fiora", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "jouer:Edge of Night", "gain": 11, "err": 7, "wr": 14, "pts": [3, 2]}
+{"num": 49, "adv": "Fiora", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Pyke, Dockside Butcher", "mieux": "attaquer A", "gain": 10, "err": 9, "wr": 13, "pts": [3, 2]}
+{"num": 50, "adv": "Kennen", "w": 1, "tour": 4, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Evelynn, Entrancing", "gain": 29, "err": 10, "wr": 15, "pts": [1, 1]}
+{"num": 50, "adv": "Kennen", "w": 1, "tour": 5, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "dévoiler:Evelynn, Entrancing", "gain": 10, "err": 8, "wr": 61, "pts": [2, 1]}
+{"num": 50, "adv": "Kennen", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Reckless Innovator", "mieux": "jouer:Draven, Showboat", "gain": 11, "err": 8, "wr": 72, "pts": [3, 2]}
+{"num": 50, "adv": "Kennen", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "cacher:Edge of Night B", "gain": 10, "err": 6, "wr": 77, "pts": [3, 2]}
+{"num": 50, "adv": "Kennen", "w": 1, "tour": 9, "moi": true, "kind": "target:Edge of Night", "joue": "Vex, Apathetic (moi)", "mieux": "Pyke, Dockside Butcher (moi)", "gain": 8, "err": 7, "wr": 60, "pts": [4, 4]}
+{"num": 52, "adv": "Kai'Sa", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Ferrous Forerunner", "mieux": "reculer base", "gain": 30, "err": 9, "wr": 63, "pts": [6, 3]}
+{"num": 52, "adv": "Kai'Sa", "w": 1, "tour": 10, "moi": true, "kind": "loc:Ferrous Forerunner", "joue": "0", "mieux": "3", "gain": 21, "err": 8, "wr": 63, "pts": [6, 3]}
+{"num": 53, "adv": "Fiora", "w": 0, "tour": 3, "moi": true, "kind": "main", "joue": "prendre B", "mieux": "jouer:Kha'Zix, Mutating Horror", "gain": 16, "err": 9, "wr": 22, "pts": [0, 0]}
+{"num": 53, "adv": "Fiora", "w": 0, "tour": 7, "moi": true, "kind": "loc:Ferrous Forerunner", "joue": "0", "mieux": "3", "gain": 17, "err": 7, "wr": 73, "pts": [5, 0]}
+{"num": 53, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "prendre B", "mieux": "renforcer A", "gain": 20, "err": 6, "wr": 74, "pts": [6, 1]}
+{"num": 53, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "renforcer A", "mieux": "cacher:Evelynn, Entrancing A", "gain": 6, "err": 4, "wr": 92, "pts": [7, 1]}
+{"num": 55, "adv": "Vex", "w": 1, "tour": 4, "moi": true, "kind": "main", "joue": "jouer:Pyke, Returned", "mieux": "jouer:Spinning Axe", "gain": 9, "err": 5, "wr": 1, "pts": [0, 1]}
+{"num": 55, "adv": "Vex", "w": 1, "tour": 4, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "jouer:Spinning Axe", "gain": 9, "err": 6, "wr": 4, "pts": [0, 1]}
+{"num": 55, "adv": "Vex", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "prendre B", "mieux": "attaquer A", "gain": 22, "err": 10, "wr": 27, "pts": [1, 2]}
+{"num": 55, "adv": "Vex", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "jouer:Rebuke", "gain": 34, "err": 11, "wr": 31, "pts": [3, 3]}
+{"num": 55, "adv": "Vex", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "finir", "gain": 31, "err": 9, "wr": 27, "pts": [3, 3]}
+{"num": 55, "adv": "Vex", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "cacher:Switcheroo B", "mieux": "attaquer A", "gain": 66, "err": 8, "wr": 27, "pts": [3, 3]}
+{"num": 56, "adv": "Vex", "w": 0, "tour": 2, "moi": true, "kind": "main", "joue": "jouer:Reckless Innovator", "mieux": "finir", "gain": 11, "err": 7, "wr": 11, "pts": [0, 0]}
+{"num": 56, "adv": "Vex", "w": 0, "tour": 10, "moi": true, "kind": "react", "joue": "jouer:Long Sword", "mieux": "passer", "gain": 11, "err": 8, "wr": 38, "pts": [3, 6]}
+{"num": 56, "adv": "Vex", "w": 0, "tour": 10, "moi": true, "kind": "target:Long Sword", "joue": "Draven, Showboat (moi)", "mieux": "Mech (moi)", "gain": 13, "err": 6, "wr": 80, "pts": [5, 6]}
+{"num": 57, "adv": "Fiora", "w": 0, "tour": 4, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "prendre B", "gain": 10, "err": 8, "wr": 33, "pts": [0, 0]}
+{"num": 57, "adv": "Fiora", "w": 0, "tour": 6, "moi": true, "kind": "loc:Draven, Showboat", "joue": "3", "mieux": "0", "gain": 13, "err": 8, "wr": 24, "pts": [2, 0]}
+{"num": 57, "adv": "Fiora", "w": 0, "tour": 6, "moi": true, "kind": "focus", "joue": "passer", "mieux": "dévoiler:Tideturner", "gain": 9, "err": 8, "wr": 24, "pts": [2, 0]}
+{"num": 57, "adv": "Fiora", "w": 0, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Evelynn, Entrancing", "mieux": "cacher:Pyke, Dockside Butcher A", "gain": 25, "err": 10, "wr": 24, "pts": [3, 0]}
+{"num": 57, "adv": "Fiora", "w": 0, "tour": 6, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "cacher:Pyke, Dockside Butcher A", "gain": 25, "err": 10, "wr": 24, "pts": [3, 0]}
+{"num": 57, "adv": "Fiora", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Pyke, Dockside Butcher", "mieux": "finir", "gain": 56, "err": 8, "wr": 6, "pts": [4, 1]}
+{"num": 59, "adv": "Kennen", "w": 1, "tour": 3, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "prendre B", "gain": 12, "err": 6, "wr": 77, "pts": [0, 0]}
+{"num": 54, "adv": "Vex", "w": 0, "tour": 11, "moi": true, "kind": "main", "joue": "cacher:Switcheroo B", "mieux": "cacher:Bedeviling Stranger B", "gain": 14, "err": 8, "wr": 26, "pts": [5, 4]}
+{"num": 54, "adv": "Vex", "w": 0, "tour": 11, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "finir", "gain": 19, "err": 10, "wr": 25, "pts": [5, 4]}
+{"num": 54, "adv": "Vex", "w": 0, "tour": 13, "moi": true, "kind": "main", "joue": "renforcer B", "mieux": "jouer:Spinning Axe", "gain": 24, "err": 10, "wr": 47, "pts": [6, 5]}
+{"num": 58, "adv": "Fiora", "w": 0, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "équiper:Long Sword", "gain": 23, "err": 8, "wr": 11, "pts": [2, 1]}
+{"num": 58, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "jouer:Bedeviling Stranger", "mieux": "jouer:Long Sword", "gain": 11, "err": 6, "wr": 5, "pts": [2, 1]}
+{"num": 60, "adv": "Kennen", "w": 1, "tour": 5, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "finir", "gain": 12, "err": 8, "wr": 75, "pts": [3, 0]}
+{"num": 60, "adv": "Kennen", "w": 1, "tour": 5, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "finir", "gain": 16, "err": 8, "wr": 77, "pts": [3, 0]}
+{"num": 60, "adv": "Kennen", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Rek'Sai, Breacher", "mieux": "jouer:Gust", "gain": 14, "err": 7, "wr": 70, "pts": [4, 1]}
+{"num": 60, "adv": "Kennen", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "reculer base", "gain": 6, "err": 5, "wr": 88, "pts": [4, 1]}
+{"num": 60, "adv": "Kennen", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "reculer base", "gain": 9, "err": 5, "wr": 89, "pts": [4, 1]}
+{"num": 60, "adv": "Kennen", "w": 1, "tour": 7, "moi": true, "kind": "discard:Ruined Monastery", "joue": "Long Sword", "mieux": "Reckless Innovator", "gain": 8, "err": 5, "wr": 89, "pts": [5, 1]}
+{"num": 62, "adv": "Diana", "w": 1, "tour": 5, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "jouer:Long Sword", "gain": 20, "err": 8, "wr": 65, "pts": [1, 1]}
+{"num": 61, "adv": "Vex", "w": 0, "tour": 5, "moi": true, "kind": "main", "joue": "cacher:Edge of Night A", "mieux": "cacher:Tideturner A", "gain": 11, "err": 8, "wr": 29, "pts": [2, 1]}
+{"num": 61, "adv": "Vex", "w": 0, "tour": 7, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "cacher:Tideturner A", "gain": 9, "err": 7, "wr": 19, "pts": [3, 2]}
+{"num": 63, "adv": "Kai'Sa", "w": 0, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "jouer:Rebuke", "gain": 30, "err": 9, "wr": 24, "pts": [2, 1]}
+{"num": 63, "adv": "Kai'Sa", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Pyke, Dockside Butcher", "mieux": "jouer:Rebuke", "gain": 9, "err": 7, "wr": 12, "pts": [2, 3]}
+{"num": 63, "adv": "Kai'Sa", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Edge of Night", "mieux": "jouer:Bedeviling Stranger", "gain": 30, "err": 8, "wr": 3, "pts": [3, 3]}
+{"num": 63, "adv": "Kai'Sa", "w": 0, "tour": 14, "moi": true, "kind": "main", "joue": "finir", "mieux": "jouer:Spinning Axe", "gain": 7, "err": 4, "wr": 2, "pts": [5, 7]}
+{"num": 64, "adv": "Rek'Sai", "w": 0, "tour": 7, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Evelynn, Entrancing", "gain": 9, "err": 9, "wr": 70, "pts": [1, 4]}
+{"num": 64, "adv": "Rek'Sai", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "jouer:Draven, Showboat", "gain": 24, "err": 8, "wr": 67, "pts": [3, 6]}
+{"num": 64, "adv": "Rek'Sai", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "jouer:Draven, Showboat", "gain": 17, "err": 8, "wr": 74, "pts": [4, 6]}
+{"num": 64, "adv": "Rek'Sai", "w": 0, "tour": 10, "moi": true, "kind": "focus", "joue": "passer", "mieux": "jouer:Gust", "gain": 18, "err": 8, "wr": 59, "pts": [4, 6]}
+{"num": 64, "adv": "Rek'Sai", "w": 0, "tour": 10, "moi": true, "kind": "react", "joue": "passer", "mieux": "jouer:Long Sword", "gain": 24, "err": 9, "wr": 54, "pts": [5, 6]}
+{"num": 64, "adv": "Rek'Sai", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "cacher:Edge of Night A", "mieux": "finir", "gain": 57, "err": 9, "wr": 28, "pts": [5, 6]}
+{"num": 64, "adv": "Rek'Sai", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "finir", "gain": 21, "err": 8, "wr": 71, "pts": [5, 6]}
+{"num": 64, "adv": "Rek'Sai", "w": 0, "tour": 10, "moi": true, "kind": "loc:Draven, Showboat", "joue": "2", "mieux": "3", "gain": 52, "err": 8, "wr": 5, "pts": [5, 6]}
+{"num": 66, "adv": "Azir", "w": 0, "tour": 4, "moi": true, "kind": "loc:Reckless Innovator", "joue": "3", "mieux": "0", "gain": 12, "err": 10, "wr": 39, "pts": [1, 1]}
+{"num": 65, "adv": "Fiora", "w": 0, "tour": 3, "moi": true, "kind": "main", "joue": "prendre A", "mieux": "finir", "gain": 14, "err": 10, "wr": 23, "pts": [0, 0]}
+{"num": 65, "adv": "Fiora", "w": 0, "tour": 7, "moi": true, "kind": "main", "joue": "prendre B", "mieux": "jouer:Evelynn, Entrancing", "gain": 17, "err": 10, "wr": 44, "pts": [3, 1]}
+{"num": 65, "adv": "Fiora", "w": 0, "tour": 7, "moi": true, "kind": "main", "joue": "finir", "mieux": "jouer:Noxus Hopeful", "gain": 16, "err": 11, "wr": 48, "pts": [4, 1]}
+{"num": 65, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "jouer:Tideturner", "gain": 16, "err": 7, "wr": 78, "pts": [5, 1]}
+{"num": 65, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "cacher:Evelynn, Entrancing A", "mieux": "cacher:Bedeviling Stranger A", "gain": 11, "err": 8, "wr": 67, "pts": [5, 1]}
+{"num": 68, "adv": "Fiora", "w": 0, "tour": 3, "moi": true, "kind": "main", "joue": "jouer:Bedeviling Stranger", "mieux": "prendre A", "gain": 12, "err": 9, "wr": 32, "pts": [0, 0]}
+{"num": 68, "adv": "Fiora", "w": 0, "tour": 3, "moi": true, "kind": "main", "joue": "prendre B", "mieux": "finir", "gain": 21, "err": 10, "wr": 26, "pts": [0, 0]}
+{"num": 68, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "focus", "joue": "jouer:Rengar, Pouncing", "mieux": "passer", "gain": 8, "err": 5, "wr": 74, "pts": [5, 3]}
+{"num": 68, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "équiper:Long Sword", "mieux": "légende", "gain": 25, "err": 8, "wr": 16, "pts": [6, 3]}
+{"num": 68, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "jouer:Evelynn, Entrancing", "mieux": "légende", "gain": 20, "err": 10, "wr": 25, "pts": [6, 3]}
+{"num": 68, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "légende", "mieux": "finir", "gain": 16, "err": 11, "wr": 42, "pts": [6, 3]}
+{"num": 68, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "cacher:Tideturner A", "mieux": "finir", "gain": 23, "err": 11, "wr": 44, "pts": [6, 3]}
+{"num": 68, "adv": "Fiora", "w": 0, "tour": 13, "moi": true, "kind": "main", "joue": "équiper:Long Sword", "mieux": "attaquer A", "gain": 22, "err": 9, "wr": 28, "pts": [7, 6]}
+{"num": 68, "adv": "Fiora", "w": 0, "tour": 13, "moi": true, "kind": "focus", "joue": "jouer:Rebuke", "mieux": "jouer:Kha'Zix, Mutating Horror", "gain": 22, "err": 11, "wr": 44, "pts": [7, 6]}
+{"num": 69, "adv": "Fiora", "w": 0, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "jouer:Draven, Showboat", "gain": 11, "err": 8, "wr": 8, "pts": [1, 1]}
+{"num": 70, "adv": "Vex", "w": 1, "tour": 4, "moi": true, "kind": "main", "joue": "prendre A", "mieux": "finir", "gain": 6, "err": 5, "wr": 3, "pts": [0, 1]}
+{"num": 67, "adv": "Vex", "w": 1, "tour": 7, "moi": true, "kind": "target:Spinning Axe", "joue": "Vex, Apathetic (moi)", "mieux": "Noxus Hopeful (moi)", "gain": 16, "err": 8, "wr": 46, "pts": [2, 2]}
+{"num": 67, "adv": "Vex", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Pyke, Dockside Butcher", "mieux": "jouer:Draven, Showboat", "gain": 8, "err": 7, "wr": 45, "pts": [2, 2]}
+{"num": 67, "adv": "Vex", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "reculer base", "gain": 21, "err": 8, "wr": 45, "pts": [2, 2]}
+{"num": 67, "adv": "Vex", "w": 1, "tour": 7, "moi": true, "kind": "focus", "joue": "passer", "mieux": "dévoiler:Tideturner", "gain": 14, "err": 7, "wr": 45, "pts": [2, 2]}
+{"num": 67, "adv": "Vex", "w": 1, "tour": 7, "moi": true, "kind": "react", "joue": "passer", "mieux": "dévoiler:Tideturner", "gain": 28, "err": 9, "wr": 24, "pts": [2, 2]}
+{"num": 67, "adv": "Vex", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "reculer base", "gain": 12, "err": 8, "wr": 51, "pts": [2, 2]}
+{"num": 67, "adv": "Vex", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "équiper:Spinning Axe", "mieux": "reculer base", "gain": 12, "err": 8, "wr": 50, "pts": [2, 2]}
+{"num": 67, "adv": "Vex", "w": 1, "tour": 7, "moi": true, "kind": "target:Spinning Axe", "joue": "Noxus Hopeful (moi)", "mieux": "Pyke, Dockside Butcher (moi)", "gain": 11, "err": 6, "wr": 51, "pts": [2, 2]}
+{"num": 67, "adv": "Vex", "w": 1, "tour": 9, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "renforcer B", "gain": 6, "err": 5, "wr": 91, "pts": [3, 3]}
+{"num": 72, "adv": "Fiora", "w": 0, "tour": 3, "moi": true, "kind": "main", "joue": "jouer:Bedeviling Stranger", "mieux": "jouer:Evelynn, Entrancing", "gain": 14, "err": 10, "wr": 47, "pts": [0, 0]}
+{"num": 72, "adv": "Fiora", "w": 0, "tour": 3, "moi": true, "kind": "main", "joue": "prendre B", "mieux": "prendre A", "gain": 21, "err": 10, "wr": 35, "pts": [0, 0]}
+{"num": 72, "adv": "Fiora", "w": 0, "tour": 3, "moi": true, "kind": "main", "joue": "finir", "mieux": "cacher:Evelynn, Entrancing B", "gain": 14, "err": 10, "wr": 48, "pts": [1, 0]}
+{"num": 72, "adv": "Fiora", "w": 0, "tour": 11, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "renforcer B", "gain": 13, "err": 9, "wr": 63, "pts": [6, 3]}
+{"num": 72, "adv": "Fiora", "w": 0, "tour": 11, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "renforcer B", "gain": 29, "err": 9, "wr": 50, "pts": [6, 3]}
+{"num": 71, "adv": "Kennen", "w": 1, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Ferrous Forerunner", "mieux": "renforcer B", "gain": 52, "err": 8, "wr": 48, "pts": [5, 1]}
+{"num": 74, "adv": "Kennen", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "jouer:Reckless Innovator", "gain": 26, "err": 9, "wr": 23, "pts": [1, 5]}
+{"num": 74, "adv": "Kennen", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Reckless Innovator", "mieux": "jouer:Draven, Showboat", "gain": 9, "err": 8, "wr": 32, "pts": [1, 5]}
+{"num": 74, "adv": "Kennen", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Reckless Innovator", "mieux": "jouer:Draven, Showboat", "gain": 15, "err": 9, "wr": 25, "pts": [2, 5]}
+{"num": 74, "adv": "Kennen", "w": 1, "tour": 10, "moi": true, "kind": "loc:Ferrous Forerunner", "joue": "0", "mieux": "3", "gain": 8, "err": 7, "wr": 65, "pts": [4, 6]}
+{"num": 74, "adv": "Kennen", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "cacher:Bedeviling Stranger B", "mieux": "finir", "gain": 15, "err": 10, "wr": 71, "pts": [4, 6]}
+{"num": 73, "adv": "Kennen", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "reculer base", "gain": 19, "err": 10, "wr": 49, "pts": [2, 1]}
+{"num": 73, "adv": "Kennen", "w": 1, "tour": 8, "moi": true, "kind": "react", "joue": "jouer:Rengar, Pouncing", "mieux": "passer", "gain": 9, "err": 7, "wr": 48, "pts": [3, 2]}
+{"num": 73, "adv": "Kennen", "w": 1, "tour": 8, "moi": true, "kind": "react", "joue": "jouer:Spinning Axe", "mieux": "passer", "gain": 12, "err": 9, "wr": 55, "pts": [3, 2]}
+{"num": 73, "adv": "Kennen", "w": 1, "tour": 10, "moi": true, "kind": "target:Glorious Executioner", "joue": "Long Sword (moi)", "mieux": "Spinning Axe (moi)", "gain": 8, "err": 5, "wr": 92, "pts": [6, 2]}
+{"num": 73, "adv": "Kennen", "w": 1, "tour": 11, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Switcheroo", "gain": 6, "err": 6, "wr": 87, "pts": [6, 3]}
+{"num": 75, "adv": "Kennen", "w": 0, "tour": 5, "moi": true, "kind": "main", "joue": "jouer:Ferrous Forerunner", "mieux": "jouer:Noxus Hopeful", "gain": 19, "err": 9, "wr": 53, "pts": [0, 1]}
+{"num": 75, "adv": "Kennen", "w": 0, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "reculer base", "gain": 10, "err": 8, "wr": 73, "pts": [2, 2]}
+{"num": 75, "adv": "Kennen", "w": 0, "tour": 7, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "reculer base", "gain": 9, "err": 8, "wr": 74, "pts": [2, 2]}
+{"num": 75, "adv": "Kennen", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "prendre A", "mieux": "attaquer B", "gain": 17, "err": 7, "wr": 66, "pts": [2, 3]}
+{"num": 75, "adv": "Kennen", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "jouer:Vex, Apathetic", "gain": 14, "err": 8, "wr": 62, "pts": [3, 3]}
+{"num": 75, "adv": "Kennen", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "finir", "mieux": "équiper:Spinning Axe", "gain": 11, "err": 5, "wr": 86, "pts": [4, 3]}
+{"num": 75, "adv": "Kennen", "w": 0, "tour": 10, "moi": false, "kind": "react", "joue": "dévoiler:Edge of Night", "mieux": "passer", "gain": 9, "err": 5, "wr": 90, "pts": [4, 3]}
+{"num": 77, "adv": "Rek'Sai", "w": 1, "tour": 11, "moi": false, "kind": "focus", "joue": "dévoiler:Edge of Night", "mieux": "passer", "gain": 9, "err": 8, "wr": 75, "pts": [4, 4]}
+{"num": 77, "adv": "Rek'Sai", "w": 1, "tour": 14, "moi": true, "kind": "main", "joue": "jouer:Rengar, Pouncing", "mieux": "jouer:Ferrous Forerunner", "gain": 32, "err": 7, "wr": 60, "pts": [6, 6]}
+{"num": 77, "adv": "Rek'Sai", "w": 1, "tour": 14, "moi": true, "kind": "loc:Rengar, Pouncing", "joue": "2", "mieux": "0", "gain": 32, "err": 10, "wr": 27, "pts": [6, 6]}
+{"num": 77, "adv": "Rek'Sai", "w": 1, "tour": 14, "moi": true, "kind": "main", "joue": "cacher:Bedeviling Stranger A", "mieux": "reculer base", "gain": 37, "err": 9, "wr": 12, "pts": [6, 6]}
+{"num": 77, "adv": "Rek'Sai", "w": 1, "tour": 14, "moi": true, "kind": "main", "joue": "légende", "mieux": "finir", "gain": 24, "err": 7, "wr": 74, "pts": [6, 6]}
+{"num": 77, "adv": "Rek'Sai", "w": 1, "tour": 14, "moi": true, "kind": "target:Glorious Executioner", "joue": "Rengar, Pouncing (moi)", "mieux": "Kai'Sa, Survivor (moi)", "gain": 26, "err": 7, "wr": 63, "pts": [6, 6]}
+{"num": 76, "adv": "Fiora", "w": 0, "tour": 4, "moi": true, "kind": "main", "joue": "jouer:Gust", "mieux": "jouer:Draven, Showboat", "gain": 19, "err": 10, "wr": 41, "pts": [0, 1]}
+{"num": 76, "adv": "Fiora", "w": 0, "tour": 5, "moi": false, "kind": "focus", "joue": "passer", "mieux": "dévoiler:Edge of Night", "gain": 8, "err": 7, "wr": 20, "pts": [1, 1]}
+{"num": 76, "adv": "Fiora", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "prendre B", "gain": 9, "err": 9, "wr": 20, "pts": [3, 3]}
+{"num": 76, "adv": "Fiora", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "renforcer A", "mieux": "reculer base", "gain": 9, "err": 7, "wr": 10, "pts": [4, 3]}
+{"num": 76, "adv": "Fiora", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "cacher:Tideturner B", "mieux": "cacher:Tideturner A", "gain": 13, "err": 8, "wr": 30, "pts": [6, 3]}
+{"num": 76, "adv": "Fiora", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "renforcer B", "mieux": "reculer base", "gain": 17, "err": 9, "wr": 29, "pts": [6, 3]}
+{"num": 76, "adv": "Fiora", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Long Sword", "mieux": "finir", "gain": 46, "err": 9, "wr": 32, "pts": [6, 3]}
+{"num": 76, "adv": "Fiora", "w": 0, "tour": 10, "moi": true, "kind": "react", "joue": "passer", "mieux": "jouer:Long Sword", "gain": 16, "err": 7, "wr": 58, "pts": [6, 3]}
+{"num": 76, "adv": "Fiora", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Reckless Innovator", "mieux": "finir", "gain": 27, "err": 7, "wr": 58, "pts": [6, 3]}
+{"num": 76, "adv": "Fiora", "w": 0, "tour": 12, "moi": true, "kind": "main", "joue": "jouer:Evelynn, Entrancing", "mieux": "reculer base", "gain": 21, "err": 7, "wr": 74, "pts": [7, 4]}
+{"num": 76, "adv": "Fiora", "w": 0, "tour": 12, "moi": true, "kind": "main", "joue": "finir", "mieux": "reculer base", "gain": 21, "err": 7, "wr": 74, "pts": [7, 4]}
+{"num": 82, "adv": "Fiora", "w": 0, "tour": 6, "moi": true, "kind": "main", "joue": "finir", "mieux": "reculer base", "gain": 35, "err": 9, "wr": 49, "pts": [3, 2]}
+{"num": 82, "adv": "Fiora", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "cacher:Pyke, Returned B", "mieux": "finir", "gain": 8, "err": 7, "wr": 7, "pts": [4, 6]}
+{"num": 78, "adv": "Vex", "w": 1, "tour": 2, "moi": true, "kind": "main", "joue": "jouer:Reckless Innovator", "mieux": "finir", "gain": 21, "err": 8, "wr": 7, "pts": [0, 0]}
+{"num": 78, "adv": "Vex", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "attaquer A", "gain": 18, "err": 7, "wr": 41, "pts": [2, 4]}
+{"num": 78, "adv": "Vex", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "finir", "mieux": "attaquer A", "gain": 31, "err": 8, "wr": 28, "pts": [2, 4]}
+{"num": 78, "adv": "Vex", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "attaquer A", "gain": 8, "err": 8, "wr": 74, "pts": [3, 5]}
+{"num": 78, "adv": "Vex", "w": 1, "tour": 10, "moi": true, "kind": "loc:Kha'Zix, Mutating Horror", "joue": "2", "mieux": "3", "gain": 10, "err": 8, "wr": 65, "pts": [3, 5]}
+{"num": 78, "adv": "Vex", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Edge of Night", "mieux": "renforcer B", "gain": 19, "err": 7, "wr": 70, "pts": [4, 5]}
+{"num": 78, "adv": "Vex", "w": 1, "tour": 10, "moi": true, "kind": "target:Glorious Executioner", "joue": "Noxus Hopeful (moi)", "mieux": "Noxus Hopeful (moi)", "gain": 11, "err": 7, "wr": 72, "pts": [4, 5]}
+{"num": 81, "adv": "Kennen", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Kai'Sa, Survivor", "mieux": "renforcer A", "gain": 15, "err": 6, "wr": 82, "pts": [5, 0]}
+{"num": 80, "adv": "Diana", "w": 1, "tour": 5, "moi": true, "kind": "main", "joue": "jouer:Bedeviling Stranger", "mieux": "jouer:Pyke, Returned", "gain": 11, "err": 8, "wr": 71, "pts": [1, 1]}
+{"num": 80, "adv": "Diana", "w": 1, "tour": 11, "moi": true, "kind": "main", "joue": "jouer:Evelynn, Entrancing", "mieux": "cacher:Evelynn, Entrancing B", "gain": 9, "err": 5, "wr": 89, "pts": [5, 3]}
+{"num": 80, "adv": "Diana", "w": 1, "tour": 11, "moi": true, "kind": "loc:Evelynn, Entrancing", "joue": "0", "mieux": "3", "gain": 6, "err": 5, "wr": 89, "pts": [5, 3]}
+{"num": 80, "adv": "Diana", "w": 1, "tour": 11, "moi": true, "kind": "target:Long Sword", "joue": "Reckless Innovator (moi)", "mieux": "Evelynn, Entrancing (moi)", "gain": 6, "err": 4, "wr": 95, "pts": [6, 3]}
+{"num": 83, "adv": "Azir", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "jouer:Rebuke", "gain": 12, "err": 10, "wr": 45, "pts": [1, 3]}
+{"num": 83, "adv": "Azir", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "jouer:Draven, Showboat", "gain": 14, "err": 7, "wr": 14, "pts": [2, 5]}
+{"num": 83, "adv": "Azir", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Evelynn, Entrancing", "mieux": "cacher:Evelynn, Entrancing B", "gain": 33, "err": 11, "wr": 33, "pts": [5, 6]}
+{"num": 83, "adv": "Azir", "w": 1, "tour": 12, "moi": true, "kind": "focus", "joue": "jouer:Switcheroo", "mieux": "passer", "gain": 8, "err": 5, "wr": 88, "pts": [6, 7]}
+{"num": 84, "adv": "Vex", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Noxus Hopeful", "mieux": "finir", "gain": 9, "err": 4, "wr": 0, "pts": [3, 3]}
+{"num": 86, "adv": "Rek'Sai", "w": 1, "tour": 1, "moi": true, "kind": "main", "joue": "jouer:Tideturner", "mieux": "finir", "gain": 9, "err": 9, "wr": 74, "pts": [0, 0]}
+{"num": 88, "adv": "Diana", "w": 1, "tour": 3, "moi": true, "kind": "discard:Ruined Monastery", "joue": "Evelynn, Entrancing", "mieux": "Pyke, Returned", "gain": 11, "err": 6, "wr": 84, "pts": [1, 0]}
+{"num": 88, "adv": "Diana", "w": 1, "tour": 9, "moi": true, "kind": "main", "joue": "prendre B", "mieux": "jouer:Rebuke", "gain": 8, "err": 7, "wr": 88, "pts": [4, 4]}
+{"num": 87, "adv": "Azir", "w": 1, "tour": 6, "moi": true, "kind": "loc:Ferrous Forerunner", "joue": "0", "mieux": "3", "gain": 18, "err": 10, "wr": 34, "pts": [2, 3]}
+{"num": 87, "adv": "Azir", "w": 1, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Rebuke", "mieux": "cacher:Switcheroo B", "gain": 18, "err": 10, "wr": 44, "pts": [3, 5]}
+{"num": 87, "adv": "Azir", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "jouer:Bedeviling Stranger", "gain": 12, "err": 9, "wr": 64, "pts": [4, 7]}
+{"num": 85, "adv": "Azir", "w": 0, "tour": 6, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "jouer:Ferrous Forerunner", "gain": 14, "err": 9, "wr": 66, "pts": [2, 2]}
+{"num": 85, "adv": "Azir", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "finir", "gain": 18, "err": 9, "wr": 39, "pts": [4, 4]}
+{"num": 85, "adv": "Azir", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "finir", "gain": 44, "err": 9, "wr": 26, "pts": [4, 4]}
+{"num": 85, "adv": "Azir", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "renforcer B", "mieux": "finir", "gain": 39, "err": 9, "wr": 23, "pts": [4, 4]}
+{"num": 85, "adv": "Azir", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "finir", "gain": 51, "err": 8, "wr": 15, "pts": [4, 4]}
+{"num": 85, "adv": "Azir", "w": 0, "tour": 13, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Tideturner", "gain": 9, "err": 4, "wr": 0, "pts": [5, 7]}
+{"num": 90, "adv": "Fiora", "w": 0, "tour": 2, "moi": true, "kind": "main", "joue": "jouer:Tideturner", "mieux": "jouer:Rengar, Pouncing", "gain": 9, "err": 9, "wr": 21, "pts": [0, 0]}
+{"num": 90, "adv": "Fiora", "w": 0, "tour": 6, "moi": true, "kind": "main", "joue": "finir", "mieux": "jouer:Draven, Showboat", "gain": 19, "err": 10, "wr": 17, "pts": [2, 1]}
+{"num": 90, "adv": "Fiora", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Rek'Sai, Breacher", "mieux": "jouer:Draven, Showboat", "gain": 22, "err": 8, "wr": 10, "pts": [3, 3]}
+{"num": 90, "adv": "Fiora", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Rebuke", "mieux": "jouer:Draven, Showboat", "gain": 18, "err": 9, "wr": 21, "pts": [3, 3]}
+{"num": 89, "adv": "Azir", "w": 1, "tour": 4, "moi": true, "kind": "main", "joue": "jouer:Rek'Sai, Breacher", "mieux": "jouer:Vex, Apathetic", "gain": 22, "err": 10, "wr": 45, "pts": [1, 1]}
+{"num": 89, "adv": "Azir", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "renforcer B", "gain": 15, "err": 9, "wr": 60, "pts": [2, 2]}
+{"num": 89, "adv": "Azir", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "renforcer B", "gain": 19, "err": 9, "wr": 57, "pts": [2, 2]}
+{"num": 89, "adv": "Azir", "w": 1, "tour": 6, "moi": true, "kind": "focus", "joue": "jouer:Rebuke", "mieux": "passer", "gain": 10, "err": 10, "wr": 57, "pts": [2, 2]}
+{"num": 93, "adv": "Kai'Sa", "w": 0, "tour": 7, "moi": true, "kind": "main", "joue": "prendre A", "mieux": "jouer:Draven, Showboat", "gain": 25, "err": 8, "wr": 10, "pts": [1, 0]}
+{"num": 93, "adv": "Kai'Sa", "w": 0, "tour": 7, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "jouer:Draven, Showboat", "gain": 25, "err": 8, "wr": 11, "pts": [2, 0]}
+{"num": 92, "adv": "Kai'Sa", "w": 0, "tour": 4, "moi": true, "kind": "main", "joue": "finir", "mieux": "cacher:Evelynn, Entrancing A", "gain": 11, "err": 10, "wr": 51, "pts": [1, 0]}
+{"num": 92, "adv": "Kai'Sa", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Reckless Innovator", "mieux": "jouer:Draven, Showboat", "gain": 36, "err": 8, "wr": 5, "pts": [2, 2]}
+{"num": 92, "adv": "Kai'Sa", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "prendre A", "mieux": "jouer:Draven, Showboat", "gain": 10, "err": 8, "wr": 30, "pts": [2, 2]}
+{"num": 92, "adv": "Kai'Sa", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "renforcer A", "mieux": "cacher:Bedeviling Stranger A", "gain": 25, "err": 10, "wr": 27, "pts": [3, 2]}
+{"num": 92, "adv": "Kai'Sa", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "jouer:Evelynn, Entrancing", "mieux": "cacher:Bedeviling Stranger A", "gain": 30, "err": 9, "wr": 21, "pts": [3, 2]}
+{"num": 92, "adv": "Kai'Sa", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "prendre A", "gain": 11, "err": 7, "wr": 15, "pts": [3, 3]}
+{"num": 95, "adv": "Rek'Sai", "w": 1, "tour": 4, "moi": true, "kind": "main", "joue": "jouer:Vex, Apathetic", "mieux": "prendre A", "gain": 12, "err": 7, "wr": 70, "pts": [0, 0]}
+{"num": 95, "adv": "Rek'Sai", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "jouer:Tideturner", "gain": 8, "err": 6, "wr": 90, "pts": [2, 1]}
+{"num": 95, "adv": "Rek'Sai", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "finir", "gain": 11, "err": 6, "wr": 86, "pts": [3, 1]}
+{"num": 95, "adv": "Rek'Sai", "w": 1, "tour": 8, "moi": true, "kind": "target:Long Sword", "joue": "Reckless Innovator (moi)", "mieux": "Evelynn, Entrancing (moi)", "gain": 6, "err": 4, "wr": 93, "pts": [4, 2]}
+{"num": 96, "adv": "Kai'Sa", "w": 0, "tour": 2, "moi": true, "kind": "main", "joue": "jouer:Tideturner", "mieux": "jouer:Evelynn, Entrancing", "gain": 8, "err": 7, "wr": 18, "pts": [0, 0]}
+{"num": 96, "adv": "Kai'Sa", "w": 0, "tour": 4, "moi": true, "kind": "main", "joue": "jouer:Pyke, Returned", "mieux": "prendre B", "gain": 11, "err": 7, "wr": 10, "pts": [0, 1]}
+{"num": 96, "adv": "Kai'Sa", "w": 0, "tour": 10, "moi": true, "kind": "main", "joue": "jouer:Draven, Showboat", "mieux": "reculer base", "gain": 6, "err": 4, "wr": 2, "pts": [3, 4]}
+{"num": 100, "adv": "Vex", "w": 1, "tour": 4, "moi": true, "kind": "main", "joue": "finir", "mieux": "cacher:Evelynn, Entrancing B", "gain": 12, "err": 8, "wr": 22, "pts": [1, 1]}
+{"num": 100, "adv": "Vex", "w": 1, "tour": 6, "moi": true, "kind": "main", "joue": "jouer:Rek'Sai, Breacher", "mieux": "jouer:Spinning Axe", "gain": 14, "err": 8, "wr": 27, "pts": [2, 1]}
+{"num": 100, "adv": "Vex", "w": 1, "tour": 10, "moi": true, "kind": "react", "joue": "passer", "mieux": "jouer:Spinning Axe", "gain": 23, "err": 8, "wr": 48, "pts": [5, 3]}
+{"num": 100, "adv": "Vex", "w": 1, "tour": 10, "moi": true, "kind": "main", "joue": "reculer base", "mieux": "jouer:Rek'Sai, Breacher", "gain": 44, "err": 8, "wr": 53, "pts": [6, 3]}
+{"num": 97, "adv": "Fiora", "w": 0, "tour": 5, "moi": true, "kind": "main", "joue": "prendre B", "mieux": "jouer:Gust", "gain": 24, "err": 10, "wr": 45, "pts": [0, 1]}
+{"num": 97, "adv": "Fiora", "w": 0, "tour": 5, "moi": true, "kind": "focus", "joue": "passer", "mieux": "jouer:Gust", "gain": 22, "err": 10, "wr": 47, "pts": [0, 1]}
+{"num": 97, "adv": "Fiora", "w": 0, "tour": 5, "moi": true, "kind": "main", "joue": "cacher:Edge of Night B", "mieux": "jouer:Gust", "gain": 20, "err": 10, "wr": 48, "pts": [1, 1]}
+{"num": 97, "adv": "Fiora", "w": 0, "tour": 5, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "jouer:Gust", "gain": 12, "err": 10, "wr": 49, "pts": [1, 1]}
+{"num": 97, "adv": "Fiora", "w": 0, "tour": 9, "moi": true, "kind": "main", "joue": "jouer:Reckless Innovator", "mieux": "jouer:Spinning Axe", "gain": 24, "err": 9, "wr": 36, "pts": [4, 3]}
+{"num": 97, "adv": "Fiora", "w": 0, "tour": 11, "moi": true, "kind": "main", "joue": "attaquer A", "mieux": "jouer:Spinning Axe", "gain": 16, "err": 10, "wr": 33, "pts": [5, 4]}
+{"num": 97, "adv": "Fiora", "w": 0, "tour": 11, "moi": true, "kind": "main", "joue": "renforcer B", "mieux": "jouer:Noxus Hopeful", "gain": 16, "err": 7, "wr": 71, "pts": [6, 4]}
+{"num": 99, "adv": "Kennen", "w": 0, "tour": 4, "moi": true, "kind": "main", "joue": "jouer:Rengar, Pouncing", "mieux": "prendre B", "gain": 11, "err": 9, "wr": 58, "pts": [0, 0]}
+{"num": 99, "adv": "Kennen", "w": 0, "tour": 6, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "reculer base", "gain": 15, "err": 9, "wr": 42, "pts": [2, 1]}
+{"num": 99, "adv": "Kennen", "w": 0, "tour": 6, "moi": true, "kind": "loc:Noxus Hopeful", "joue": "0", "mieux": "2", "gain": 9, "err": 9, "wr": 72, "pts": [3, 1]}
+{"num": 99, "adv": "Kennen", "w": 0, "tour": 8, "moi": true, "kind": "main", "joue": "prendre B", "mieux": "jouer:Pyke, Returned", "gain": 17, "err": 10, "wr": 55, "pts": [4, 1]}
+{"num": 99, "adv": "Kennen", "w": 0, "tour": 9, "moi": false, "kind": "react", "joue": "passer", "mieux": "dévoiler:Pyke, Returned", "gain": 8, "err": 5, "wr": 73, "pts": [5, 1]}
+{"num": 99, "adv": "Kennen", "w": 0, "tour": 12, "moi": true, "kind": "main", "joue": "attaquer B", "mieux": "jouer:Draven, Showboat", "gain": 53, "err": 8, "wr": 0, "pts": [7, 4]}
+{"num": 99, "adv": "Kennen", "w": 0, "tour": 12, "moi": true, "kind": "focus", "joue": "jouer:Kha'Zix, Mutating Horror", "mieux": "passer", "gain": 49, "err": 8, "wr": 0, "pts": [7, 4]}

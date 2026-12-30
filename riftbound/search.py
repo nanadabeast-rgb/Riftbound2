@@ -9,7 +9,7 @@
 Toutes les options sont comparées dans les mêmes mondes. Les moins bonnes sont éliminées en route."""
 import math
 from .engine import Illegal
-from .policy import Simple, FX, BAD, val, PLAN, RANIME, juge, decisif, cache_vaine, garder_cle
+from .policy import Simple, FX, BAD, val, PLAN, RANIME, juge, decisif, danger, cache_vaine, garder_cle
 from . import value as V
 
 # décisions laissées au joueur simple : sans enjeu ou presque
@@ -113,7 +113,8 @@ class Fin:
 class Search:
     keep = True
 
-    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1, plan=2, fin=0):
+    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1, plan=2, fin=0, loin=0):
+        self.loin = int(loin)     # avant de jouer, comparer les coups jusqu'à la fin de la partie : nombre de mondes par coup
         self.fin = int(fin)       # à 6 points ou plus, nombre de suites essayées pour gagner pendant ce tour
         self.seed = seed * 7919 + 17
         self.n = int(n); self.h = int(h); self.eps = eps; self.tie = tie; self.m = int(m)
@@ -121,7 +122,7 @@ class Search:
         self.pol = Simple(seed); self.soi = self.pol.soi = int(soi); self.plan = int(plan); self.pol.plan = min(self.plan, 2)  # 3 : le plan compte aussi dans l'évaluation
         self.cible = int(cible)   # entre deux unités adverses qui mourraient, ne pas gaspiller le sort sur la petite
         self.W = V.load(wf) if wf else V.W       # wf=0 : poids écrits à la main
-        self.util = int(util)     # 1 : pas de sort de force dans un affrontement sans adversaire ; 2 : seulement s'il change le résultat (combat, unité tuée ou sauvée), jamais sur l'adversaire
+        self.util = int(util)     # 1 : pas de sort de force dans un affrontement sans adversaire ; 2 : seulement s'il change le résultat (combat, unité tuée ou sauvée), jamais sur l'adversaire ; 3 : et les leçons des 100 parties (essai, non retenu : 52 victoires au lieu de 53)
         self.plus = int(plus)     # séries en plus quand les deux meilleurs coups sont presque à égalité
         self.opp = opp            # opp=0 : seul mon plan est étudié, l'adversaire suit les règles simples
         self.deep = int(deep); self.c = c; self.wide = wide      # deep : nombre de coups prévus après celui étudié
@@ -145,7 +146,53 @@ class Search:
                 if r == f[0]:
                     self.info = (40, {r: f[1]}, r)
                 return r
-        return self.normal(g, p, kind, opts, it)
+        r = self.normal(g, p, kind, opts, it)
+        # à 6 points ou plus, la suite jouée vite rate trop de tours gagnants pour servir de juge
+        return self.verifie(g, p, kind, opts, it, r) if self.loin and g.pts[p] < 6 and len(opts) > 1 and kind not in SKIP else r
+
+    def verifie(self, g, p, kind, opts, it, r):
+        """Compare le coup choisi aux autres en jouant la partie jusqu'au bout dans des mondes tirés au hasard. Un autre coup doit
+        gagner nettement plus souvent, sur des mondes neufs, pour le remplacer."""
+        n = len(opts); L = [i for i in range(n) if i == r or not self.interdit(g, p, kind, opts[i], it)]
+        if self.plan > 1 and kind == 'discard' and self.util > 1:
+            L = [i for i in L if i == r or not garder_cle(g, p, opts[i]) and g.cdef[opts[i]].name not in RANIME]
+        if len(L) < 2:
+            return r
+        since = [(-1, 0) if q != p and k == 'mulligan' else (i, m) for i, m, q, k in g.since]; self.cnt += 1
+
+        def joue(i, sd):
+            c = g.safe.clone(); c.determinize(p, sd, g.kn); c.choices = None; c.log = None; c.keep = False
+            x = Simple(sd, self.eps); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi; x.plan = y.plan = min(self.plan, 2)
+            c.agents = [x, y]; c.script = since + [(i, n)]; c.run()
+            return int(c.winner == p)
+
+        def serie(L, a, b):
+            V = {i: [] for i in L}
+            for k in range(a, b):
+                try:
+                    v = [joue(i, self.seed + self.cnt * 1021 + k * 131071) for i in L]
+                except Illegal as e:
+                    if str(e) != 'replay':
+                        raise
+                    continue
+                for i, x in zip(L, v):
+                    V[i].append(x)
+            return V
+        N = self.loin; V = serie(L, 0, N)
+        if not V[r]:
+            return r
+        b = max((i for i in L if i != r), key=lambda i: sum(V[i])); m = len(V[r])
+        if sum(V[b]) - sum(V[r]) < .04 * m:
+            return r
+        V = serie([r, b], N, 5 * N); m = len(V[r]); d = [x - y for x, y in zip(V[b], V[r])]
+        if m < 2 * N:
+            return r
+        a = sum(d) / m; e = (sum((x - a) ** 2 for x in d)) ** .5 / m
+        if a > .03 and a > 1.6 * e:
+            if kind in ('main', 'focus', 'react'):
+                self.err.append([g.turn, 'loin', nom(g, p, opts[r]), nom(g, p, opts[b]), round(100 * a, 1)])
+            return b
+        return r
 
     def interdit(self, g, p, kind, o, it):
         """Coup que les consignes excluent : sort sans effet, ou sort de force sur le mauvais camp."""
@@ -221,12 +268,28 @@ class Search:
             m = [i for i in S if opts[i][0] == 'move' and opts[i][1] >= 2 and S[i] >= S[r] - .03]
             if m:
                 r = max(m, key=lambda i: S[i])
+        if self.util > 2 and self.info and kind in ('main', 'focus', 'react'):
+            r = self.lecons(g, p, kind, opts, r)
         if r != base and self.info and kind in ('main', 'focus', 'react'):
             # erreur évitée : ce que le joueur simple aurait fait, ce qui est joué, gain estimé (en points de victoire)
             S = self.info[1]; d = round(100 * (S[r] - S[base]), 1)
             if d >= 2:
                 self.err.append([g.turn, kind, nom(g, p, opts[base]), nom(g, p, opts[r]), d])
         return r
+
+    def lecons(self, g, p, kind, opts, r):
+        """Leçons des 100 parties de Draven : à valeur presque égale, garder Showboat pour la fin et laisser les cartes cachées en place."""
+        S = self.info[1]; o = opts[r]
+        if o[0] != 'play' or r not in S or g.pts[p] >= 6:
+            return r
+        if kind == 'main' and g.cdef[o[1]].name == 'Draven, Showboat' and g.pts[p] < 5 and not danger(g, p):
+            m = .05
+        elif kind != 'main' and o[2] == 'fd' and g.cdef[o[1]].typ == 'U' and opts[-1][0] == 'pass':
+            m = .03
+        else:
+            return r
+        k = [i for i in S if i != r and S[i] >= S[r] - m and (kind == 'main' or opts[i][0] == 'pass')]
+        return max(k, key=lambda i: S[i]) if k else r
 
     def vain(self, g, p, kind, o):
         """Sort de force joué depuis la main alors que rien ne menace : il servirait mieux plus tard."""

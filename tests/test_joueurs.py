@@ -307,6 +307,15 @@ def test_bouger_avant_de_poser():
     assert r.vain(g, 0, 'react', ('play', i, 'fd')); L.put('Mega-Mech', 1, 2); assert not r.vain(g, 0, 'react', ('play', i, 'fd'))
 
 
+def test_lecons_showboat():
+    """Showboat attend la fin de partie quand un autre coup vaut presque autant ; une carte cachée reste cachée."""
+    L, g, s = plan('Draven'); g.pts = [2, 2]; r = Search(1, util=3); i = L.new('Draven, Showboat', 0); j = L.new('Vex, Apathetic', 0); e = L.new('Evelynn, Entrancing', 0)
+    o = [('play', i, 'hand'), ('play', j, 'hand'), ('end',)]; r.info = (9, {0: .50, 1: .47, 2: .30}, 0); assert r.lecons(g, 0, 'main', o, 0) == 1
+    r.info = (9, {0: .50, 1: .40, 2: .30}, 0); assert r.lecons(g, 0, 'main', o, 0) == 0
+    g.pts = [5, 2]; r.info = (9, {0: .50, 1: .47, 2: .30}, 0); assert r.lecons(g, 0, 'main', o, 0) == 0
+    o = [('play', e, 'fd'), ('pass',)]; r.info = (9, {0: .50, 1: .48}, 0); assert r.lecons(g, 0, 'focus', o, 0) == 1
+
+
 def test_soldat_garde_les_equipements():
     """Un nouveau Sand Soldier prend un équipement libre ; il ne vole pas celui d'un autre soldat."""
     L, g, s = plan('Azir'); m = L.put('Sand Soldier', 0, 2); e = L.put('Doran\'s Shield'); h = L.put('Eye of the Herald'); g.attach(e, m)

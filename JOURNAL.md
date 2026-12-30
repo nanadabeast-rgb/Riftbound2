@@ -78,3 +78,8 @@
 - `data/stats1.json` : statistiques de la première série ; `data/stats.json` : celles de la deuxième.
 - Parties jouées avec la copie compilée (`tools/compiler.py`), contrôlée par 6 400 parties identiques et les 185 tests.
 - Essais de cartes et valeur des cartes : non refaits, ils viennent de la première série.
+
+## 100 parties de Draven contre une légende au hasard
+- 53 victoires. Rejouées avec les leçons (`util=3`) : 52. Avec en plus la réflexion longue (`loin=24`) : 48. Aucune des deux options n'est retenue ; le joueur fort reste `util=2`.
+- Un coup jugé mauvais par des suites jouées vite est souvent une fausse alerte : le vérifier avec un joueur qui réfléchit, puis sur des graines nouvelles.
+- Détail dans `parties/draven-100/`.
