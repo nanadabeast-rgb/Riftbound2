@@ -280,6 +280,7 @@ def test_stupefy():
     r = Search(1, n=1, rep=1, util=2); it = N(kind='card', d=d, tg=[[]], key=''); vu = []
     r.trie = lambda g, p, kind, opts, it, k: vu.append(k) or k[0]
     r.normal(g, 0, 'target', [m.uid, f.uid], it); assert vu == [[1]]
+    assert r.interdit(g, 0, 'target', m.uid, it) and not r.interdit(g, 0, 'target', f.uid, it)
     it.d = CARDS['Discipline']; r.normal(g, 0, 'target', [m.uid, f.uid], it); assert vu[1] == [0]
 
 

@@ -137,7 +137,7 @@ class Search:
             return self.pol(g.view(p), p, kind, opts, it)
         if self.fin and g.tp == p and g.pts[p] >= 6 and len(opts) > 1:
             f = self.gagner(g, p, kind, opts)
-            if f and f[1] >= .25:
+            if f and f[1] >= .25 and (f[1] >= .9 or not self.interdit(g, p, kind, opts[f[0]], it)):
                 self.info = None
                 r = f[0] if f[1] >= .9 else self.normal(g, p, kind, opts, it)
                 if r != f[0] and (self.info is None or r not in self.info[1] or f[1] > self.info[1][r] + .03):
@@ -146,6 +146,14 @@ class Search:
                     self.info = (40, {r: f[1]}, r)
                 return r
         return self.normal(g, p, kind, opts, it)
+
+    def interdit(self, g, p, kind, o, it):
+        """Coup que les consignes excluent : sort sans effet, ou sort de force sur le mauvais camp."""
+        if self.util < 2:
+            return False
+        if kind == 'target' and it.kind == 'card' and o in g.objs and it.d.name in ('Discipline', 'Stupefy', 'Smoke Screen'):
+            return (g.objs[o].ctl == p) != (it.d.name == 'Discipline')
+        return kind in ('main', 'focus', 'react') and self.vain(g, p, kind, o)
 
     def gagner(self, g, p, kind, opts):
         """(coup, chance de gagner pendant ce tour), ou None. Les cartes cachées sont tirées au hasard à chaque essai."""

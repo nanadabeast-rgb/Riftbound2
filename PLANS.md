@@ -186,6 +186,8 @@ Azir, début de partie (consigne du joueur) : chaque tour, d'abord un équipemen
 - Ne pas dévoiler Stranger quand personne n'attaque son champ : elle sert encore de bluff.
 - Bouger avant de poser des unités quand on a un sort de combat en main : l'énergie reste libre.
 Mesures (joueur rapide, 11 200 parties par règle) : règle sur les cartes cachées +0,6 ± 0,4, Draven +2,8 ± 1,6 ; défausse 0,0 ± 0,1.
+Joueur avancé, toutes les consignes ensemble : -4 ± 9 points sur 80 paires de parties, donc aucun effet prouvé sur les victoires ;
+les sorts de force inutiles passent de 15 sur 29 à 2 sur 28, les cartes cachées pour rien de 14 sur 129 à 0 sur 128.
 « Bouger avant » appliqué à la lettre par le joueur rapide coûte 3,0 ± 1,8 points à Draven : seul le joueur avancé l'utilise, quand les deux ordres se valent.
 
 ## Mulligan (consigne du joueur, tous les decks)
