@@ -42,6 +42,8 @@ PAR = charge(os.path.join(os.path.dirname(__file__), '..', 'data', 'reglages.jso
 #  piege : envie de cacher Bedeviling Stranger sur un champ avec 2 unités plutôt que de le poser ; e_... : dans l'évaluation
 #  renf : envie d'envoyer une unité en renfort ; heron : envie d'avoir Astral Heron sur un champ
 #  assaut, prise : envie d'attaquer un champ occupé, de prendre un champ vide ; j:Carte : envie de jouer cette carte
+#  reserve : garder Star-Crossed pour une grosse unité (7 de Might ou plus, ou Rift Herald) ; renvoi : Rebuke ou Star-Crossed sur
+#  Rift Herald plutôt que de la tuer ; tuer : envie d'attaquer un champ où se trouve Rift Herald (négatif : l'éviter)
 #  prudent : une carte cachée adverse, deck violet (Chaos) : proposer des échanges avec de petites unités, pas avec la plus forte
 #  finir : garder Azir pour les derniers points ; arise : jouer Arise! à partir de 3 équipements, mieux 4 ; tour1 : envie du premier équipement du tour ; casse : prix d'un équipement visé
 #  herald : envie de poser Rift Herald ; embuscade : cacher Temporal Breach sous une unité à effet d'arrivée ; warp : garder Time Warp
@@ -49,7 +51,7 @@ PAR = charge(os.path.join(os.path.dirname(__file__), '..', 'data', 'reglages.jso
 #  qui a conquis ; faible : prendre un champ vide avec la plus petite unité ; arme : garder Spinning Axe et Long Sword pour les combats
 #  tardif : garder Draven, Showboat pour la fin
 #  baron : 1 = plan Baron Nashor (le défausser puis le rejouer) ; attend : gêne à dépenser The Harrowing ou Soulgorger sans Baron
-SANS = dict(assaut=0, prise=0, prudent=0, arise=0, tient=0, abri=-9, res=0, pose=0, renf=-9, heron=0, piege=0, baron=0, attend=0, garde=0, marche=0,
+SANS = dict(reserve=0, tuer=0, renvoi=0, assaut=0, prise=0, prudent=0, arise=0, tient=0, abri=-9, res=0, pose=0, renf=-9, heron=0, piege=0, baron=0, attend=0, garde=0, marche=0,
             finir=0, tour1=0, casse=0, herald=0, embuscade=0, warp=0, patience=0, double=0, faible=0, arme=0, tardif=0,
             e_finir=0, e_equip=0, e_herald=0, e_embuscade=0, e_double=0, e_tenue=0, e_unites=0, e_heron=0, e_piege=0, e_pret=0, e_baron=0, e_jetons=0)
 PLAN = {k: {**SANS, **v} for k, v in json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'plans.json'))).items()}
@@ -638,6 +640,10 @@ class Simple:
             s += t['tour1']
         if n == 'Rift Herald':
             s += t['herald']
+        if n == 'Star-Crossed' and t['reserve'] and not any(g.mt(o) >= 7 or o.d.name == 'Rift Herald' for o in g.units(ctl=1 - p)):
+            s -= t['reserve']
+        if t['renvoi'] and n in ('Star-Crossed', 'Rebuke') and any(o.d.name == 'Rift Herald' and (o.loc >= 2 or n != 'Rebuke') for o in g.units(ctl=1 - p)):
+            s += t['renvoi']
         if n == 'Temporal Breach' and t['embuscade'] and not fin:
             s -= t['embuscade']
         if n == 'Time Warp':
@@ -682,7 +688,11 @@ class Simple:
                 x = attack(g, p, a[1], self.w)       # un Traveling Merchant qui bouge défausse le Baron
                 return x[0] + (self.pl['marche'] if any(o.d.name == 'Traveling Merchant' for o in x[1]) else 0)
             x = attack(g, p, a[1], self.w)[0]
-            return x + self.pl['assaut' if g.has(a[1], 1 - p) else 'prise'] if self.pl and x > BAD else x
+            if self.pl and x > BAD:
+                x += self.pl['assaut' if g.has(a[1], 1 - p) else 'prise']
+                if self.pl['tuer'] and any(o.d.name == 'Rift Herald' for o in g.units(a[1], 1 - p)):
+                    x += self.pl['tuer']
+            return x
         if k == 'equip':
             e = g.objs[a[1]]
             r = self.w.equip + e.d.mb - (1.5 if e.d.mb == 0 else 0)

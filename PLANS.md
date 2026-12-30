@@ -181,4 +181,10 @@ Mesure : la règle sur Arise! ne change rien (0,1 ± 1,2). Garder Azir pour la f
 ## Draven contre Rek'Sai
 Le joueur juge ce matchup très favorable à Draven. Mesures et explications : parties/draven-bo3-serie2/README.md.
 
+## Draven contre Kennen, Kai'Sa et Fiora (conseils du joueur)
+- Kennen : gagner des combats tôt contre ses petites unités ; sans Baron Nashor, Draven est favori.
+- Kai'Sa : matchup compliqué ; Star-Crossed et Rebuke importants.
+- Fiora : Ferrous Forerunner ; garder Star-Crossed pour Elder Dragon et Mordekaiser ; gérer Rift Herald au plus vite.
+Mesures : parties/draven-trois-matchups/BILAN.md.
+
 Reste à faire : mesurer les plans avec le joueur avancé.

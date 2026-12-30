@@ -69,6 +69,7 @@
   "piege": 1.5,
   "pose": 0.5,
   "renf": 1,
-  "prudent": 2.5
+  "prudent": 2.5,
+  "reserve": 4
  }
 }
