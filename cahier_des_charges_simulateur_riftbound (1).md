@@ -51,11 +51,11 @@ Terrains : Zaun Warrens, Ruined Monastery, Ripper's Bay.
 Deck : 1 Abandon, 2 Baron Nashor, 3 Bedeviling Stranger, 1 Fizz Trickster, 3 Gust, 2 Maddened Marauder, 2 Mega-Mech, 1 Moonfall, 3 Retreat, 3 Ride the Wind, 3 Soulgorger, 1 Star-Crossed, 3 Stupefy, 3 Temporal Breach, 3 The Empyrean, 3 Tideturner, 2 Traveling Merchant.
 Side : 1 Abandon, 1 Baron Nashor, 1 Flash, 1 Hwei Brooding Painter, 1 Maddened Marauder, 1 Mega-Mech, 1 Moonfall, 1 Star-Crossed, 1 Traveling Merchant, 1 Vex Apathetic.
 
-### Vex, Gloomist (bsweitz, 7e)
-Champion : Vex, Apathetic. Runes : 6 Calm, 6 Chaos.
-Terrains : Fortified Position, Bandle Scouts' Academy, Hunters' Circle.
-Deck : 1 An Offer You Can't Refuse, 3 Astral Heron, 2 Battle Preparations, 3 Bedeviling Stranger, 2 Boots of Swiftness, 2 Charm, 2 Defy, 2 Edge of Night, 1 En Garde, 3 Evelynn Entrancing, 1 Gust, 2 Gutter Guardian, 3 Hunting Blind, 1 Janna Savior, 1 Mutated Mouser, 1 Pyke Returned, 2 Reckless Innovator, 1 Star-Crossed, 2 Switcheroo, 2 The Good Stuff, 1 Tideturner, 1 Vex Apathetic.
-Side : 1 An Offer You Can't Refuse, 1 Star-Crossed, 1 Gust, 1 Defy, 1 Decree of Focus, 1 Hush, 1 Not So Fast, 3 Sneaky Deckhand.
+### Vex, Gloomist (andurieldani, 25e, liste fournie par le joueur le 30 décembre 2026)
+Champion : Vex, Apathetic. Runes : 5 Calm, 7 Chaos.
+Terrains : Bandle Scouts' Academy, Hunters' Circle, Startipped Peak.
+Deck : 3 Astral Heron, 1 Baron Nashor, 3 Bedeviling Stranger, 2 Pyke Returned, 3 Scuttle Crab, 3 Steel Paws, 1 Tideturner, 3 Tornado Warrior, 3 Switcheroo, 3 Discipline, 2 Defy, 2 Gust, 3 Life from Stone, 1 Rebuke, 1 Star-Crossed, 2 Boots of Swiftness, 3 The Good Stuff.
+Side : 1 Baron Nashor, 1 Vex Apathetic, 1 Vilemaw, 1 Hush, 1 An Offer You Can't Refuse, 1 Emperor's Divide, 2 Tomb-Raider Barbara, 1 Defy, 1 Star-Crossed.
 
 ### Fiora, Grand Duelist (Asiptofu, 8e)
 Champion : Fiora, Victorious. Runes : 8 Body, 4 Order.

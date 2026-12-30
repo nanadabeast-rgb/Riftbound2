@@ -60,7 +60,7 @@ FX = {
     'En Garde': ('pump', 1), 'Falling Star': ('dmg', 3), 'Flash': ('save', 0), 'Get Excited!': ('dmg', 3),
     'Guards!': ('dev', 3), 'Gust': ('bounce', 0), 'Hextech Ray': ('dmg', 3), 'Hidden Blade': ('kill', 0),
     'Hush': ('counter', 0), 'Imperial Decree': ('decree', 0), 'Lightning Rush': ('dev', 2.5), 'Moonfall': ('weak', 2),
-    'Not So Fast': ('counter', 0), 'Punch First': ('pump', 5), 'Rampage': ('fight', 0), 'Rebuke': ('bounce', 0),
+    "Emperor's Divide": ('save', 0), 'Life from Stone': ('dev', 3), 'Not So Fast': ('counter', 0), 'Punch First': ('pump', 5), 'Rampage': ('fight', 0), 'Rebuke': ('bounce', 0),
     'Repulse': ('counter', 0), 'Retreat': ('save', 0), 'Ride the Wind': ('ride', 0), 'Riposte': ('counter', 0),
     'Sabotage': ('dev', 2), 'Sacrifice': ('sac', 0), 'Salvage': ('gear', 1), 'Sky Splitter': ('dmg', 5),
     'Smite': ('dmg', 3), 'Smoke Screen': ('weak', 4), 'Star-Crossed': ('bounce', 0), 'Stupefy': ('weak', 1),
@@ -175,6 +175,8 @@ def combat(g, p):
     for o in g.objs.values():
         if o.loc == l and o.d.typ == 'U':
             m = max(0, g.mt(o)); h = max(1, m - o.dmg)
+            if g.flags & 4 and g.muet(o):
+                m = 0
             if o.ctl == p:
                 a += 0 if o.stun else m; ha += h
             else:
@@ -346,6 +348,8 @@ def flip(g, p, d):
             and not (o.unt or o.d.nochoose)]
     if d.typ == 'U':
         m = d.M + (d.assault if atk else d.shield); r = outcome(a + m, b, ha + m, hb, atk)
+        if d.name == 'Tornado Warrior' and any(o.d.name == 'Steel Paws' and not o.emp for o in g.units(sd.loc, p)):
+            r = outcome(a + m + 7, b, ha + m + 7, hb, atk)      # Steel Paws passe à 7
         if g.plan and d.name == 'Tideturner':         # échange de place avec ma plus forte unité d'ailleurs
             x = max([0] + [g.mt(o) for o in g.units(ctl=p) if o.loc != sd.loc])
             r = max(r, outcome(a + x, b, ha + x, hb, atk))
@@ -858,6 +862,10 @@ class Simple:
 
     c_sacrifice = c_cull
 
+    def c_fatigue(self, g, p, opts, it):
+        """Unité à épuiser (Life from Stone) : une qui n'attaquera pas, sur un champ de préférence."""
+        return min(range(len(opts)), key=lambda i: (g.objs[opts[i]].loc < 2, g.mt(g.objs[opts[i]])))
+
     def c_assign(self, g, p, opts, n):
         def s(u):
             o = g.objs[u]; h = g.lethal(o, p)
@@ -936,4 +944,4 @@ TF = {'kennen': ('stun', 0), 'vi': ('stun', 0), 'tracker': ('dmg', 1), 'marai': 
       'blind': ('shove', 0), 'morde': ('kill', 0), 'akshan': ('gear', 0), 'goatherd': ('gear', 0),
       'azir': ('own', 0), 'mate': ('own', 0), 'rookie': ('own', 0), 'armory': ('own', 0), 'portal': ('own', 0),
       'quick': ('own', 0), 'equip': ('own', 0), 'weapon': ('own', 0), 'forge': ('own', 0), 'arise2': ('own', 0),
-      'fortified': ('own', 2), 'tide': ('own', 0)}
+      'fortified': ('own', 2), 'tide': ('own', 0), 'tornado': ('own', 0), 'barbara': ('gear', 0)}

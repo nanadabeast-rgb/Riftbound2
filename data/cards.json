@@ -936,6 +936,26 @@
   "hasErrata": false,
   "effectText": null
  },
+ "Emperor's Divide": {
+  "cardCode": "sfd-043-221",
+  "name": "Emperor's Divide",
+  "subtitle": null,
+  "fullName": "Emperor's Divide",
+  "domains": [
+   "Calm"
+  ],
+  "cardType": "Spell",
+  "cardTypeLabels": [
+   "Spell"
+  ],
+  "tags": null,
+  "energy": 2,
+  "power": null,
+  "might": null,
+  "abilityEffective": "[Hidden] (Hide now for [A] to react with later for [0].)\n[Action] (Play on your turn or in showdowns.)\nMove any number of friendly units at a battlefield to their base.",
+  "hasErrata": false,
+  "effectText": null
+ },
  "En Garde": {
   "cardCode": "ogn-046-298",
   "name": "En Garde",
@@ -1835,6 +1855,26 @@
   "hasErrata": false,
   "effectText": null
  },
+ "Life from Stone": {
+  "cardCode": "rad-029-167",
+  "name": "Life from Stone",
+  "subtitle": null,
+  "fullName": "Life from Stone",
+  "domains": [
+   "Calm"
+  ],
+  "cardType": "Spell",
+  "cardTypeLabels": [
+   "Spell"
+  ],
+  "tags": null,
+  "energy": 1,
+  "power": null,
+  "might": null,
+  "abilityEffective": "[Reaction] (Play any time, even before spells and abilities resolve.)\nAs an additional cost to play this, exhaust a friendly unit.\nDraw 1 and channel 1 rune exhausted.",
+  "hasErrata": false,
+  "effectText": null
+ },
  "Lightning Rush": {
   "cardCode": "ven-156-166",
   "name": "Lightning Rush",
@@ -2704,6 +2744,28 @@
   "hasErrata": false,
   "effectText": null
  },
+ "Scuttle Crab": {
+  "cardCode": "unl-053-219",
+  "name": "Scuttle Crab",
+  "subtitle": null,
+  "fullName": "Scuttle Crab",
+  "domains": [
+   "Calm"
+  ],
+  "cardType": "Unit",
+  "cardTypeLabels": [
+   "Unit"
+  ],
+  "tags": [
+   "Bilgewater"
+  ],
+  "energy": 2,
+  "power": null,
+  "might": 0,
+  "abilityEffective": "(Units with 0 [S] can conquer and hold.)\nWhen you play me, draw 1.\n[Deathknell][>] Choose an opponent. They reveal their hand. You can look at their facedown cards this turn. Gain 1 XP. (When I die, get the effects.)",
+  "hasErrata": false,
+  "effectText": null
+ },
  "Seat of Power": {
   "cardCode": "sfd-217-221",
   "name": "Seat of Power",
@@ -2959,6 +3021,49 @@
   "hasErrata": false,
   "effectText": null
  },
+ "Startipped Peak": {
+  "cardCode": "ogn-288-298",
+  "name": "Startipped Peak",
+  "subtitle": null,
+  "fullName": "Startipped Peak",
+  "domains": [
+   "Colorless"
+  ],
+  "cardType": "Battlefield",
+  "cardTypeLabels": [
+   "Battlefield"
+  ],
+  "tags": null,
+  "energy": null,
+  "power": null,
+  "might": null,
+  "abilityEffective": "When you hold here, you may channel 1 rune exhausted.",
+  "hasErrata": false,
+  "effectText": null
+ },
+ "Steel Paws": {
+  "cardCode": "ven-043-166",
+  "name": "Steel Paws",
+  "subtitle": null,
+  "fullName": "Steel Paws",
+  "domains": [
+   "Calm"
+  ],
+  "cardType": "Unit",
+  "cardTypeLabels": [
+   "Unit"
+  ],
+  "tags": [
+   "Cat",
+   "Piltover"
+  ],
+  "energy": 1,
+  "power": null,
+  "might": 0,
+  "abilityEffective": "[Deflect] (Opponents must pay [A] to choose me with a spell or ability.)\n[Empower] [7] ([7]: Empower me. Use only if not Empowered.)\n[Empowered][>] I have +7 [S].",
+  "hasErrata": false,
+  "effectText": null
+ },
  "Stupefy": {
   "cardCode": "ogn-095-298",
   "name": "Stupefy",
@@ -3187,6 +3292,51 @@
   "hasErrata": false,
   "effectText": null
  },
+ "Tomb-Raider Barbara": {
+  "cardCode": "ven-037-166",
+  "name": "Tomb-Raider Barbara",
+  "subtitle": null,
+  "fullName": "Tomb-Raider Barbara",
+  "domains": [
+   "Calm"
+  ],
+  "cardType": "Unit",
+  "cardTypeLabels": [
+   "Unit"
+  ],
+  "tags": [
+   "Shurima"
+  ],
+  "energy": 4,
+  "power": null,
+  "might": 4,
+  "abilityEffective": "When you play me, if you control 7 or more runes, choose an enemy gear. If it's [Empowered], disempower it. Otherwise, kill it.",
+  "hasErrata": false,
+  "effectText": null
+ },
+ "Tornado Warrior": {
+  "cardCode": "ven-099-166",
+  "name": "Tornado Warrior",
+  "subtitle": null,
+  "fullName": "Tornado Warrior",
+  "domains": [
+   "Chaos"
+  ],
+  "cardType": "Unit",
+  "cardTypeLabels": [
+   "Unit"
+  ],
+  "tags": [
+   "Yordle",
+   "Bandle City"
+  ],
+  "energy": 3,
+  "power": null,
+  "might": 3,
+  "abilityEffective": "[Hidden] (Hide now for [A] to react with later for [0].)\nWhen you play me from face down, you may empower something here. Disempower it at end of turn.",
+  "hasErrata": false,
+  "effectText": null
+ },
  "Traveling Merchant": {
   "cardCode": "ogn-185-298",
   "name": "Traveling Merchant",
@@ -3377,6 +3527,29 @@
   "power": 1,
   "might": 5,
   "abilityEffective": "[Ambush] (You may play me as a [Reaction] to a battlefield where you have units.)\nWhen I attack, [Stun] an enemy unit here. (It doesn't deal combat damage this turn.)",
+  "hasErrata": false,
+  "effectText": null
+ },
+ "Vilemaw": {
+  "cardCode": "unl-060-219",
+  "name": "Vilemaw",
+  "subtitle": null,
+  "fullName": "Vilemaw",
+  "domains": [
+   "Calm"
+  ],
+  "cardType": "Unit",
+  "cardTypeLabels": [
+   "Unit"
+  ],
+  "tags": [
+   "Shadow Isles",
+   "Spider"
+  ],
+  "energy": 8,
+  "power": 2,
+  "might": 8,
+  "abilityEffective": "[Ambush] (You may play me as a [Reaction] to a battlefield where you have units.)\nEnemy units here with less Might than me don't deal combat damage.\nWhen I hold, draw 1.",
   "hasErrata": false,
   "effectText": null
  },

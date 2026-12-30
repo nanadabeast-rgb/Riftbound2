@@ -10,7 +10,7 @@ MM = 'Mega-Mech'
 
 
 def test_all_cards_covered():
-    from tests import test_cards_ae, test_cards_fp, test_cards_rz  # noqa
+    from tests import test_cards_ae, test_cards_fp, test_cards_rz, test_cards_vex2  # noqa
     miss = [n for n in CARDS if n not in DONE]
     assert not miss, miss
     kw = ['Accelerate', 'Assault', 'Shield', 'Tank', 'Backline', 'Deflect', 'Ganking', 'Ambush', 'Temporary', 'Deploy', 'Quick-Draw',

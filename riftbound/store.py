@@ -1,21 +1,27 @@
 """Séries de parties sauvegardées : une ligne JSON par partie finie, reprise automatique après un arrêt."""
 import json, os, random
 from multiprocessing import Pool
-from .engine import Game, DECKS
+from .engine import Game, DECKS, ROOT
 from .agents import make
+
+
+LV = 2        # version des listes : 1 = séries 1 et 2 ; 2 = nouvelle liste de Vex (30 décembre 2026)
+ANCIENS = json.load(open(os.path.join(ROOT, 'data', 'anciens.json'), encoding='utf8'))
 
 
 def job(a, b, seed, first, bfs=None, decks=None):
     """decks : listes modifiées éventuelles (side, essais de cartes) ; sinon les listes du cahier des charges."""
-    return {'a': a, 'b': b, 'seed': seed, 'first': first, 'bfs': bfs, 'decks': decks}
+    return {'a': a, 'b': b, 'seed': seed, 'first': first, 'bfs': bfs, 'decks': decks, 'lv': LV}
 
 
 def key(j):
-    return json.dumps([j['a'], j['b'], j['seed'], j['first'], j['bfs'], j['decks'], j.get('ag'), j.get('bo')], sort_keys=True)
+    return json.dumps([j['a'], j['b'], j['seed'], j['first'], j['bfs'], j['decks'], j.get('ag'), j.get('bo')] + ([j['lv']] if j.get('lv') and 'Vex' in (j['a'], j['b']) else []), sort_keys=True)
 
 
 def lists(j):
-    return [dict(d, name=n) for d, n in zip(j['decks'] or (DECKS[j['a']], DECKS[j['b']]), (j['a'], j['b']))]
+    # une partie déjà jouée se relit avec les listes de son époque
+    v = j.get('lv', 1 if 'ch' in j or 'games' in j else LV); o = {**DECKS, **ANCIENS.get(str(v), {})}
+    return [dict(d, name=n) for d, n in zip(j['decks'] or (o[j['a']], o[j['b']]), (j['a'], j['b']))]
 
 
 def play(j):

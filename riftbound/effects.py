@@ -487,6 +487,18 @@ def _(g, it, b):
             g.bounce(o)
 
 
+@spell("Emperor's Divide", S('u', lambda g, it, o, tg: frbf(g, it, o, tg) and sameloc(g, it, o, tg), 0, 30))
+def _(g, it, b):
+    os = [o for o in g.T(it, b) if o.loc >= 2]
+    if os:
+        g.move(os, it.ctl, it.ctl)
+
+
+@spell('Life from Stone')
+def _(g, it, b):
+    g.draw(it.ctl); g.channel(it.ctl, 1, 1)
+
+
 @spell('Stupefy', U)
 def _(g, it, b):
     o = one(g, it, b)
@@ -970,6 +982,41 @@ def _(g, it):
         o.ex = 0
 
 
+@trig('crab')
+def _(g, it):
+    p = it.ctl; q = 1 - p
+    for i in g.hand[q]:
+        g.kn[i] = 3
+    for l in g.bfl():
+        if g.bf[l].fd and g.bf[l].fd[1] == q:
+            g.kn[g.bf[l].fd[0]] |= 1 << p
+    g.say(f"{g.nm(q)} montre sa main : {', '.join(g.cdef[i].name for i in g.hand[q]) or 'vide'}."); g.xp[p] += 1
+
+
+def renforcable(g, it, o, tg):
+    """Parmi nos cartes, seules Steel Paws et Kayle changent quand elles sont renforcées."""
+    return o.loc == g.here(it) and (o.d.name == 'Steel Paws' and not o.emp or o.d.name == 'Kayle, Justified' and o.emp < 3)
+
+
+@trig('tornado', S('o', renforcable), may=1, cond=lambda g, o, x: x and x[2] == 'fd')
+def _(g, it):
+    o = one(g, it, 0)
+    if o:
+        o.emp += 1; o.tor = 1; g.say(f"{o.d.name} est renforcé jusqu'à la fin du tour ({g.mt(o)}).")
+
+
+@trig('barbara', S('g', en), cond=lambda g, o, x: sum(g.rdy[o.ctl]) + sum(g.exh[o.ctl]) >= 7)
+def _(g, it):
+    o = one(g, it, 0)
+    if o:
+        g.kill([o])                           # aucun équipement de nos listes ne peut être renforcé
+
+
+@trig('peak', may=1)
+def _(g, it):
+    g.channel(it.ctl, 1, 1)
+
+
 @trig('xp1')
 def _(g, it):
     g.xp[it.ctl] += 1
@@ -1107,6 +1154,13 @@ def _(g, it):
         o.emp += 1; g.say(f'{o.d.name} est renforcé ({o.emp}/3).')
 
 
+@abil('empower7', cost=(7, 0, 0))
+def _(g, it):
+    o = src(g, it)
+    if o and not o.emp:
+        o.emp = 1; g.say(f'{o.d.name} est renforcé ({g.mt(o)}).')
+
+
 @abil('azir', cost=(1, 0, 0))
 def _(g, it):
     g.token(it.ctl, 'Sand Soldier', it.ctl)
@@ -1164,6 +1218,10 @@ on('Pyke, Dockside Butcher', play='pyke')
 on('Reckless Innovator', exhaust='innovator')
 on('Rift Herald', move='heraldmove', die='heralddie')
 on("Shepherd's Heirloom", play='xp1')
+on('Scuttle Crab', play='draw1', die='crab')
+on('Tomb-Raider Barbara', play='barbara')
+on('Tornado Warrior', play='tornado')
+on('Vilemaw', hold='draw1')
 on('Soulgorger', play='soulgorger')
 on('Sprite Fountain', play='fountain', die='fountain')
 on('Stalwart Goatherd', play='goatherd')
@@ -1190,6 +1248,7 @@ CARDS['The Empyrean'].show = lambda d, tok: not tok
 CARDS['Gutter Guardian'].show = lambda d, tok: d.hidden
 CARDS['Baron Nashor'].nochoose = 1
 CARDS['Draven, Showboat'].mf = lambda g, o: g.pts[o.ctl]
+CARDS['Steel Paws'].mf = lambda g, o: 7 * (o.emp > 0)
 CARDS['Kayle, Justified'].mf = lambda g, o: 2 * o.emp
 CARDS['Kennen, Keeper of Balance'].mf = lambda g, o: 2 * any(
     x.loc == o.loc and x.ctl != o.ctl and x.stun for x in g.objs.values())

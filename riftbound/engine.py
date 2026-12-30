@@ -6,7 +6,7 @@ dans la pile Python au début d'un step(), ce qui permet la sauvegarde et la rec
 Lieux : 0 = base du joueur 0, 1 = base du joueur 1, 2 et 3 = champs de bataille, 4 = Baron Pit.
 """
 import operator
-from .cards import CARDS, TOK, PIT, DECKS, DI, DOMS, FR, HIDDEN
+from .cards import ROOT, CARDS, TOK, PIT, DECKS, DI, DOMS, FR, HIDDEN
 
 VICTORY = 8
 MAXTURN = 120
@@ -38,7 +38,7 @@ class T:
 class Obj:
     """Un permanent sur le plateau."""
     __slots__ = ('uid', 'id', 'd', 'own', 'ctl', 'loc', 'ex', 'dmg', 'dby', 'buff', 'stun', 'emp', 'att', 'eq',
-                 'tm', 'ta', 'ts', 'base', 'role', 'trg', 'nomove', 'unt', 'smite', 'fresh', 'steal', 'mighty', 'once')
+                 'tm', 'ta', 'ts', 'base', 'role', 'trg', 'nomove', 'unt', 'smite', 'fresh', 'steal', 'mighty', 'once', 'tor')
 
     def __init__(s, uid, id, d, own, ctl, loc):
         s.uid = uid; s.id = id; s.d = d; s.own = own; s.ctl = ctl; s.loc = loc
@@ -58,6 +58,7 @@ class Obj:
         s.steal = 0        # uid d'Akshan qui contrôle cet équipement
         s.mighty = 0
         s.once = 0
+        s.tor = 0          # renforcée par Tornado Warrior : ne l'est plus à la fin du tour
 
     def copy(s):
         n = Obj.__new__(Obj)
@@ -65,7 +66,7 @@ class Obj:
         n.ex = s.ex; n.dmg = s.dmg; n.dby = s.dby; n.buff = s.buff; n.stun = s.stun; n.emp = s.emp
         n.att = s.att; n.eq = s.eq; n.tm = s.tm; n.ta = s.ta; n.ts = s.ts; n.base = s.base; n.role = s.role
         n.trg = s.trg; n.nomove = s.nomove; n.unt = s.unt; n.smite = s.smite; n.fresh = s.fresh
-        n.steal = s.steal; n.mighty = s.mighty; n.once = s.once
+        n.steal = s.steal; n.mighty = s.mighty; n.once = s.once; n.tor = s.tor
         return n
 
 
@@ -537,6 +538,8 @@ class Game:
             self.flags |= 1
         elif n == 'Portable Portal':
             self.flags |= 2
+        elif n == 'Vilemaw':
+            self.flags |= 4
         self.objs[o.uid] = o
         if d.typ == 'U':
             o.mighty = d.M >= 5
@@ -860,6 +863,8 @@ class Game:
             c = (0, 0, 0)
         if it.key == 'empower' and self.isbf(it.loc, 'Risen Altar'):
             c = (2, 0, 0)
+        elif it.key == 'empower7' and self.isbf(it.loc, 'Risen Altar'):
+            c = (6, 0, 0)
         if it.kind == 'trig' and it.x is not None and isinstance(it.x, tuple) and it.x and it.x[0] == 'mode' \
                 and it.x[1] == 1:
             c = (0, 1, 0)
@@ -1050,6 +1055,8 @@ class Game:
                     return True
             it.loc = -1
             return False
+        if d.name == 'Life from Stone' and not any(o.ctl == p and not o.ex for o in self.units()):
+            return False
         if d.name == 'Sacrifice' and not any(o.ctl == p and self.ismighty(o) for o in self.units()):
             return False
         if not it.mode and it.frm != 'fd' and d.name != 'Sky Splitter' and not self.disc[p] \
@@ -1106,6 +1113,9 @@ class Game:
         if d.name == 'Sacrifice':
             u = ask(p, 'sacrifice', [o.uid for o in self.units(ctl=p) if self.ismighty(o)], it)
             self.kill([self.objs[u]])
+        elif d.name == 'Life from Stone':
+            u = self.objs[ask(p, 'fatigue', [o.uid for o in self.units(ctl=p) if not o.ex], it)]
+            self.say(f'{u.d.name} est épuisée pour payer le coût.'); self.exhaust(u)
         it.fin = 1
         self.np[p] += 1; it.nth = self.np[p]; self.disc[p] = 0
         if d.equipment:
@@ -1344,6 +1354,9 @@ class Game:
                     e = 2 if self.isbf(o.loc, 'Risen Altar') else 3
                     if self.payable(p, e, 0, 0, 0):
                         out.append(('emp', o.uid))
+                elif o.d.name == 'Steel Paws' and not o.emp:
+                    if self.payable(p, 6 if self.isbf(o.loc, 'Risen Altar') else 7, 0, 0, 0):
+                        out.append(('emp', o.uid))
             elif o.d.equipment and not o.att:
                 if self.eqcost(p, o) and self.has_unit(p):
                     out.append(('equip', o.uid))
@@ -1452,7 +1465,7 @@ class Game:
                 it = Item(self.nuid, 'abil', 'equip', e.d, -1, p); it.src = e.uid
             elif k == 'emp':
                 o = self.objs[a[1]]
-                it = Item(self.nuid, 'abil', 'empower', o.d, -1, p); it.src = o.uid; it.loc = o.loc
+                it = Item(self.nuid, 'abil', 'empower7' if o.d.name == 'Steel Paws' else 'empower', o.d, -1, p); it.src = o.uid; it.loc = o.loc
             else:
                 it = Item(self.nuid, 'abil', a[1], self.leg[p], -1, p)
                 self.lex[p] = 1
@@ -1664,10 +1677,15 @@ class Game:
         if self.bf[sd.loc].d.name == 'Fortified Position':
             self.trig('fortified', 1 - sd.atk, self.bf[sd.loc].d, 0, sd.loc)
 
+    def muet(self, o):
+        """Vilemaw adverse ici, plus fort que cette unité : elle n'inflige pas de dégâts de combat."""
+        return self.flags & 4 and any(x.d.name == 'Vilemaw' and x.loc == o.loc and x.ctl != o.ctl and self.mt(o) < self.mt(x)
+                                      for x in self.objs.values())
+
     def damage(self, sd):
         a = self.units(sd.loc, sd.atk); d = self.units(sd.loc, 1 - sd.atk)
-        sa = sum(max(0, self.mt(o)) for o in a if not o.stun)
-        sb = sum(max(0, self.mt(o)) for o in d if not o.stun)
+        sa = sum(max(0, self.mt(o)) for o in a if not o.stun and not self.muet(o))
+        sb = sum(max(0, self.mt(o)) for o in d if not o.stun and not self.muet(o))
         self.say(f'Dégâts : attaque {sa}, défense {sb}.')
         x = self.assign(sd.atk, sa, d); y = self.assign(1 - sd.atk, sb, a)
         for o, n in x:
@@ -1732,6 +1750,8 @@ class Game:
                 if self.leg[p].name == 'Void Burrower':
                     self.trig('reksaileg', p, self.leg[p], 0, l)
             else:
+                if b.d.name == 'Startipped Peak':
+                    self.trig('peak', p, b.d, 0, l)
                 if self.leg[p].name == 'Gloomist':
                     self.trig('vexleg', p, self.leg[p])
         if how == 'hold' and self.ashe:
@@ -1818,6 +1838,8 @@ class Game:
                 self.do(p, a)
         else:
             for o in self.objs.values():
+                if o.tor:
+                    o.emp = max(0, o.emp - 1); o.tor = 0
                 o.dmg = o.dby = o.stun = o.tm = o.ta = o.unt = o.smite = o.fresh = o.once = 0
                 o.base = -1; o.nomove = -1
             self.decree = -1

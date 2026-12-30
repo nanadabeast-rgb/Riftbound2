@@ -1,440 +1,377 @@
 {
-"Azir": {
-"Diana": [],
-"Draven": [],
-"Fiora": [],
-"Kai'Sa": [
-[
-"Deathgrip",
-"Vi, Peacekeeper"
-]
-],
-"Kennen": [],
-"Rek'Sai": [],
-"Vex": [
-[
-"Defy",
-"Decree of Unity"
-],
-[
-"Defy",
-"Hush"
-],
-[
-"Defy",
-"Vi, Peacekeeper"
-]
-]
-},
-"Diana": {
-"Azir": [
-[
-"Maddened Marauder",
-"Mega-Mech"
-],
-[
-"Maddened Marauder",
-"Moonfall"
-],
-[
-"Retreat",
-"Vex, Apathetic"
-],
-[
-"Retreat",
-"Traveling Merchant"
-],
-[
-"Retreat",
-"Hwei, Brooding Painter"
-]
-],
-"Draven": [],
-"Fiora": [
-[
-"Retreat",
-"Vex, Apathetic"
-],
-[
-"Retreat",
-"Star-Crossed"
-],
-[
-"Retreat",
-"Maddened Marauder"
-],
-[
-"Temporal Breach",
-"Baron Nashor"
-],
-[
-"Temporal Breach",
-"Mega-Mech"
-]
-],
-"Kai'Sa": [
-[
-"Retreat",
-"Baron Nashor"
-],
-[
-"Retreat",
-"Star-Crossed"
-],
-[
-"Retreat",
-"Traveling Merchant"
-],
-[
-"Maddened Marauder",
-"Vex, Apathetic"
-],
-[
-"Maddened Marauder",
-"Abandon"
-]
-],
-"Kennen": [],
-"Rek'Sai": [],
-"Vex": [
-[
-"Maddened Marauder",
-"Baron Nashor"
-],
-[
-"Maddened Marauder",
-"Vex, Apathetic"
-],
-[
-"Star-Crossed",
-"Traveling Merchant"
-],
-[
-"Moonfall",
-"Hwei, Brooding Painter"
-],
-[
-"Stupefy",
-"Abandon"
-]
-]
-},
-"Draven": {
-"Azir": [
-[
-"Pyke, Dockside Butcher",
-"Ferrous Forerunner"
-],
-[
-"Long Sword",
-"Bedeviling Stranger"
-],
-[
-"Long Sword",
-"Reckless Innovator"
-],
-[
-"Rek'Sai, Breacher",
-"Gust"
-],
-[
-"Tideturner",
-"Gust"
-]
-],
-"Diana": [],
-"Fiora": [],
-"Kai'Sa": [
-[
-"Pyke, Dockside Butcher",
-"Ferrous Forerunner"
-],
-[
-"Reckless Innovator",
-"Bedeviling Stranger"
-]
-],
-"Kennen": [],
-"Rek'Sai": [],
-"Vex": []
-},
-"Fiora": {
-"Diana": [],
-"Draven": [
-[
-"Akshan, Mischievous",
-"Elder Dragon"
-]
-],
-"Kai'Sa": [
-[
-"Sacrifice",
-"Rampage"
-],
-[
-"Sacrifice",
-"Repulse"
-],
-[
-"Sacrifice",
-"Elder Dragon"
-],
-[
-"Akshan, Mischievous",
-"Sabotage"
-]
-],
-"Kennen": [
-[
-"Sacrifice",
-"Repulse"
-],
-[
-"Sacrifice",
-"Elder Dragon"
-],
-[
-"Sacrifice",
-"Rampage"
-],
-[
-"Akshan, Mischievous",
-"Stalwart Goatherd"
-]
-],
-"Rek'Sai": [],
-"Vex": [
-[
-"Rampage",
-"Elder Dragon"
-],
-[
-"Sacrifice",
-"Salvage"
-],
-[
-"Sacrifice",
-"Salvage"
-],
-[
-"Sacrifice",
-"Repulse"
-]
-]
-},
-"Kai'Sa": {
-"Azir": [],
-"Diana": [],
-"Draven": [],
-"Fiora": [],
-"Kennen": [
-[
-"Hextech Ray",
-"Ferrous Forerunner"
-],
-[
-"Hextech Ray",
-"Unchecked Power"
-],
-[
-"Hextech Ray",
-"Sprite Fountain"
-]
-],
-"Rek'Sai": [
-[
-"Piltovan Guidebot",
-"Ferrous Forerunner"
-],
-[
-"Piltovan Guidebot",
-"Dredge Up"
-],
-[
-"Bellows Breath",
-"Sprite Fountain"
-]
-],
-"Vex": [
-[
-"Bellows Breath",
-"Unchecked Power"
-],
-[
-"Stupefy",
-"Dredge Up"
-],
-[
-"Stupefy",
-"Long Sword"
-],
-[
-"Stupefy",
-"Sprite Fountain"
-]
-]
-},
-"Kennen": {
-"Azir": [],
-"Diana": [],
-"Draven": [],
-"Fiora": [],
-"Kai'Sa": [],
-"Rek'Sai": [],
-"Vex": []
-},
-"Rek'Sai": {
-"Azir": [
-[
-"Imperial Decree",
-"Salvage"
-],
-[
-"Imperial Decree",
-"Salvage"
-]
-],
-"Diana": [],
-"Draven": [
-[
-"Imperial Decree",
-"Ferrous Forerunner"
-],
-[
-"Imperial Decree",
-"Ferrous Forerunner"
-],
-[
-"Salvage",
-"Long Sword"
-]
-],
-"Fiora": [],
-"Kai'Sa": [
-[
-"Imperial Decree",
-"Ferrous Forerunner"
-],
-[
-"Imperial Decree",
-"Ferrous Forerunner"
-],
-[
-"Salvage",
-"Long Sword"
-]
-],
-"Kennen": [
-[
-"Imperial Decree",
-"Against the Odds"
-],
-[
-"Imperial Decree",
-"Smite"
-],
-[
-"Mischievous Marai",
-"Smite"
-],
-[
-"Salvage",
-"Ferrous Forerunner"
-]
-],
-"Vex": [
-[
-"Mischievous Marai",
-"Against the Odds"
-],
-[
-"Imperial Decree",
-"Ferrous Forerunner"
-],
-[
-"Imperial Decree",
-"Ferrous Forerunner"
-],
-[
-"Concert Poster",
-"Salvage"
-],
-[
-"Concert Poster",
-"Salvage"
-]
-]
-},
-"Vex": {
-"Azir": [],
-"Diana": [],
-"Draven": [],
-"Fiora": [
-[
-"Charm",
-"Star-Crossed"
-],
-[
-"Charm",
-"Sneaky Deckhand"
-],
-[
-"An Offer You Can't Refuse",
-"Sneaky Deckhand"
-],
-[
-"Gust",
-"Sneaky Deckhand"
-],
-[
-"Battle Preparations",
-"Hush"
-]
-],
-"Kai'Sa": [],
-"Kennen": [
-[
-"Charm",
-"Sneaky Deckhand"
-],
-[
-"Charm",
-"Sneaky Deckhand"
-],
-[
-"Edge of Night",
-"Sneaky Deckhand"
-],
-[
-"Edge of Night",
-"Hush"
-],
-[
-"En Garde",
-"Not So Fast"
-]
-],
-"Rek'Sai": [
-[
-"Charm",
-"Gust"
-],
-[
-"Charm",
-"Sneaky Deckhand"
-],
-[
-"Janna, Savior",
-"Sneaky Deckhand"
-],
-[
-"An Offer You Can't Refuse",
-"Sneaky Deckhand"
-],
-[
-"Edge of Night",
-"Star-Crossed"
-]
-]
-}
+ "Azir": {
+  "Diana": [],
+  "Draven": [],
+  "Fiora": [],
+  "Kai'Sa": [
+   [
+    "Deathgrip",
+    "Vi, Peacekeeper"
+   ]
+  ],
+  "Kennen": [],
+  "Rek'Sai": [],
+  "Vex": [
+   [
+    "Defy",
+    "Decree of Unity"
+   ],
+   [
+    "Defy",
+    "Hush"
+   ],
+   [
+    "Defy",
+    "Vi, Peacekeeper"
+   ]
+  ]
+ },
+ "Diana": {
+  "Azir": [
+   [
+    "Maddened Marauder",
+    "Mega-Mech"
+   ],
+   [
+    "Maddened Marauder",
+    "Moonfall"
+   ],
+   [
+    "Retreat",
+    "Vex, Apathetic"
+   ],
+   [
+    "Retreat",
+    "Traveling Merchant"
+   ],
+   [
+    "Retreat",
+    "Hwei, Brooding Painter"
+   ]
+  ],
+  "Draven": [],
+  "Fiora": [
+   [
+    "Retreat",
+    "Vex, Apathetic"
+   ],
+   [
+    "Retreat",
+    "Star-Crossed"
+   ],
+   [
+    "Retreat",
+    "Maddened Marauder"
+   ],
+   [
+    "Temporal Breach",
+    "Baron Nashor"
+   ],
+   [
+    "Temporal Breach",
+    "Mega-Mech"
+   ]
+  ],
+  "Kai'Sa": [
+   [
+    "Retreat",
+    "Baron Nashor"
+   ],
+   [
+    "Retreat",
+    "Star-Crossed"
+   ],
+   [
+    "Retreat",
+    "Traveling Merchant"
+   ],
+   [
+    "Maddened Marauder",
+    "Vex, Apathetic"
+   ],
+   [
+    "Maddened Marauder",
+    "Abandon"
+   ]
+  ],
+  "Kennen": [],
+  "Rek'Sai": [],
+  "Vex": [
+   [
+    "Maddened Marauder",
+    "Baron Nashor"
+   ],
+   [
+    "Maddened Marauder",
+    "Vex, Apathetic"
+   ],
+   [
+    "Star-Crossed",
+    "Traveling Merchant"
+   ],
+   [
+    "Moonfall",
+    "Hwei, Brooding Painter"
+   ],
+   [
+    "Stupefy",
+    "Abandon"
+   ]
+  ]
+ },
+ "Draven": {
+  "Azir": [
+   [
+    "Pyke, Dockside Butcher",
+    "Ferrous Forerunner"
+   ],
+   [
+    "Long Sword",
+    "Bedeviling Stranger"
+   ],
+   [
+    "Long Sword",
+    "Reckless Innovator"
+   ],
+   [
+    "Rek'Sai, Breacher",
+    "Gust"
+   ],
+   [
+    "Tideturner",
+    "Gust"
+   ]
+  ],
+  "Diana": [],
+  "Fiora": [],
+  "Kai'Sa": [
+   [
+    "Pyke, Dockside Butcher",
+    "Ferrous Forerunner"
+   ],
+   [
+    "Reckless Innovator",
+    "Bedeviling Stranger"
+   ]
+  ],
+  "Kennen": [],
+  "Rek'Sai": [],
+  "Vex": []
+ },
+ "Fiora": {
+  "Diana": [],
+  "Draven": [
+   [
+    "Akshan, Mischievous",
+    "Elder Dragon"
+   ]
+  ],
+  "Kai'Sa": [
+   [
+    "Sacrifice",
+    "Rampage"
+   ],
+   [
+    "Sacrifice",
+    "Repulse"
+   ],
+   [
+    "Sacrifice",
+    "Elder Dragon"
+   ],
+   [
+    "Akshan, Mischievous",
+    "Sabotage"
+   ]
+  ],
+  "Kennen": [
+   [
+    "Sacrifice",
+    "Repulse"
+   ],
+   [
+    "Sacrifice",
+    "Elder Dragon"
+   ],
+   [
+    "Sacrifice",
+    "Rampage"
+   ],
+   [
+    "Akshan, Mischievous",
+    "Stalwart Goatherd"
+   ]
+  ],
+  "Rek'Sai": [],
+  "Vex": [
+   [
+    "Rampage",
+    "Elder Dragon"
+   ],
+   [
+    "Sacrifice",
+    "Salvage"
+   ],
+   [
+    "Sacrifice",
+    "Salvage"
+   ],
+   [
+    "Sacrifice",
+    "Repulse"
+   ]
+  ]
+ },
+ "Kai'Sa": {
+  "Azir": [],
+  "Diana": [],
+  "Draven": [],
+  "Fiora": [],
+  "Kennen": [
+   [
+    "Hextech Ray",
+    "Ferrous Forerunner"
+   ],
+   [
+    "Hextech Ray",
+    "Unchecked Power"
+   ],
+   [
+    "Hextech Ray",
+    "Sprite Fountain"
+   ]
+  ],
+  "Rek'Sai": [
+   [
+    "Piltovan Guidebot",
+    "Ferrous Forerunner"
+   ],
+   [
+    "Piltovan Guidebot",
+    "Dredge Up"
+   ],
+   [
+    "Bellows Breath",
+    "Sprite Fountain"
+   ]
+  ],
+  "Vex": [
+   [
+    "Bellows Breath",
+    "Unchecked Power"
+   ],
+   [
+    "Stupefy",
+    "Dredge Up"
+   ],
+   [
+    "Stupefy",
+    "Long Sword"
+   ],
+   [
+    "Stupefy",
+    "Sprite Fountain"
+   ]
+  ]
+ },
+ "Kennen": {
+  "Azir": [],
+  "Diana": [],
+  "Draven": [],
+  "Fiora": [],
+  "Kai'Sa": [],
+  "Rek'Sai": [],
+  "Vex": []
+ },
+ "Rek'Sai": {
+  "Azir": [
+   [
+    "Imperial Decree",
+    "Salvage"
+   ],
+   [
+    "Imperial Decree",
+    "Salvage"
+   ]
+  ],
+  "Diana": [],
+  "Draven": [
+   [
+    "Imperial Decree",
+    "Ferrous Forerunner"
+   ],
+   [
+    "Imperial Decree",
+    "Ferrous Forerunner"
+   ],
+   [
+    "Salvage",
+    "Long Sword"
+   ]
+  ],
+  "Fiora": [],
+  "Kai'Sa": [
+   [
+    "Imperial Decree",
+    "Ferrous Forerunner"
+   ],
+   [
+    "Imperial Decree",
+    "Ferrous Forerunner"
+   ],
+   [
+    "Salvage",
+    "Long Sword"
+   ]
+  ],
+  "Kennen": [
+   [
+    "Imperial Decree",
+    "Against the Odds"
+   ],
+   [
+    "Imperial Decree",
+    "Smite"
+   ],
+   [
+    "Mischievous Marai",
+    "Smite"
+   ],
+   [
+    "Salvage",
+    "Ferrous Forerunner"
+   ]
+  ],
+  "Vex": [
+   [
+    "Mischievous Marai",
+    "Against the Odds"
+   ],
+   [
+    "Imperial Decree",
+    "Ferrous Forerunner"
+   ],
+   [
+    "Imperial Decree",
+    "Ferrous Forerunner"
+   ],
+   [
+    "Concert Poster",
+    "Salvage"
+   ],
+   [
+    "Concert Poster",
+    "Salvage"
+   ]
+  ]
+ },
+ "Vex": {
+  "Azir": [],
+  "Diana": [],
+  "Draven": [],
+  "Fiora": [],
+  "Kai'Sa": [],
+  "Kennen": [],
+  "Rek'Sai": []
+ }
 }

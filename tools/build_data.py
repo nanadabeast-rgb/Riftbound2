@@ -30,6 +30,10 @@ for b in re.split(r'\n### ',sec)[1:]:
       runes={r.split(' ')[1]:int(r.split(' ')[0]) for r in runes.split(', ')},
       battlefields=[get(x) for x in re.search(r'Terrains : (.+)\.',body)[1].split(', ')],
       main=lst(re.search(r'Deck : (.+)',body)[1]),side=lst(re.search(r'Side : (.+)',body)[1]))
+# les cartes des anciennes listes restent connues, pour relire les parties déjà sauvegardées
+for v in json.load(open(R+'/data/anciens.json',encoding='utf8')).values():
+    for d in v.values():
+        for n in [d['legend'],d['champion']]+d['battlefields']+list(d['main'])+list(d['side']): get(n)
 json.dump(decks,open(R+'/data/decks.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
 keep=['cardCode','name','subtitle','fullName','domains','cardType','cardTypeLabels','tags','energy','power','might','abilityEffective','hasErrata']
 cor=json.load(open(R+'/data/corrections.json',encoding='utf8'))
