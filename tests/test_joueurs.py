@@ -237,12 +237,30 @@ def test_plan_fiora_herald_pose_la_plus_grosse():
     g.kill([u]); L.settle(); assert L.find('Elder Dragon')
 
 
-def test_plan_azir_garde_arise():
-    """Arise! se garde avant 6 points."""
+def test_plan_azir_arise():
+    """Arise! attend 3 équipements, et 4 valent encore mieux ; en dessous il se garde."""
     L, g, s = plan('Azir'); L.put('Sand Soldier'); L.put('Long Sword'); L.put('Soul Sword'); L.hand('Arise!'); g.pts = [2, 2]
     s(g, 0, 'main', [('end',)], None); a = next(a for a in g.acts(0) if a[0] == 'play')
     s = next(v for v in vars(s).values() if hasattr(v, 'score'))
-    x = s.score(g, 0, a); g.pts = [6, 2]; assert s.score(g, 0, a) > x + 1.5
+    x = s.score(g, 0, a); L.put('Long Sword'); y = s.score(g, 0, a); L.put('Soul Sword'); assert x + 3 < y < s.score(g, 0, a)
+
+
+def test_prudence_carte_cachee():
+    """Face à une carte cachée d'un deck violet, attaquer avec une grosse unité seule plaît moins."""
+    from riftbound import policy
+    L, g, s = plan('Draven'); g.plan = 2; L.put('Mega-Mech'); L.put('Hunting Dog', 1, 2); g.bf[2].ctl = 1
+    g.leg[1] = policy.CARDS['Heart of the Tempest']; x = policy.attack(g, 0, 2)[0]; L.hide('Bedeviling Stranger', 2, 1)
+    old = policy.PLAN['Draven']; policy.PLAN['Draven'] = {**old, 'prudent': 0}; y = policy.attack(g, 0, 2)[0]
+    policy.PLAN['Draven'] = old; assert policy.attack(g, 0, 2)[0] < y, (x, y)
+
+
+def test_tour_gagnant():
+    """À 7 points, la recherche de fin trouve la double conquête : le dernier point demande les deux champs."""
+    L, g, s = plan('Draven'); L.put('Hunting Dog'); L.put('Mega-Mech'); L.put('Recruit', 1, 2); L.put('Undertitan', 1, 3)
+    g.bf[2].ctl = g.bf[3].ctl = 1; g.pts = [7, 7]; g.agents = [make('mc:n=2,rep=1,util=1,plan=2,fin=300', 1), make('simple', 2)]; g.keep = True
+    t = g.turn
+    while not g.over and g.turn == t: g.step()
+    assert g.over and g.winner == 0, '\n'.join(L.log[-20:])
 
 
 def test_plan_kaisa_esquive():

@@ -41,16 +41,28 @@ PAR = charge(os.path.join(os.path.dirname(__file__), '..', 'data', 'reglages.jso
 #  res : gêne à dépenser les runes de ma carte de défense ; pose : envie de cacher une carte sur un champ tenu
 #  piege : envie de cacher Bedeviling Stranger sur un champ avec 2 unités plutôt que de le poser ; e_... : dans l'évaluation
 #  renf : envie d'envoyer une unité en renfort ; heron : envie d'avoir Astral Heron sur un champ
-#  finir : garder Arise! et Azir pour les derniers points ; tour1 : envie du premier équipement du tour ; casse : prix d'un équipement visé
+#  assaut, prise : envie d'attaquer un champ occupé, de prendre un champ vide ; j:Carte : envie de jouer cette carte
+#  prudent : une carte cachée adverse, deck violet (Chaos) : proposer des échanges avec de petites unités, pas avec la plus forte
+#  finir : garder Azir pour les derniers points ; arise : jouer Arise! à partir de 3 équipements, mieux 4 ; tour1 : envie du premier équipement du tour ; casse : prix d'un équipement visé
 #  herald : envie de poser Rift Herald ; embuscade : cacher Temporal Breach sous une unité à effet d'arrivée ; warp : garder Time Warp
 #  patience : ne pas jouer Stupefy ou Discipline juste pour piocher ; double : préparer la double conquête, Cull the Weak sur l'unité
 #  qui a conquis ; faible : prendre un champ vide avec la plus petite unité ; arme : garder Spinning Axe et Long Sword pour les combats
 #  tardif : garder Draven, Showboat pour la fin
 #  baron : 1 = plan Baron Nashor (le défausser puis le rejouer) ; attend : gêne à dépenser The Harrowing ou Soulgorger sans Baron
-SANS = dict(tient=0, abri=-9, res=0, pose=0, renf=-9, heron=0, piege=0, baron=0, attend=0, garde=0, marche=0,
+SANS = dict(assaut=0, prise=0, prudent=0, arise=0, tient=0, abri=-9, res=0, pose=0, renf=-9, heron=0, piege=0, baron=0, attend=0, garde=0, marche=0,
             finir=0, tour1=0, casse=0, herald=0, embuscade=0, warp=0, patience=0, double=0, faible=0, arme=0, tardif=0,
             e_finir=0, e_equip=0, e_herald=0, e_embuscade=0, e_double=0, e_tenue=0, e_unites=0, e_heron=0, e_piege=0, e_pret=0, e_baron=0, e_jetons=0)
 PLAN = {k: {**SANS, **v} for k, v in json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'plans.json'))).items()}
+for _k in [k for k in PLAN if '/' in k]:              # « Draven/Rek'Sai » : ce qui change contre cet adversaire
+    _v = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'plans.json')))[_k]
+    PLAN[_k] = {**PLAN[_k.split('/')[0]], **_v}
+
+
+def le_plan(g, p):
+    """Plan de p, avec ses changements contre cet adversaire (le deck adverse est connu de tous)."""
+    return PLAN.get(g.names[p] + '/' + g.names[1 - p]) or PLAN.get(g.names[p])
+
+
 RANIME = ('Soulgorger', 'The Harrowing')
 GROS = {'Baron Nashor': 20, 'The Empyrean': 12}               # à défausser pour les ramener ensuite
 DEF = {'pump', 'bounce', 'stun', 'weak', 'swap'}
@@ -117,6 +129,9 @@ def boost(g, p, o, k):
     return v
 
 
+CHAOS = CARDS['Gust'].dom
+
+
 def attack(g, p, dest, w=NAIF):
     """Meilleur groupe d'attaque vers dest : (note, liste d'unités)."""
     q = 1 - p; b = g.bf[dest]
@@ -153,18 +168,25 @@ def attack(g, p, dest, w=NAIF):
             back += x
     # se méfier des runes libres adverses
     marge = w.risque * min(3, sum(g.rdy[q])) if g.hand[q] else 0
+    pr = 0
+    if g.plan and not dg and b.fd and b.fd[1] == q and CHAOS & g.leg[q].dom:
+        pr = PLAN.get(g.names[p], SANS)['prudent']
+        if pr:
+            mine.sort(key=lambda o: (o.loc >= 2, power(g, o, 1)))      # les plus petites d'abord
     s = []; tot = 0; hp = 0
     for o in mine:
         s.append(o); tot += 0 if o.stun else power(g, o, 1); hp += max(1, g.mt(o) - o.dmg)
         if tot >= need + marge and hp > back + marge:
             break
+    if pr:                 # Bedeviling Stranger ou Switcheroo : ce que coûterait la perte de la plus forte unité envoyée
+        pr *= max(0, max(g.mt(o) for o in s) - 3) / 2 + .5 * (len(s) + len(foes) >= 3)
     lost = 0; r = back
     for o in sorted(s, key=lambda o: g.mt(o)):
         h = max(1, g.mt(o) - o.dmg)
         if r >= h:
             r -= h; lost += val(g, o)
     if tot >= need:
-        return (pt if hp > back else 0) + w.gain * worth - w.perte * lost - (w.rate if tot < need + marge else 0), s
+        return (pt if hp > back else 0) + w.gain * worth - w.perte * lost - (w.rate if tot < need + marge else 0) - pr, s
     if dg:                 # sinon c'est perdu : tout envoyer, mais après avoir joué le reste
         return 1, mine
     # attaque perdante : seulement si on tue plus qu'on ne perd
@@ -173,7 +195,7 @@ def attack(g, p, dest, w=NAIF):
         h = max(1, power(g, o, 2) - o.dmg)
         if r >= h:
             r -= h; k += val(g, o)
-    return k - lost - w.garde * 1.5, s
+    return k - lost - w.garde * 1.5 - pr, s
 
 
 def combat(g, p):
@@ -263,7 +285,7 @@ def juge(g, p, t):
             s += t['e_pret'] * b / 2          # le Baron est prêt à revenir
         s += t['e_jetons'] * min(5, sum(o.d.token for o in g.units(ctl=p)))
     if t['e_finir'] and g.pts[p] < 7:
-        s += t['e_finir'] * (any(g.cdef[i].name == 'Arise!' for i in g.hand[p]) + .5 * (g.champ[p] >= 0)) * (1 + (g.pts[p] >= 5))
+        s += t['e_finir'] * (g.champ[p] >= 0) * (1 + (g.pts[p] >= 5))
     if t['e_equip']:
         s += t['e_equip'] * min(4, sum(o.ctl == p and o.d.equipment for o in g.objs.values()))
     if t['e_herald']:
@@ -547,7 +569,7 @@ class Simple:
         if not self.fix:
             self.w = PAR.get(g.names[p], NAIF); self.fix = True
         if not self.su:
-            self.su = 1; self.pl = PLAN.get(g.names[p]) if self.plan and g.names else None
+            self.su = 1; self.pl = le_plan(g, p) if self.plan and g.names else None
             if self.pl and self.plan == 1:
                 self.pl = SANS
             z = {k[2:]: v for k, v in self.w.c.items() if k[:2] == 'p:'} if self.pl else None
@@ -606,7 +628,11 @@ class Simple:
         if t['baron'] and a[2] != 'fd' and baron(g, p) == 3 and d.name in ('Tideturner', 'Bedeviling Stranger'):
             s -= t['garde']                     # mieux vaut les cacher pour protéger le Baron
         n = d.name; fin = g.pts[p] >= 6 or danger(g, p)
-        if t['finir'] and n in ('Arise!', 'Azir, Sovereign'):
+        s += t.get('j:' + n, 0)
+        if t['arise'] and n == 'Arise!':          # un Sand Soldier par équipement : attendre d'en avoir 3, mieux 4
+            k = sum(o.ctl == p and o.d.equipment for o in g.objs.values())
+            s += -t['arise'] if k < 3 and not fin else t['arise'] * (.5 if k == 3 else 1) if k >= 3 else 0
+        if t['finir'] and n == 'Azir, Sovereign':
             s += .5 * t['finir'] if fin else -t['finir']
         if t['tour1'] and d.equipment and not g.eqp[p]:
             s += t['tour1']
@@ -655,7 +681,8 @@ class Simple:
             if self.pl and self.pl['marche'] and baron(g, p) == 1:
                 x = attack(g, p, a[1], self.w)       # un Traveling Merchant qui bouge défausse le Baron
                 return x[0] + (self.pl['marche'] if any(o.d.name == 'Traveling Merchant' for o in x[1]) else 0)
-            return attack(g, p, a[1], self.w)[0]
+            x = attack(g, p, a[1], self.w)[0]
+            return x + self.pl['assaut' if g.has(a[1], 1 - p) else 'prise'] if self.pl and x > BAD else x
         if k == 'equip':
             e = g.objs[a[1]]
             r = self.w.equip + e.d.mb - (1.5 if e.d.mb == 0 else 0)

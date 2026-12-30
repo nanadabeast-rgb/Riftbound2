@@ -76,10 +76,45 @@ class Suite:
         return r
 
 
+class Fin:
+    """Cherche une suite de coups qui gagne pendant ce tour. Essaie, monde après monde, des suites entières et retient
+    celles qui marchent, y compris les cibles et les coûts en option. Le choix dépend seulement des coups déjà vus."""
+    fast = 1
+
+    def __init__(self, pol, tree, path, seen, sur):
+        self.pol = pol; self.tree = tree; self.path = path; self.seen = seen; self.sur = sur
+
+    def __call__(self, g, p, kind, opts, it):
+        b = self.pol(g, p, kind, opts, it); N = len(opts)
+        if N < 2:
+            return b
+        lab = [cle(g, a) if type(a) is tuple else (kind, a) for a in opts]
+        key = tuple(self.path); node = self.tree.get(key)
+        if self.sur:                              # vérification : la meilleure suite trouvée, sans rien essayer d'autre
+            r = b
+            if node:
+                k = [i for i in range(N) if lab[i] in node]
+                if k:
+                    r = max(k, key=lambda i: node[lab[i]][0])
+        else:
+            if node is None:
+                node = self.tree[key] = {}
+            new = [i for i in range(N) if lab[i] not in node]; n = sum(x[0] for x in node.values())
+            if new and (len(new) == N or len(node) < 1 + n ** .6):
+                r = b if b in new else new[int(self.pol.rnd() * len(new))]
+            else:
+                u = .5 * math.log(n + 1) ** .5
+                r = max((i for i in range(N) if lab[i] in node), key=lambda i: node[lab[i]][1] / node[lab[i]][0] + u / node[lab[i]][0] ** .5)
+            self.seen.append(node.setdefault(lab[r], [0, 0.0]))
+        self.path.append(lab[r])
+        return r
+
+
 class Search:
     keep = True
 
-    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1, plan=2):
+    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1, plan=2, fin=0):
+        self.fin = int(fin)       # à 6 points ou plus, nombre de suites essayées pour gagner pendant ce tour
         self.seed = seed * 7919 + 17
         self.n = int(n); self.h = int(h); self.eps = eps; self.tie = tie; self.m = int(m)
         self.cap = int(cap); self.rep = int(rep); self.prior = prior
@@ -100,6 +135,54 @@ class Search:
     def __call__(self, g, p, kind, opts, it):
         if kind in SKIP or g.safe is None or (kind == 'source' and len(opts) == 2) or (self.mt and kind == 'mulligan'):
             return self.pol(g.view(p), p, kind, opts, it)
+        if self.fin and g.tp == p and g.pts[p] >= 6 and len(opts) > 1:
+            f = self.gagner(g, p, kind, opts)
+            if f and f[1] >= .25:
+                self.info = None
+                r = f[0] if f[1] >= .9 else self.normal(g, p, kind, opts, it)
+                if r != f[0] and (self.info is None or r not in self.info[1] or f[1] > self.info[1][r] + .03):
+                    r = f[0]
+                if r == f[0]:
+                    self.info = (40, {r: f[1]}, r)
+                return r
+        return self.normal(g, p, kind, opts, it)
+
+    def gagner(self, g, p, kind, opts):
+        """(coup, chance de gagner pendant ce tour), ou None. Les cartes cachées sont tirées au hasard à chaque essai."""
+        safe = g.safe; t0 = safe.turn; tree = {}; since = [(-1, 0) if q != p and k == 'mulligan' else (i, n) for i, n, q, k in g.since]
+        self.cnt += 1; ok = 0; w = 0; m = 0; N = len(opts); root = [[0, 0.0] for _ in opts]; l = 0
+        for k in range(self.fin + 40):
+            sur = k >= self.fin
+            if k == self.fin and not ok:
+                return None
+            sd = self.seed + self.cnt * 1013 + k * 131071
+            c = safe.clone(); c.determinize(p, sd, g.kn); c.choices = None; c.log = None; c.keep = False
+            x = Simple(sd, 0 if sur else 1.0); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi; x.plan = y.plan = min(self.plan, 2)
+            if sur:
+                l = max(range(N), key=lambda i: root[i][0])
+            elif k < N:
+                l = k
+            else:
+                u = .5 * math.log(k + 1) ** .5; l = max(range(N), key=lambda i: root[i][1] / (root[i][0] or 1) + u / (root[i][0] or 1) ** .5)
+            path = [l]; seen = [root[l]]; f = Fin(x, tree, path, seen, sur); c.agents = [f, y] if p == 0 else [y, f]; c.script = since + [(l, N)]
+            try:
+                e = 0.0                     # champs pris ce tour : guide la recherche vers la double conquête
+                while not c.over and c.turn == t0:
+                    e = .15 * sum(b.scored >> p & 1 for b in c.bf[2:]); c.step()
+            except Illegal as e:
+                if str(e) != 'replay':
+                    raise
+                continue
+            v = int(c.over and c.winner == p)
+            if sur:
+                m += 1; w += v
+            else:
+                ok += v
+                for z in seen:
+                    z[0] += 1; z[1] += v or e
+        return (l, w / m) if m else None
+
+    def normal(self, g, p, kind, opts, it):
         if self.util and kind in ('focus', 'react', 'main'):
             k = [i for i, o in enumerate(opts) if not self.vain(g, p, kind, o)]
             if len(k) < len(opts):
