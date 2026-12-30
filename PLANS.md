@@ -106,5 +106,24 @@ Ce que font les joueurs actuels (875 parties de la série 2, relues ; Kai'Sa y g
 Cause : dans les règles simples, Temporal Breach n'existe ni comme réponse à un sort ni comme carte de combat (`c_react`, `flip`).
 À programmer : cacher Breach sous Watcher ou Empyrean, esquiver, annuler les bonus adverses, Time Warp en fin de partie.
 
+## Diana (reçu, pas encore programmé ; le joueur précise qu'il connaît moins ce deck)
+- Contrôler la partie avec Gust, Moonfall et Stupefy.
+- Début de partie : gagner les affrontements avec Diana, Lunari et piocher des sorts grâce à son effet.
+- Fin de partie : comme Kennen, défausser une grosse unité puis la ramener avec Soulgorger : The Empyrean (aussi important que chez Kai'Sa) ou Baron Nashor.
+- Complément tiré du guide riftbound.gg (STRATEGIE.md), pas du joueur : Retreat sur The Empyrean pour le rejouer ; payer les sorts d'affrontement
+  avec la légende ; protéger ses unités, car elle ne gagne pas par la force brute.
+
+Ce que font les joueurs actuels (875 parties de la série 2, relues ; Diana y gagne 30 %) :
+| Mesure | Victoires |
+|---|---|
+| Baron Nashor arrivé en jeu / jamais | 41 % (500) / 17 % (375) |
+| Soulgorger arrivé en jeu / jamais | 34 % (558) / 24 % (317) |
+| The Empyrean arrivé en jeu / jamais | 32 % (557) / 28 % (318) |
+| Ni Empyrean ni Baron | 8 % (132) |
+| Diana, Lunari en jeu au tour 1 / au tour 2 | 22 % (319) / 36 % (395) |
+
+Soulgorger défaussé 102 fois ; Stupefy joué 595 fois pendant son propre tour contre 229 pendant le tour adverse ; effet de Diana : 1,2 fois par partie.
+À programmer : même plan de défausse que Kennen, avec The Empyrean en plus ; ne jamais jeter Soulgorger ; sorts de contrôle gardés pour les combats utiles.
+
 ## En attente
-Plans de Draven, Diana et Rek'Sai. Aucun réglage ni série de parties avant de les avoir tous.
+Plans de Draven et Rek'Sai. Aucun réglage ni série de parties avant de les avoir tous.
