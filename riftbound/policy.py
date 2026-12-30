@@ -45,13 +45,15 @@ PAR = charge(os.path.join(os.path.dirname(__file__), '..', 'data', 'reglages.jso
 #  reserve : garder Star-Crossed pour une grosse unité (7 de Might ou plus, ou Rift Herald) ; renvoi : Rebuke ou Star-Crossed sur
 #  Rift Herald plutôt que de la tuer ; tuer : envie d'attaquer un champ où se trouve Rift Herald (négatif : l'éviter)
 #  prudent : une carte cachée adverse, deck violet (Chaos) : proposer des échanges avec de petites unités, pas avec la plus forte
+#  soldat : un Sand Soldier prend un équipement libre au lieu de voler celui d'un autre ; legende : ne pas jouer Azir si cela empêche équipement + légende ;
+#  hall : utiliser la légende avant de prendre Hall of Legends, qui la redresse
 #  finir : garder Azir pour les derniers points ; arise : jouer Arise! à partir de 3 équipements, mieux 4 ; tour1 : envie du premier équipement du tour ; casse : prix d'un équipement visé
 #  herald : envie de poser Rift Herald ; embuscade : cacher Temporal Breach sous une unité à effet d'arrivée ; warp : garder Time Warp
 #  patience : ne pas jouer Stupefy ou Discipline juste pour piocher ; double : préparer la double conquête, Cull the Weak sur l'unité
 #  qui a conquis ; faible : prendre un champ vide avec la plus petite unité ; arme : garder Spinning Axe et Long Sword pour les combats
 #  tardif : garder Draven, Showboat pour la fin
 #  baron : 1 = plan Baron Nashor (le défausser puis le rejouer) ; attend : gêne à dépenser The Harrowing ou Soulgorger sans Baron
-SANS = dict(reserve=0, tuer=0, renvoi=0, assaut=0, prise=0, prudent=0, arise=0, tient=0, abri=-9, res=0, pose=0, renf=-9, heron=0, piege=0, baron=0, attend=0, garde=0, marche=0,
+SANS = dict(soldat=0, legende=0, hall=0, reserve=0, tuer=0, renvoi=0, assaut=0, prise=0, prudent=0, arise=0, tient=0, abri=-9, res=0, pose=0, renf=-9, heron=0, piege=0, baron=0, attend=0, garde=0, marche=0,
             finir=0, tour1=0, casse=0, herald=0, embuscade=0, warp=0, patience=0, double=0, faible=0, arme=0, tardif=0,
             e_finir=0, e_equip=0, e_herald=0, e_embuscade=0, e_double=0, e_tenue=0, e_unites=0, e_heron=0, e_piege=0, e_pret=0, e_baron=0, e_jetons=0)
 PLAN = {k: {**SANS, **v} for k, v in json.load(open(os.path.join(os.path.dirname(__file__), '..', 'data', 'plans.json'))).items()}
@@ -104,6 +106,19 @@ def power(g, o, r):
     if o.role:
         return m
     return m + (o.d.assault + o.ta if r == 1 else g.shield(o))
+
+
+def dispo(g, p):
+    return g.pen[p] + sum(g.rdy[p])
+
+
+def soldat(g, p):
+    """Énergie qu'il faut ce tour pour créer un Sand Soldier avec la légende d'Azir ; -1 si c'est impossible."""
+    if g.lex[p]:
+        return -1
+    if g.eqp[p]:
+        return 1
+    return 1 + min((g.cdef[i].E for i in g.hand[p] if g.cdef[i].equipment), default=-2)
 
 
 def danger(g, p):
@@ -324,6 +339,63 @@ def outcome(a, b, ha, hb, atk):
     if ik and dk:
         return -.5 if atk else .5
     return -2 if atk else 3
+
+
+def bilan(M, F, atk):
+    """Résultat d'un combat : (note, unités adverses tuées, unités perdues). M, F : (force, PV) de mes unités, des siennes."""
+    a = sum(x[0] for x in M); b = sum(x[0] for x in F); ha = sum(x[1] for x in M); hb = sum(x[1] for x in F); r = []
+    for n, L in ((a, F), (b, M)):
+        k = 0
+        for h in sorted(x[1] for x in L):
+            if h > n:
+                break
+            n -= h; k += 1
+        r.append(k)
+    return outcome(a, b, ha, hb, atk), r[0], r[1]
+
+
+def decisif(g, p, d):
+    """Ce sort de force (Discipline, Stupefy, Cleave...) change-t-il quelque chose : combat, unité tuée ou unité sauvée ?
+    On compte aussi les autres sorts de force de ma main, payables avec lui."""
+    fam, k = FX[d.name]
+    for c in g.chain:                              # sauver mon unité d'un sort de dégâts
+        f, n = FX.get(c.d.name, ('', 0))
+        if fam == 'pump' and c.ctl != p and c.kind == 'card' and f == 'dmg':
+            for t in c.tg:
+                for u in t:
+                    o = g.objs.get(u)
+                    if o is not None and o.ctl == p and g.mt(o) - o.dmg <= n < g.mt(o) - o.dmg + k:
+                        return True
+        if fam == 'pump' and c.ctl != p and c.d.name == 'Gust':    # Gust ne renvoie que 3 de Might ou moins
+            if any(u in g.objs and g.objs[u].ctl == p and g.mt(g.objs[u]) <= 3 < g.mt(g.objs[u]) + k for t in c.tg for u in t):
+                return True
+    if fam == 'weak' and any(o.ctl != p and g.mt(o) - o.dmg <= k and not (o.unt or o.d.nochoose) for o in g.units(ctl=1 - p) if o.dmg):
+        return True                                # achever une unité blessée
+    if fam == 'weak':                              # avec un sort de dégâts de ma main, tuer une unité qui lui aurait survécu
+        for i in g.hand[p]:
+            c = g.cdef[i]; f, n = FX.get(c.name, ('', 0))
+            if f == 'dmg' and c.E + d.E <= dispo(g, p) and any(n < g.mt(o) - o.dmg <= n + k for o in g.units(ctl=1 - p)):
+                return True
+    if g.sd is None or not g.sd.combat:
+        return False
+    l = g.sd.loc; atk = g.sd.atk == p; e = dispo(g, p) - d.E; plus = [k]
+    for i in g.hand[p]:                            # deux sorts ensemble peuvent suffire
+        c = g.cdef[i]; f = FX.get(c.name, ('', 0))
+        if c is not d and c.typ == 'S' and f[0] == fam and c.E <= e:
+            e -= c.E; plus.append(plus[-1] + f[1])
+
+    def u(o, z=0):
+        m = max(0, g.mt(o) + z); return (0 if o.stun else m, max(1, m - o.dmg) if fam == 'pump' or not z or z < 0 else max(1, m - z - o.dmg))
+    A = g.units(l, p); B = g.units(l, 1 - p); now = bilan([u(o) for o in A], [u(o) for o in B], atk)
+    for z in plus:
+        for x in B if fam == 'weak' else A:
+            if fam == 'weak':
+                r = bilan([u(o) for o in A], [u(o, -z if o is x else 0) for o in B], atk)
+            else:
+                r = bilan([u(o, z if o is x else 0) for o in A], [u(o) for o in B], atk)
+            if r[0] > now[0] or r[1] > now[1] or r[2] < now[2]:
+                return True
+    return False
 
 
 def condamne(g, p):
@@ -548,7 +620,7 @@ def play_score(g, p, a, w=NAIF):
         return BAD
     if fam == 'sac':
         return BAD
-    if w.pioche and d.name in ('Discipline', 'Stupefy') and frm != 'fd' and g.units() and (
+    if w.pioche and not g.plan and d.name in ('Discipline', 'Stupefy') and frm != 'fd' and g.units() and (
             g.pen[p] + sum(g.rdy[p]) >= w.pioche + d.E):
         return .3                         # rien de mieux à faire : le jouer pour piocher
     return BAD        # tours de combat, contres : gardés pour les affrontements
@@ -636,6 +708,8 @@ class Simple:
             s += -t['arise'] if k < 3 and not fin else t['arise'] * (.5 if k == 3 else 1) if k >= 3 else 0
         if t['finir'] and n == 'Azir, Sovereign':
             s += .5 * t['finir'] if fin else -t['finir']
+        if t['legende'] and n == 'Azir, Sovereign' and not fin and 0 <= soldat(g, p) <= dispo(g, p) < d.E + soldat(g, p):
+            s -= t['legende']                   # d'abord un équipement et un Sand Soldier
         if t['tour1'] and d.equipment and not g.eqp[p]:
             s += t['tour1']
         if n == 'Rift Herald':
@@ -690,6 +764,8 @@ class Simple:
             x = attack(g, p, a[1], self.w)[0]
             if self.pl and x > BAD:
                 x += self.pl['assaut' if g.has(a[1], 1 - p) else 'prise']
+                if self.pl['hall'] and g.bf[a[1]].d.name == 'Hall of Legends' and 0 <= soldat(g, p) <= dispo(g, p):
+                    x -= self.pl['hall']
                 if self.pl['tuer'] and any(o.d.name == 'Rift Herald' for o in g.units(a[1], 1 - p)):
                     x += self.pl['tuer']
             return x
@@ -850,6 +926,8 @@ class Simple:
                 elif o.d.typ == 'U':
                     m = g.objs[it.src].d.mb if n in ('equip', 'quick') and it.src in g.objs else 2
                     sc.append(boost(g, p, o, max(1, m)) * (1 if o.ctl == p else -1))
+                elif n == 'weapon' and self.pl and self.pl['soldat']:
+                    sc.append(o.d.mb + 1.2 * (o.d.name == 'Eye of the Herald') - 3 * (o.att is not None and o.att != 0) + .1)
                 else:
                     sc.append(o.d.mb if o.ctl == p else -1)
             else:
@@ -1004,6 +1082,8 @@ class Simple:
     def c_may(self, g, p, opts, it):
         k = it.key
         if k in ('hall',):
+            if self.pl and self.pl['hall']:                     # payer 1 seulement si la légende peut resservir
+                return int(bool(g.lex[p] and dispo(g, p) >= 2 and (g.eqp[p] or any(g.cdef[i].equipment for i in g.hand[p]))))
             return 1 if g.lex[p] else 0
         if k == 'guidebot':
             o = g.objs.get(it.src); return int(o is not None and it.x > (o.d.M if o.base < 0 else o.base))

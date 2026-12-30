@@ -173,6 +173,16 @@ Azir, précision du joueur : jouer Arise! dès 3 équipements, idéalement 4 ; g
 Mesure : la règle sur Arise! ne change rien (0,1 ± 1,2). Garder Azir pour la fin coûtait 2,1 points environ dans le même essai
 (25,6 % contre 27,8 %, 300 graines) : cette partie de la consigne n'est donc pas activée (réglage `finir`).
 
+Azir, début de partie (consigne du joueur) : chaque tour, d'abord un équipement et un Sand Soldier avec la légende. Avec Hall of Legends :
+équipement, soldat, conquête, 1 énergie pour redresser la légende, deuxième soldat. Garder Azir, Sovereign pour plus tard.
+- Défaut corrigé : un nouveau soldat volait l'équipement d'un autre au lieu de prendre le libre, et Eye of the Herald comptait pour zéro
+  (réglage `soldat`). Gain d'Azir : +3,8 ± 1,5 contre Draven, +1,8 à +2,9 contre les six autres (joueur rapide).
+- Garder Azir pour la fin (`finir`) : environ +3 points contre Kai'Sa (activé), rien de net ou un peu moins bien ailleurs.
+
+## Sorts de force (consigne du joueur, tous les decks)
+Discipline, Stupefy, Cleave... ne se jouent que s'ils changent quelque chose : combat, unité tuée ou unité sauvée. Jamais juste pour piocher,
+jamais sur l'unité adverse. Option `util=2` du joueur avancé (Fiora garde l'ancienne règle, car elle renforce ses unités hors combat).
+
 ## Carte cachée d'un deck violet (consigne du joueur, tous les decks)
 - Contre Kennen, Vex et les autres decks violets : attaquer avec de petites unités et proposer des échanges, pour ne pas tout perdre
   sur Bedeviling Stranger ou Switcheroo.

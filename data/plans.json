@@ -31,7 +31,9 @@
   "e_finir": 0.25,
   "e_equip": 0.12,
   "arise": 3,
-  "prudent": 2.5
+  "prudent": 2.5,
+  "soldat": 1,
+  "hall": 3
  },
  "Fiora": {
   "herald": 3,
@@ -71,5 +73,8 @@
   "renf": 1,
   "prudent": 2.5,
   "reserve": 4
+ },
+ "Azir/Kai'Sa": {
+  "finir": 2
  }
 }

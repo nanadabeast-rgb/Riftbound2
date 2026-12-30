@@ -1,9 +1,11 @@
 """Phase 2 : les joueurs. Rien de caché n'influence un choix ; situations à savoir jouer ; reprise."""
 import json, os, tempfile
 from tests.lab import *
+from types import SimpleNamespace as N3
 from riftbound import store
 from riftbound.agents import make
 from riftbound.search import Search
+from riftbound.policy import Simple
 from riftbound.value import value, feats, NAMES, W
 
 
@@ -252,6 +254,36 @@ def test_prudence_carte_cachee():
     g.leg[1] = policy.CARDS['Heart of the Tempest']; x = policy.attack(g, 0, 2)[0]; L.hide('Bedeviling Stranger', 2, 1)
     old = policy.PLAN['Draven']; policy.PLAN['Draven'] = {**old, 'prudent': 0}; y = policy.attack(g, 0, 2)[0]
     policy.PLAN['Draven'] = old; assert policy.attack(g, 0, 2)[0] < y, (x, y)
+
+
+def test_sort_de_force_inutile():
+    """Discipline ne sert que si elle change le combat, et jamais sur l'unité adverse."""
+    from types import SimpleNamespace as N
+    from riftbound.policy import decisif
+    L, g, s = plan('Azir'); m = L.put('Sand Soldier', 0, 2); f = L.put('Mega-Mech', 1, 2); L.hand('Discipline'); d = CARDS['Discipline']
+    g.rdy[0] = [3] * 6; r = Search(1, util=2); a = next(a for a in g.acts(0) if a[0] == 'play')
+    assert r.vain(g, 0, 'main', a)                                    # hors combat : garder la carte
+    g.sd = N(loc=2, atk=1, combat=True); assert not decisif(g, 0, d)  # perdu avec ou sans elle : 4 contre 8
+    f.dmg = 5; assert decisif(g, 0, d)                                # il reste 3 PV : 2 + 2 suffit
+    c = N(d=CARDS['Gust'], ctl=1, kind='card', tg=[[m.uid]]); g.chain.append(c); f.dmg = 0
+    assert decisif(g, 0, d); g.chain.pop(); f.dmg = 5                 # 2 + 2 : hors de portée de Gust
+    m.stun = 1; f.stun = 1; assert not decisif(g, 0, d)               # étourdies : personne ne meurt de toute façon
+    g.sd = None
+
+
+def test_soldat_garde_les_equipements():
+    """Un nouveau Sand Soldier prend un équipement libre ; il ne vole pas celui d'un autre soldat."""
+    L, g, s = plan('Azir'); m = L.put('Sand Soldier', 0, 2); e = L.put('Doran\'s Shield'); h = L.put('Eye of the Herald'); g.attach(e, m)
+    pol = Simple(1); pol.plan = 2; pol(g, 0, 'main', [('end',)], None)
+    it = N3(kind='abil', key='weapon', tg=[[]], src=0, d=m.d, ctl=0); g.tslots = lambda i: [N3(k='g')]
+    assert pol.c_target(g, 0, [e.uid, h.uid, None], it) == 1 and pol.c_target(g, 0, [e.uid, None], it) == 1
+
+
+def test_hall_of_legends():
+    """Azir utilise sa légende avant de conquérir Hall of Legends, et paie 1 seulement si elle peut resservir."""
+    L, g, s = plan('Azir'); L.hand('Eye of the Herald'); pol = Simple(1); pol.plan = 2; pol(g, 0, 'main', [('end',)], None)
+    it = N3(key='hall'); g.lex[0] = 1; g.eqp[0] = 1; g.rdy[0] = [0, 2, 0, 0, 0, 0]; assert pol.c_may(g, 0, [0, 1], it) == 1
+    g.rdy[0] = [0, 1, 0, 0, 0, 0]; assert pol.c_may(g, 0, [0, 1], it) == 0
 
 
 def test_tour_gagnant():

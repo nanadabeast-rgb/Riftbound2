@@ -9,7 +9,7 @@
 Toutes les options sont comparées dans les mêmes mondes. Les moins bonnes sont éliminées en route."""
 import math
 from .engine import Illegal
-from .policy import Simple, FX, BAD, val, PLAN, RANIME, juge
+from .policy import Simple, FX, BAD, val, PLAN, RANIME, juge, decisif
 from . import value as V
 
 # décisions laissées au joueur simple : sans enjeu ou presque
@@ -121,7 +121,7 @@ class Search:
         self.pol = Simple(seed); self.soi = self.pol.soi = int(soi); self.plan = int(plan); self.pol.plan = min(self.plan, 2)  # 3 : le plan compte aussi dans l'évaluation
         self.cible = int(cible)   # entre deux unités adverses qui mourraient, ne pas gaspiller le sort sur la petite
         self.W = V.load(wf) if wf else V.W       # wf=0 : poids écrits à la main
-        self.util = int(util)     # 1 : pas de sort de force dans un affrontement sans adversaire ; 2 : ni pendant sa phase principale
+        self.util = int(util)     # 1 : pas de sort de force dans un affrontement sans adversaire ; 2 : seulement s'il change le résultat (combat, unité tuée ou sauvée), jamais sur l'adversaire
         self.plus = int(plus)     # séries en plus quand les deux meilleurs coups sont presque à égalité
         self.opp = opp            # opp=0 : seul mon plan est étudié, l'adversaire suit les règles simples
         self.deep = int(deep); self.c = c; self.wide = wide      # deep : nombre de coups prévus après celui étudié
@@ -191,6 +191,10 @@ class Search:
             k = [i for i, o in enumerate(opts) if g.cdef[o].name not in RANIME]      # ne jamais jeter ce qui ramène le Baron
             if g.names and k and len(k) < len(opts):
                 return self.trie(g, p, kind, opts, it, k)
+        if self.util > 1 and kind == 'target' and it.kind == 'card' and FX.get(it.d.name, ('',))[0] in ('pump', 'atk'):
+            k = [i for i, u in enumerate(opts) if u is None or u not in g.objs or g.objs[u].ctl == p]    # jamais sur une unité adverse
+            if k and len(k) < len(opts):
+                return self.trie(g, p, kind, opts, it, k)
         if self.cible and kind == 'target' and it.kind == 'card' and it.d.typ == 'S':
             k = self.proies(g, p, opts, it)
             if len(k) < len(opts):
@@ -213,10 +217,13 @@ class Search:
         if self.plan > 1 and kind == 'focus' and o[0] == 'play' and o[2] == 'fd' and g.cdef[o[1]].name == 'Bedeviling Stranger':
             l = next((l for l in g.bfl() if g.bf[l].fd and g.bf[l].fd[0] == o[1]), -1)     # dévoilé loin du combat, sans effet
             return l >= 0 and g.sd is not None and g.sd.loc != l and not g.has(l, 1 - p)
-        if o[0] != 'play' or FX.get(g.cdef[o[1]].name, ('',))[0] not in ('pump', 'atk'):
+        fam = FX.get(g.cdef[o[1]].name, ('',))[0] if o[0] == 'play' else ''
+        if self.util > 1 and fam and (fam in ('pump', 'atk') or g.cdef[o[1]].name in ('Stupefy', 'Smoke Screen')) and g.leg[p].name != 'Grand Duelist':
+            return not decisif(g, p, g.cdef[o[1]])      # Fiora aime renforcer ses unités hors combat : règle plus souple
+        if fam not in ('pump', 'atk'):
             return False
         if kind == 'main':
-            return self.util > 1
+            return False
         if any(c.ctl != p for c in g.chain):
             return False
         return g.sd is None or not g.has(g.sd.loc, 1 - p)
