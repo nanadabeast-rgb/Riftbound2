@@ -307,6 +307,14 @@ def test_bouger_avant_de_poser():
     assert r.vain(g, 0, 'react', ('play', i, 'fd')); L.put('Mega-Mech', 1, 2); assert not r.vain(g, 0, 'react', ('play', i, 'fd'))
 
 
+def test_proteger_le_champ_avec_stranger():
+    """Fin du tour, 2 unités sur un champ, Stranger en main : elle se cache là, sauf si c'est nettement moins bon ou s'il n'y a qu'une unité."""
+    L, g, s = plan('Vex'); L.put('Tideturner', 0, 3); u = L.put('Vex, Apathetic', 0, 3); r = Search(1, util=2); i = L.new('Bedeviling Stranger', 0)
+    o = [('hide', i, 3), ('end',)]; r.info = (9, {0: .50, 1: .54}, 0); assert r.proteger(g, 0, o, 1) == 0
+    r.info = (9, {0: .30, 1: .54}, 0); assert r.proteger(g, 0, o, 1) == 1
+    r.info = (9, {0: .50, 1: .54}, 0); g.kill([u]); assert r.proteger(g, 0, o, 1) == 1
+
+
 def test_lecons_showboat():
     """Showboat attend la fin de partie quand un autre coup vaut presque autant ; une carte cachée reste cachée."""
     L, g, s = plan('Draven'); g.pts = [2, 2]; r = Search(1, util=3); i = L.new('Draven, Showboat', 0); j = L.new('Vex, Apathetic', 0); e = L.new('Evelynn, Entrancing', 0)

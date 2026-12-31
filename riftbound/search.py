@@ -113,7 +113,8 @@ class Fin:
 class Search:
     keep = True
 
-    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1, plan=2, fin=0, loin=0):
+    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1, plan=2, fin=0, loin=0, abri=.1):
+        self.abri = abri         # avant de finir le tour, cacher Stranger pour protéger un champ si cela coûte moins que cette valeur (0 : règle coupée)
         self.loin = int(loin)     # avant de jouer, comparer les coups jusqu'à la fin de la partie : nombre de mondes par coup
         self.fin = int(fin)       # à 6 points ou plus, nombre de suites essayées pour gagner pendant ce tour
         self.seed = seed * 7919 + 17
@@ -268,6 +269,8 @@ class Search:
             m = [i for i in S if opts[i][0] == 'move' and opts[i][1] >= 2 and S[i] >= S[r] - .03]
             if m:
                 r = max(m, key=lambda i: S[i])
+        if self.util > 1 and kind == 'main' and self.info and opts[r][0] == 'end' and self.abri:
+            r = self.proteger(g, p, opts, r)
         if self.util > 2 and self.info and kind in ('main', 'focus', 'react'):
             r = self.lecons(g, p, kind, opts, r)
         if r != base and self.info and kind in ('main', 'focus', 'react'):
@@ -276,6 +279,13 @@ class Search:
             if d >= 2:
                 self.err.append([g.turn, kind, nom(g, p, opts[base]), nom(g, p, opts[r]), d])
         return r
+
+    def proteger(self, g, p, opts, r):
+        """Avant de finir le tour : Bedeviling Stranger cachée là où j'ai 2 unités. Avec elle et l'attaquant cela fait 4, l'attaquant repart en main."""
+        S = self.info[1]
+        k = [i for i, o in enumerate(opts) if o[0] == 'hide' and i in S and g.cdef[o[1]].name == 'Bedeviling Stranger'
+             and len(g.units(o[2], p)) >= 2 and S[i] >= S[r] - self.abri]
+        return max(k, key=lambda i: S[i]) if k else r
 
     def lecons(self, g, p, kind, opts, r):
         """Leçons des 100 parties de Draven : à valeur presque égale, garder Showboat pour la fin et laisser les cartes cachées en place."""

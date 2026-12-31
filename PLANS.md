@@ -183,6 +183,9 @@ Azir, début de partie (consigne du joueur) : chaque tour, d'abord un équipemen
 - Défausse (Traveling Merchant) : garder The Empyrean tant que ni Soulgorger ni The Harrowing n'est en main, et garder une grosse unité
   jouable au prochain tour (Mega-Mech avec 7 énergies).
 - Cacher Bedeviling Stranger seulement avec 2 unités sur place ; ne cacher aucune carte si la rune recyclée empêche la grosse unité du tour suivant.
+- Avant de finir le tour, cacher Bedeviling Stranger sur le champ où j'ai déjà 2 unités, surtout pour protéger Vex, Apathetic. Réglage `abri=.1`
+  du joueur avancé. Partie 100, tour 3 (60 suites) : Draven attaque 27 % → 0 %, Vex tient au tour 5 73 % → 100 %, victoires 65 % → 67 % (± 16).
+  Parties entières de Vex (70 paires) : 26 → 31 victoires, +7 ± 8, 12 parties changées ; encourageant, pas prouvé.
 - Ne pas dévoiler Stranger quand personne n'attaque son champ : elle sert encore de bluff.
 - Bouger avant de poser des unités quand on a un sort de combat en main : l'énergie reste libre.
 Mesures (joueur rapide, 11 200 parties par règle) : règle sur les cartes cachées +0,6 ± 0,4, Draven +2,8 ± 1,6 ; défausse 0,0 ± 0,1.
