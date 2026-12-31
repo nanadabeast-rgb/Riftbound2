@@ -42,6 +42,9 @@ def make(name, seed):
     k, _, o = name.partition(':')
     if k == 'mc':
         from .search import Search
-        return Search(seed, **{a: b if a == 'wf' else float(b) for a, b in
+        return Search(seed, **{a: b if a in ('wf', 'im') else float(b) for a, b in
                                (x.split('=') for x in o.split(',') if x)})
+    if k == 'imite':                 # joueur simple corrigé par les poids du fichier donné
+        from . import imite
+        x = SimplePlayer(seed); x.s.im = imite.load(o or imite.PATH); return x
     return KINDS[k](seed)

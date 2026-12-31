@@ -7,7 +7,7 @@ from riftbound.cards import D
 from riftbound.agents import make
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODS = ('cards', 'engine', 'effects', 'policy', 'value', 'search')
+MODS = ('cards', 'engine', 'effects', 'imite', 'policy', 'value', 'search')
 
 ARG = {k: 'int ' for k in ('p', 'l', 'loc', 'E', 'pc', 'mask', 'pa', 'spell', 'noshield', 'combat', 'k', 'mode', 'hloc', 'id', 'ctl')}
 ARG.update(o='Obj ', it='Item ')

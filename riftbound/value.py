@@ -72,6 +72,7 @@ W0 = dict(pts=.45, pts_adv=-.45, p6=.2, p7=.5, a6=-.2, a7=-.8, champs=.25, champ
           main_adv=-.14, runes=.12, runes_adv=-.12, cachee=.15, cachee_adv=-.15, champion=.1, champion_adv=-.1,
           materiel=.1, materiel_adv=-.1, un=.2)
 PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'poids.json')
+ARBRES = os.path.join(os.path.dirname(__file__), '..', 'data', 'arbres.json')      # wf=1 : modèle appris sur les parties du joueur avancé
 
 
 def cards(g, p):
@@ -87,6 +88,18 @@ def cards(g, p):
     if g.champ[p] < 0:
         c['champion sorti'] = 1
     for l in g.bfl():
+        f = g.bf[l].fd
+        if f:                      # quelle carte j'ai cachée, et si j'ai 2 unités à cet endroit (Bedeviling Stranger)
+            n = 0
+            for o in g.objs.values():
+                if o.loc == l and o.d.typ == 'U' and o.ctl == f[1]:
+                    n += 1
+            if f[1] == p:
+                k = 'f:' + cd[f[0]].name; c[k] = c.get(k, 0) + 1
+                if n > 1:
+                    c['2' + k] = 1; c['f2'] = 1
+            elif n > 1:
+                c['g2'] = 1
         c['l:' + g.bf[l].d.name] = 1 if g.bf[l].ctl == p else -1 if g.bf[l].ctl >= 0 else 0
     c['contre:' + g.leg[1 - p].name] = 1
     return c
@@ -98,9 +111,43 @@ class Poids:
         n = set(NAMES); self.g = [d.get(k, 0.0) for k in NAMES]; self.c = {k: v for k, v in d.items() if k not in n and v}
 
 
+class Arbres:
+    """Modèle à arbres de décision, commun à tous les decks (tools/arbres.py). Chaque noeud : mesure testée, seuil, suite."""
+    c = None
+
+    def __init__(self, d):
+        self.ix = {k: i for i, k in enumerate(d['noms'])}; self.n = len(d['noms'])
+        self.f = d['f']; self.t = d['t']; self.l = d['g']; self.r = d['d']; self.v = d['v']; self.s = d['racines']
+
+    def somme(self, g, p):
+        x = feats(g, p); x += [0] * (self.n - len(x)); ix = self.ix
+        for k, n in cards(g, p).items():
+            i = ix.get(k)
+            if i is not None:
+                x[i] = n
+        i = ix.get('moi:' + g.names[p]) if g.names else None
+        if i is not None:
+            x[i] = 1
+        return descendre(x, self.f, self.t, self.l, self.r, self.v, self.s)
+
+
+def descendre(x, f, t, l, r, v, s):
+    z = 0.0
+    for i in s:
+        j = f[i]
+        while j >= 0:
+            i = l[i] if x[j] <= t[i] else r[i]
+            j = f[i]
+        z += v[i]
+    return z
+
+
 def load(path=PATH):
     if path != '0' and os.path.exists(path):
-        return {k: Poids(v) for k, v in json.load(open(path)).items()}
+        d = json.load(open(path))
+        if 'arbres' in d:
+            return {'tous': Arbres(d['arbres'])}
+        return {k: Poids(v) for k, v in d.items()}
     return {'tous': Poids(W0)}
 
 
@@ -111,6 +158,9 @@ def value(g, p, w=None):
     if g.over:
         return 1.0 if g.winner == p else 0.0 if g.winner == 1 - p else .5
     w = w or W['tous']
+    if type(w) is Arbres:
+        s = w.somme(g, p)
+        return .02 + .96 / (1 + math.exp(-s)) if -30 < s < 30 else (.98 if s > 0 else .02)
     s = 0.0
     for x, y in zip(feats(g, p), w.g):
         s += x * y

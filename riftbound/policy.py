@@ -1,6 +1,7 @@
 """Joueur simple : règles fixes, rapides. Sert aussi à dérouler les simulations du joueur avancé.
 N'utilise que des informations visibles par p (jamais la main adverse ni les pioches)."""
 import json, os
+from . import imite
 from .cards import CARDS, HIDDEN
 
 # Seuils du joueur simple. Essayés un par un et au hasard (LECONS.md) : les changer ne rapporte rien de mesurable.
@@ -819,6 +820,7 @@ class Simple:
             return self.w.cache + self.w.c.get('h:' + d.name, 0) + (self.w.caches if d.typ == 'S' else 0) if sum(g.rdy[p]) + sum(g.exh[p]) > 2 else -1
         return 0
 
+    im = None             # poids appris sur les parties du joueur avancé (imite.py)
     soi = 1               # 0 : ancien joueur, qui ne tuait pas sa propre unité condamnée au combat
     sc = None
     halt = -1             # simulations : tour pendant lequel on s'arrête après le coup étudié
@@ -834,7 +836,7 @@ class Simple:
                 for i, a in enumerate(opts):
                     if a[0] == 'play' and sc[i] >= h and g.cdef[a[1]].typ == 'U' and not self.aide(g, p, a):
                         sc[i] = h - .01
-        return self.best(sc)
+        return self.best(imite.corrige(g, p, 'main', opts, sc, self.im) if self.im else sc)
 
     def aide(self, g, p, a):
         """Cette unité doit-elle être posée avant de bouger ? Non si elle prend l'énergie d'un sort de combat de ma main."""
@@ -884,7 +886,7 @@ class Simple:
             else:
                 x, y, hx, hy = combat(g, p)
                 sc.append(outcome(x + 2, y, hx + 2, hy, 1) - outcome(x, y, hx, hy, 1) if g.sd.atk == p and hx else BAD)
-        return self.best(sc)
+        return self.best(imite.corrige(g, p, 'focus', opts, sc, self.im) if self.im else sc)
 
     def c_react(self, g, p, opts, it):
         c = g.chain[-1]; n = len(opts) - 1
@@ -920,7 +922,7 @@ class Simple:
                 sc.append(2.5)
             else:
                 sc.append(BAD)
-        return self.best(sc)
+        return self.best(imite.corrige(g, p, 'react', opts, sc, self.im) if self.im else sc)
 
     # -- choix secondaires
     def c_target(self, g, p, opts, it):

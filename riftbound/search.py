@@ -10,7 +10,7 @@ Toutes les options sont comparées dans les mêmes mondes. Les moins bonnes sont
 import math
 from .engine import Illegal
 from .policy import Simple, FX, BAD, val, PLAN, RANIME, juge, decisif, danger, cache_vaine, garder_cle
-from . import value as V
+from . import value as V, imite
 
 # décisions laissées au joueur simple : sans enjeu ou presque
 SKIP = {'trigorder', 'showdown', 'spendbuff', 'mode'}
@@ -113,16 +113,18 @@ class Fin:
 class Search:
     keep = True
 
-    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1, plan=2, fin=0, loin=0, abri=.1):
+    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1, plan=2, fin=0, loin=0, abri=.1, im=None, imb=1):
+        self.im = imite.load(imite.PATH if im == '1' else im) if im else None      # suites imaginées jouées avec ce qui a été appris des parties fortes
+        self.pol_im = imb
         self.abri = abri         # avant de finir le tour, cacher Stranger pour protéger un champ si cela coûte moins que cette valeur (0 : règle coupée)
         self.loin = int(loin)     # avant de jouer, comparer les coups jusqu'à la fin de la partie : nombre de mondes par coup
         self.fin = int(fin)       # à 6 points ou plus, nombre de suites essayées pour gagner pendant ce tour
         self.seed = seed * 7919 + 17
         self.n = int(n); self.h = int(h); self.eps = eps; self.tie = tie; self.m = int(m)
         self.cap = int(cap); self.rep = int(rep); self.prior = prior
-        self.pol = Simple(seed); self.soi = self.pol.soi = int(soi); self.plan = int(plan); self.pol.plan = min(self.plan, 2)  # 3 : le plan compte aussi dans l'évaluation
+        self.pol = Simple(seed); self.soi = self.pol.soi = int(soi); self.plan = int(plan); self.pol.plan = min(self.plan, 2); self.pol.im = self.im if imb else None  # 3 : le plan compte aussi dans l'évaluation
         self.cible = int(cible)   # entre deux unités adverses qui mourraient, ne pas gaspiller le sort sur la petite
-        self.W = V.load(wf) if wf else V.W       # wf=0 : poids écrits à la main
+        self.W = V.load(V.ARBRES if wf == '1' else wf) if wf else V.W       # wf=0 : poids écrits à la main
         self.util = int(util)     # 1 : pas de sort de force dans un affrontement sans adversaire ; 2 : seulement s'il change le résultat (combat, unité tuée ou sauvée), jamais sur l'adversaire ; 3 : et les leçons des 100 parties (essai, non retenu : 52 victoires au lieu de 53)
         self.plus = int(plus)     # séries en plus quand les deux meilleurs coups sont presque à égalité
         self.opp = opp            # opp=0 : seul mon plan est étudié, l'adversaire suit les règles simples
@@ -163,7 +165,7 @@ class Search:
 
         def joue(i, sd):
             c = g.safe.clone(); c.determinize(p, sd, g.kn); c.choices = None; c.log = None; c.keep = False
-            x = Simple(sd, self.eps); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi; x.plan = y.plan = min(self.plan, 2)
+            x = Simple(sd, self.eps); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi; x.plan = y.plan = min(self.plan, 2); x.im = y.im = self.im
             c.agents = [x, y]; c.script = since + [(i, n)]; c.run()
             return int(c.winner == p)
 
@@ -213,7 +215,7 @@ class Search:
                 return None
             sd = self.seed + self.cnt * 1013 + k * 131071
             c = safe.clone(); c.determinize(p, sd, g.kn); c.choices = None; c.log = None; c.keep = False
-            x = Simple(sd, 0 if sur else 1.0); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi; x.plan = y.plan = min(self.plan, 2)
+            x = Simple(sd, 0 if sur else 1.0); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi; x.plan = y.plan = min(self.plan, 2); x.im = y.im = self.im
             if sur:
                 l = max(range(N), key=lambda i: root[i][0])
             elif k < N:
@@ -378,7 +380,7 @@ class Search:
                         v = []
                         for m in ((0, 1) if two and i < N - 1 else (0,)):
                             c = wd.clone()
-                            x = Simple(sd, self.eps); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi; x.plan = y.plan = min(self.plan, 2)
+                            x = Simple(sd, self.eps); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi; x.plan = y.plan = min(self.plan, 2); x.im = y.im = self.im
                             c.agents = [x, y]
                             if m:
                                 c.agents[p].halt = t0

@@ -315,6 +315,16 @@ def test_proteger_le_champ_avec_stranger():
     r.info = (9, {0: .50, 1: .54}, 0); g.kill([u]); assert r.proteger(g, 0, o, 1) == 1
 
 
+def test_joueur_appris():
+    """im=1,wf=1 : la partie se joue jusqu'au bout avec des coups légaux, et l'estimation change avec le score et la carte cachée."""
+    from riftbound import store, value as V
+    j = store.job('Vex', 'Draven', 5, 0); j['ag'] = ['mc:n=1,rep=1,plan=2,util=2,im=1,wf=1', 'simple']; r = store.play(j); assert max(r['pts']) >= 8 or r['w'] >= 0
+    L, g, s = plan('Vex'); w = V.load(V.ARBRES)['tous']; L.put('Tideturner', 0, 3); L.put('Vex, Apathetic', 0, 3)
+    a = V.value(g, 0, w); c = V.cards(g, 0); g.bf[3].fd = (L.new('Bedeviling Stranger', 0), 0, 0); d = V.cards(g, 0)
+    assert 'f2' not in c and d['f:Bedeviling Stranger'] == d['2f:Bedeviling Stranger'] == 1
+    g.pts = [7, 0]; assert V.value(g, 0, w) > a
+
+
 def test_lecons_showboat():
     """Showboat attend la fin de partie quand un autre coup vaut presque autant ; une carte cachée reste cachée."""
     L, g, s = plan('Draven'); g.pts = [2, 2]; r = Search(1, util=3); i = L.new('Draven, Showboat', 0); j = L.new('Vex, Apathetic', 0); e = L.new('Evelynn, Entrancing', 0)
