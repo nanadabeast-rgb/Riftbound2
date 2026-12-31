@@ -320,3 +320,58 @@ Rek'Sai prend le contrôle de Hunters' Circle.
 Rek'Sai conquiert : 7-8.
 *** Rek'Sai gagne (points) 7-8 ***
 ```
+
+## La fin corrigée (faute relevée par le joueur)
+
+Au tour 12, sur le deuxième Cull the Weak, Draven aurait dû dévoiler Bedeviling Stranger et la sacrifier à la place de Showboat.
+Sur 40 suites : passer perd 40 fois, dévoiler gagne 40 fois. Partie reprise à ce moment, gagnée par Draven 8-6 (ordre Draven-Rek'Sai) :
+
+```
+===== Tour 12 : Rek'Sai (7-5) =====
+Rek'Sai pioche [Falling Star].
+   Runes : 9. Main : Cull the Weak, Undertitan, Cull the Weak, Imperial Decree, Cull the Weak, Bilgewater Tracker, Falling Star
+   Plateau Rek'Sai : Ferrous Forerunner 6 [base]
+   Plateau Draven : Tideturner 2 [B, épuisée], Ferrous Forerunner 9 [A], Draven, Showboat 10 [A, épuisée]
+Rek'Sai joue Bilgewater Tracker → base de Rek'Sai [coût 3].
+Tideturner subit 1 dégâts (1/2).
+Ferrous Forerunner subit 1 dégâts (1/9).
+Rek'Sai déplace Ferrous Forerunner vers The Candlelit Sanctum.
+-- Affrontement à The Candlelit Sanctum.
+-- Combat à The Candlelit Sanctum : Rek'Sai attaque.
+Dégâts : attaque 6, défense 2.
+Tideturner subit 6 dégâts (7/2).
+Ferrous Forerunner subit 2 dégâts (2/6).
+Tideturner (Draven) meurt.
+Rek'Sai gagne le combat à The Candlelit Sanctum.
+Rek'Sai prend le contrôle de The Candlelit Sanctum.
+Rek'Sai conquiert : 7-6.
+Rek'Sai regarde 2 carte(s) ; recycle : rien.
+Rek'Sai joue Cull the Weak [coût 2+1P].
+Rek'Sai recycle Ordre.
+Cull the Weak se résout.
+Ferrous Forerunner (Rek'Sai) meurt.
+Ferrous Forerunner (Draven) meurt.
+Draven crée un jeton Mech (base de Draven).
+Draven crée un jeton Mech (base de Draven).
+Rek'Sai crée un jeton Mech (base de Rek'Sai).
+Rek'Sai crée un jeton Mech (base de Rek'Sai).
+Rek'Sai perd le contrôle de The Candlelit Sanctum.
+Rek'Sai joue Falling Star sur Mech (Draven, base de Draven), Mech (Draven, base de Draven) [coût 2+2P].
+Rek'Sai recycle Fureur, Fureur.
+Falling Star se résout.
+Mech subit 3 dégâts (3/3).
+Mech subit 3 dégâts (3/3).
+Mech (Draven) meurt.
+Mech (Draven) meurt.
+Rek'Sai joue Cull the Weak [coût 2+1P].
+Rek'Sai recycle Ordre.
+Draven joue Bedeviling Stranger (carte cachée) → Hunters' Circle [coût 0].
+Cull the Weak se résout.
+Mech (Rek'Sai) meurt.
+Bedeviling Stranger (Draven) meurt.
+
+===== Tour 13 : Draven (7-6) =====
+Spinning Axe (Draven) meurt.
+Draven tient Hunters' Circle : 8-6.
+*** Draven gagne (points) 8-6 ***
+```

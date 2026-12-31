@@ -186,6 +186,9 @@ Azir, début de partie (consigne du joueur) : chaque tour, d'abord un équipemen
 - Avant de finir le tour, cacher Bedeviling Stranger sur le champ où j'ai déjà 2 unités, surtout pour protéger Vex, Apathetic. Réglage `abri=.1`
   du joueur avancé. Partie 100, tour 3 (60 suites) : Draven attaque 27 % → 0 %, Vex tient au tour 5 73 % → 100 %, victoires 65 % → 67 % (± 16).
   Parties entières de Vex (70 paires) : 26 → 31 victoires, +7 ± 8, 12 parties changées ; encourageant, pas prouvé.
+- Toujours dévoiler la carte cachée, quelle qu'elle soit, quand je vais perdre son champ : sinon elle est perdue pour rien. Sur Cull the Weak,
+  dévoiler l'unité cachée et sacrifier la moins forte. Cette consigne passe avant toutes les autres (`perdu`, `derniere`, `offrande`, `sauver`).
+  Joueur avancé court, 200 parties : 27 cartes perdues pour rien → 10. Joueur rapide, 6 931 paires : 50,2 % ± 0,1.
 - Ne pas dévoiler Stranger quand personne n'attaque son champ : elle sert encore de bluff.
 - Bouger avant de poser des unités quand on a un sort de combat en main : l'énergie reste libre.
 Mesures (joueur rapide, 11 200 parties par règle) : règle sur les cartes cachées +0,6 ± 0,4, Draven +2,8 ± 1,6 ; défausse 0,0 ± 0,1.

@@ -9,7 +9,7 @@
 Toutes les options sont comparées dans les mêmes mondes. Les moins bonnes sont éliminées en route."""
 import math
 from .engine import Illegal
-from .policy import Simple, FX, BAD, val, PLAN, RANIME, juge, decisif, danger, cache_vaine, garder_cle
+from .policy import Simple, FX, BAD, val, PLAN, RANIME, juge, decisif, danger, cache_vaine, garder_cle, offrande, derniere, perdu
 from . import value as V, imite
 
 # décisions laissées au joueur simple : sans enjeu ou presque
@@ -76,6 +76,17 @@ class Suite:
         return r
 
 
+class Passe:
+    """Ne joue plus aucune carte : sert à voir ce qui arrive si tout le monde passe."""
+    fast = 1
+
+    def __init__(self, pol):
+        self.pol = pol
+
+    def __call__(self, g, p, kind, opts, it):
+        return len(opts) - 1 if kind in ('main', 'focus', 'react') else self.pol(g, p, kind, opts, it)
+
+
 class Fin:
     """Cherche une suite de coups qui gagne pendant ce tour. Essaie, monde après monde, des suites entières et retient
     celles qui marchent, y compris les cibles et les coûts en option. Le choix dépend seulement des coups déjà vus."""
@@ -137,6 +148,41 @@ class Search:
         self.info = None          # détail de la dernière réflexion, pour relire les parties
 
     def __call__(self, g, p, kind, opts, it):
+        r = self.choix(g, p, kind, opts, it)
+        if self.util > 1 and (kind == 'focus' or kind == 'react') and opts[r][0] == 'pass':
+            x = derniere(g, p, kind, opts)
+            return x if x >= 0 else self.sauver(g, p, kind, opts, r)
+        if self.util > 1 and kind == 'main' and opts[r][0] == 'move' and opts[r][1] < 2:
+            # je quitte mon champ avec ma seule unité au front : dévoiler d'abord la carte qui y est cachée
+            u = [o for o in g.units(ctl=p) if o.loc >= 2]
+            if len(u) == 1 and g.bf[u[0].loc].fd and g.bf[u[0].loc].fd[1] == p:
+                for i, o in enumerate(opts):
+                    if o[0] == 'play' and o[2] == 'fd' and o[1] == g.bf[u[0].loc].fd[0]:
+                        return i
+        return r
+
+    def sauver(self, g, p, kind, opts, r):
+        """Je m'apprête à passer : si, sans autre action, le champ de ma carte cachée est perdu, la dévoiler (elle serait défaussée pour rien)."""
+        F = [(i, l) for i, o in enumerate(opts) if o[0] == 'play' and o[2] == 'fd' for l in g.bfl() if g.bf[l].fd and g.bf[l].fd[0] == o[1]]
+        if not F or g.safe is None:
+            return r
+        self.cnt += 1; since = [(-1, 0) if q != p and k == 'mulligan' else (i, n) for i, n, q, k in g.since]
+        c = g.safe.clone(); c.determinize(p, self.seed + self.cnt * 997, g.kn); c.choices = None; c.log = None; c.keep = False
+        x = Passe(Simple(1)); y = Passe(Simple(2)); c.agents = [x, y]; c.script = since + [(r, len(opts))]; t = c.turn
+        try:
+            c.step()
+            while not c.over and c.turn == t and (c.chain or c.newtr or kind == 'focus' and c.sd):
+                c.step()
+        except Illegal as e:
+            if str(e) != 'replay':
+                raise
+            return r
+        for i, l in F:
+            if c.bf[l].ctl != p and not c.bf[l].fd:
+                return i
+        return r
+
+    def choix(self, g, p, kind, opts, it):
         if kind in SKIP or g.safe is None or (kind == 'source' and len(opts) == 2) or (self.mt and kind == 'mulligan'):
             return self.pol(g.view(p), p, kind, opts, it)
         if self.fin and g.tp == p and g.pts[p] >= 6 and len(opts) > 1:
@@ -307,6 +353,11 @@ class Search:
         """Sort de force joué depuis la main alors que rien ne menace : il servirait mieux plus tard."""
         if self.util > 1 and kind == 'main' and o[0] == 'hide':
             return cache_vaine(g, p, o[1], o[2])
+        if kind == 'react' and o[0] == 'play' and o[2] == 'fd' and offrande(g, p, o[1]) > 0:
+            return False
+        if kind in ('focus', 'react') and o[0] == 'play' and o[2] == 'fd' and any(
+                g.bf[l].fd and g.bf[l].fd[0] == o[1] and perdu(g, p, l, kind) for l in g.bfl()):
+            return False                                 # champ perdu : la carte cachée serait défaussée pour rien
         if self.util > 1 and kind in ('focus', 'react') and o[0] == 'play' and o[2] == 'fd' and g.cdef[o[1]].name == 'Bedeviling Stranger':
             l = next((l for l in g.bfl() if g.bf[l].fd and g.bf[l].fd[0] == o[1]), -1)     # rien à faire fuir ici : garder le bluff
             return l >= 0 and not g.has(l, 1 - p)

@@ -46,5 +46,5 @@ def make(name, seed):
                                (x.split('=') for x in o.split(',') if x)})
     if k == 'imite':                 # joueur simple corrigé par les poids du fichier donné
         from . import imite
-        x = SimplePlayer(seed); x.s.im = imite.load(o or imite.PATH); return x
+        x = SimplePlayer(seed); x.s.im = imite.load(imite.PATH if o in ('', 'der0') else o); x.s.der = int(o != 'der0'); return x
     return KINDS[k](seed)

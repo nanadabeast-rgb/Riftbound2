@@ -315,6 +315,31 @@ def test_proteger_le_champ_avec_stranger():
     r.info = (9, {0: .50, 1: .54}, 0); g.kill([u]); assert r.proteger(g, 0, o, 1) == 1
 
 
+def test_stranger_offerte_a_cull():
+    """Cull the Weak adverse, Showboat seule sur mon champ : Stranger cachée se dévoile et meurt à sa place. Sinon elle reste cachée."""
+    from types import SimpleNamespace as N
+    from riftbound.policy import SANS
+    L, g, s = plan('Draven'); g.pts = [7, 6]; L.put('Draven, Showboat', 0, 2); i = L.new('Bedeviling Stranger', 0); g.bf[2].fd = (i, 0, 0); r = Search(1, util=2)
+    o = [('play', i, 'fd'), ('pass',)]
+    x = s.s; x.pl = SANS; c_react = x.c_react
+    g.chain.append(N(d=CARDS['Cull the Weak'], ctl=1, kind='card', key='', tg=[]))
+    assert c_react(g, 0, o, None) == 0 and not r.vain(g, 0, 'react', o[0])
+    L.put('Recruit', 0, 1); assert c_react(g, 0, o, None) == 1 and r.vain(g, 0, 'react', o[0])       # le Recruit suffit
+    g.chain[-1] = N(d=CARDS['Gust'], ctl=1, kind='card', key='', tg=[]); assert r.vain(g, 0, 'react', o[0])
+
+
+def test_carte_cachee_devoilee_avant_de_perdre_le_champ():
+    """Dernière unité du champ visée par un sort, ou combat perdu : la carte cachée se dévoile. Champ sûr : elle reste cachée."""
+    from types import SimpleNamespace as N
+    from riftbound.policy import derniere
+    L, g, s = plan('Draven'); u = L.put('Noxus Hopeful', 0, 2); i = L.new('Evelynn, Entrancing', 0); g.bf[2].fd = (i, 0, 0); g.bf[2].ctl = 0
+    o = [('play', i, 'fd'), ('pass',)]; g.chain.append(N(d=CARDS['Gust'], ctl=1, kind='card', key='', tg=[[u.uid]]))
+    assert derniere(g, 0, 'react', o) == 0
+    v = L.put('Vex, Apathetic', 0, 2); assert derniere(g, 0, 'react', o) == -1
+    g.chain.clear(); e = L.put('Mega-Mech', 1, 2); g.sd = N(loc=2, atk=1, combat=1); assert derniere(g, 0, 'focus', o) == (0 if g.mt(e) >= g.mt(u) + g.mt(v) else -1)
+    e.stun = 1; assert derniere(g, 0, 'focus', o) == -1
+
+
 def test_joueur_appris():
     """im=1,wf=1 : la partie se joue jusqu'au bout avec des coups légaux, et l'estimation change avec le score et la carte cachée."""
     from riftbound import store, value as V

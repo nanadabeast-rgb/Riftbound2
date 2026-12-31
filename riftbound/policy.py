@@ -296,6 +296,62 @@ def cache_vaine(g, p, i, l):
     return any(g.cdef[j].E == n and g.cdef[j].typ == 'U' and n >= 5 for j in g.hand[p] if j != i)
 
 
+def perdu(g, p, l, kind):
+    """Vais-je perdre mon champ l si je ne fais rien ? Sort adverse en attente qui enlève mes dernières unités, ou combat où elles meurent toutes."""
+    if g.bf[l].ctl != p:
+        return False
+    die = set()
+    for c in g.chain:
+        if c.ctl == p or c.kind != 'card':
+            continue
+        fam, k = FX.get(c.d.name, ('', 0))
+        if fam == 'cull':
+            us = [u for u in g.units(ctl=p) if u.uid not in die]
+            if us:
+                die.add(min(us, key=lambda u: val(g, u) - (2 if u.d.tr.get('die') else 0)).uid)
+        elif fam in ('kill', 'bounce', 'grip', 'shove', 'dmg'):
+            for z in c.tg:
+                for u in z:
+                    if u in g.objs and g.objs[u].ctl == p and (fam != 'dmg' or g.mt(g.objs[u]) - g.objs[u].dmg <= k):
+                        die.add(u)
+    a = b = h = n = 0
+    for u in g.units(l):
+        m = max(0, g.mt(u))
+        if u.ctl != p:
+            b += 0 if u.stun else m
+        elif u.uid not in die:
+            n += 1; h += max(1, m - u.dmg)
+    if not n:
+        return True
+    if kind == 'react' and not die:          # le combat n'est pas fini : j'aurai encore la parole
+        return False
+    return g.sd is not None and g.sd.loc == l and g.has(l, 1 - p) and b >= h
+
+
+def derniere(g, p, kind, opts):
+    """Je m'apprête à passer : carte cachée sur un champ que je vais perdre. Elle serait défaussée pour rien, autant la dévoiler. -1 : aucune."""
+    if kind in ('focus', 'react'):
+        for i, o in enumerate(opts):
+            if o[0] == 'play' and o[2] == 'fd':
+                for l in g.bfl():
+                    if g.bf[l].fd and g.bf[l].fd[0] == o[1] and g.bf[l].fd[1] == p and perdu(g, p, l, kind):
+                        return i
+    return -1
+
+
+def offrande(g, p, i):
+    """Cull the Weak adverse au sommet de la pile : gain à dévoiler l'unité cachée i pour qu'elle meure à la place de ma plus petite unité."""
+    if not g.chain or g.chain[-1].ctl == p or not g.chain[-1].d or g.chain[-1].d.name != 'Cull the Weak' or g.cdef[i].typ != 'U':
+        return 0
+    us = g.units(ctl=p)
+    if not us:
+        return 0
+    o = min(us, key=lambda u: val(g, u) - (2 if u.d.tr.get('die') else 0)); d = g.cdef[i]; b = val(g, o) - (2 if o.d.tr.get('die') else 0)
+    if o.loc >= 2 and g.bf[o.loc].ctl == p and len(g.units(o.loc, p)) == 1:
+        b += 9 if g.pts[p] >= 7 else 3               # seule sur ce champ : si elle meurt, je perds le champ
+    return b - (d.M + .5 + .15 * d.E)
+
+
 def garder_cle(g, p, i):
     """Carte à ne pas défausser : The Empyrean sans moyen de la ramener, ou une grosse unité jouable au prochain tour."""
     d = g.cdef[i]
@@ -685,6 +741,9 @@ class Simple:
         if f is None:
             return self.other(g, p, kind, opts, it)
         r = f(g, p, opts, it)
+        if self.pl and self.der and (kind == 'focus' or kind == 'react') and opts[r][0] == 'pass':
+            x = derniere(g, p, kind, opts)
+            return x if x >= 0 else r
         return 0 if r is None else r
 
     def best(self, sc):
@@ -820,6 +879,7 @@ class Simple:
             return self.w.cache + self.w.c.get('h:' + d.name, 0) + (self.w.caches if d.typ == 'S' else 0) if sum(g.rdy[p]) + sum(g.exh[p]) > 2 else -1
         return 0
 
+    der = 1               # 0 : ancien joueur, qui laissait perdre ses cartes cachées avec leur champ (pour mesurer)
     im = None             # poids appris sur les parties du joueur avancé (imite.py)
     soi = 1               # 0 : ancien joueur, qui ne tuait pas sa propre unité condamnée au combat
     sc = None
@@ -892,7 +952,7 @@ class Simple:
         c = g.chain[-1]; n = len(opts) - 1
         if c.ctl == p:
             return n
-        sc = []
+        sc = []; offre = 0
         hurt = [g.objs[u] for t in c.tg for u in t if u in g.objs and g.objs[u].ctl == p and g.objs[u].d.typ == 'U']
         threat = (sum(val(g, o) for o in hurt) if c.kind == 'card' or c.key in ('morde',) else 0) + (
             c.d.E * .5 if c.kind == 'card' else 0)
@@ -906,7 +966,8 @@ class Simple:
                 sc.append(BAD); continue
             d = g.cdef[a[1]]; fam, k = FX.get(d.name, ('', 0))
             if d.typ != 'S':
-                sc.append(BAD if a[2] != 'fd' else -1)
+                x = offrande(g, p, a[1]) if a[2] == 'fd' and self.pl and self.der else 0
+                sc.append(BAD if a[2] != 'fd' else x if x > 1 else -1); offre = max(offre, x)
             elif fam == 'breach' and self.pl:
                 l = next((l for l in g.bfl() if g.bf[l].fd and g.bf[l].fd[0] == a[1]), -1) if a[2] == 'fd' else -1
                 o = next((o for o in hurt if o.loc == l), None)
@@ -922,6 +983,8 @@ class Simple:
                 sc.append(2.5)
             else:
                 sc.append(BAD)
+        if offre > 1:                     # une carte cachée meurt à la place d'une unité utile
+            return self.best(sc)
         return self.best(imite.corrige(g, p, 'react', opts, sc, self.im) if self.im else sc)
 
     # -- choix secondaires
