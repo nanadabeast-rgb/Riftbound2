@@ -83,3 +83,12 @@
 - 53 victoires. Rejouées avec les leçons (`util=3`) : 52. Avec en plus la réflexion longue (`loin=24`) : 48. Aucune des deux options n'est retenue ; le joueur fort reste `util=2`.
 - Un coup jugé mauvais par des suites jouées vite est souvent une fausse alerte : le vérifier avec un joueur qui réfléchit, puis sur des graines nouvelles.
 - Détail dans `parties/draven-100/`.
+
+## Entraînement en boucle (31 décembre 2026)
+- Estimation d'une position réapprise avec des arbres de décision (`data/arbres.json`, `tools/arbres.py`) : perte 0,539 → 0,503 sur des parties non vues. Seule, elle ne fait pas mieux jouer (49,2 % ± 4,5).
+- Suites imaginées corrigées par ce que choisit le joueur avancé (`data/imite.json`, `riftbound/imite.py`, `tools/imiter.py`) : le joueur rapide passe à 56,2 % ± 0,6 contre l'ancien (8 000 paires).
+- Les deux ensemble, joueur avancé (`n=8,rep=2`) : 56,2 % ± 3,5 contre l'ancien (266 paires, graines nouvelles). Contre les suites apprises seules : 53,2 % ± 3,9, non prouvé.
+- Sans la règle de Stranger, au tour 3 de la partie 100, le nouveau joueur cache une carte seul (12 fois sur 12, puis 6 sur 12 avec la version suivante), mais Tornado Warrior plutôt que Stranger.
+- Horizon de deux tours : moins bon (43,6 % ± 5,7). Interdire de reculer d'un champ tenu : -7,5 ± 11,2, donc pas une erreur démontrée.
+- Joueur fort : `mc:n=12,rep=2,deep=4,plus=4,plan=2,fin=600,util=2,im=1,wf=1`.
+- Parties : `parties/entrainement/` (2439 parties d'entraînement, 24 finales rejugées, une partie lisible).
