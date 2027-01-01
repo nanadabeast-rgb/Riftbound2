@@ -109,3 +109,9 @@ Essais : 490 parties avec un humain qui joue au hasard, sans erreur ni secret mo
 - Légende de Fiora avec Kayle : l'effet avait bien été utilisé au tour 6, mais le récit cachait les runes canalisées épuisées. Elles sont affichées.
 - Bilan de fin de partie dans la page (`web/jeu.py`, `Relecture`) : choix de l'humain rejoués avec des mains et pioches tirées au hasard ;
   un écart n'est montré que s'il se confirme sur 40 tirages neufs. Il retrouve les erreurs d'Azir (tour 12) et de Vex (tour 9).
+
+### Nuit du 1er au 2 janvier 2027
+- Runes : l'énergie d'une rune recyclée non utilisée reste disponible jusqu'à la fin du tour (énergie flottante) ; un Gold est toujours dépensé avant de recycler une rune.
+- Un joueur ne contre plus jamais son propre sort. Nouveaux decks : Riven, Kennen Mid Range.
+- Joueur rapide : Riven +13,2 ± 1,1, Kennen Mid Range +8,9 ± 1,0. Réglages de Draven par adversaire : utiles au joueur rapide, rien de prouvé pour le joueur fort.
+- 935 parties fortes de Draven contre Fiora, Vex, Diana et Rek'Sai : voir `parties/draven-nuit/README.md`.
