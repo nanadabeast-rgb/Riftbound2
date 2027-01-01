@@ -73,3 +73,10 @@ p{margin:0}
 .pile{display:flex;flex-wrap:wrap;gap:6px}.pile button{width:60px;height:84px;padding:0;background:#234 50% 0/100% auto no-repeat;border:0;border-radius:6px}
 @media(min-height:780px){.u{width:60px;height:70px}#main button{width:74px;height:103px}#main{min-height:112px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#relu h3 { margin: 12px 0 6px; font-size: 1rem; }
+#relu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#relu li { padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.06); line-height: 1.45; text-align: left; }
+#relu li.faux { border: 1px solid #ff8a70; }
+#relu li.bon { border: 1px solid #40e0c8; }
+#relu em { font-style: normal; font-weight: 700; white-space: nowrap; }

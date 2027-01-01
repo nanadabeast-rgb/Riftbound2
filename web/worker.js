@@ -30,12 +30,21 @@ const pret = (async () => {
   J = py.pyimport('jeu');
   postMessage({ t: 'pret', catalogue: JSON.parse(J.catalogue()) });
 })().catch(e => postMessage({ t: 'erreur', msg: 'Chargement : ' + String(e && e.message || e).slice(-400) }));
-let G = null;
+let G = null, tache = 0;
+async function relire(txt) {                 // bilan de la partie, par petits bouts pour pouvoir l'arrêter
+  const moi = ++tache, R = J.Relecture(txt);
+  for (;;) {
+    await new Promise(r => setTimeout(r)); if (moi !== tache) return R.destroy();
+    const x = JSON.parse(R.pas()); postMessage({ t: 'relu', part: x.part, res: x.res }); if (x.res) return R.destroy();
+  }
+}
 const montrer = s => postMessage({ t: 'etape', e: JSON.parse(s) });
 onmessage = async ({ data: d }) => {
   await pret; if (!J) return;
   try {
-    let s;
+    if (d.t === 'relire') return await relire(d.txt);
+    if (d.t === 'arret') { tache++; return; }
+    tache++; let s;
     if (d.t === 'neuve') { G = J.Jeu(d.moi, d.lui, d.graine, d.premier, d.niveau); s = G.suite(montrer); }
     else if (d.t === 'reprendre') { G = J.Jeu.reprendre(d.txt); s = G.suite(); }
     else if (d.t === 'choix') s = G.repondre(d.i, d.plan ? py.toPy(d.plan) : null, montrer);

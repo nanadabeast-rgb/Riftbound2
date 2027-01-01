@@ -124,7 +124,8 @@ class Fin:
 class Search:
     keep = True
 
-    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1, plan=2, fin=0, loin=0, abri=.1, im=None, imb=1):
+    def __init__(self, seed=0, n=8, h=1, eps=.25, tie=.004, m=24, cap=9, rep=3, prior=2.0, wf=None, own=1, x=0.0, b=0.0, two=1, mt=1, util=0, deep=0, c=.12, wide=.25, opp=1, plus=0, soi=1, cible=1, plan=2, fin=0, loin=0, abri=.1, im=None, imb=1, dev=0):
+        self.dev = int(dev)       # avant de finir le tour avec une unité encore jouable : nombre de parties entières pour comparer
         self.im = imite.load(imite.PATH if im == '1' else im) if im else None      # suites imaginées jouées avec ce qui a été appris des parties fortes
         self.pol_im = imb
         self.abri = abri         # avant de finir le tour, cacher Stranger pour protéger un champ si cela coûte moins que cette valeur (0 : règle coupée)
@@ -197,21 +198,27 @@ class Search:
                 return r
         r = self.normal(g, p, kind, opts, it)
         # à 6 points ou plus, la suite jouée vite rate trop de tours gagnants pour servir de juge
-        return self.verifie(g, p, kind, opts, it, r) if self.loin and g.pts[p] < 6 and len(opts) > 1 and kind not in SKIP else r
+        if self.dev and kind == 'main' and opts[r][0] == 'end' and g.pts[p] < 6:
+            # leçon de la partie Vex - Rek'Sai de l'utilisateur, tour 4 : ne pas s'arrêter quand on peut encore se développer
+            L = [i for i, o in enumerate(opts) if o[0] == 'play' and g.cdef[o[1]].typ == 'U' or o[0] == 'hide']
+            if any(opts[i][0] == 'play' for i in L):
+                return self.verifie(g, p, kind, opts, it, r, self.dev, L)
+        return self.verifie(g, p, kind, opts, it, r, self.loin) if self.loin and g.pts[p] < 6 and len(opts) > 1 and kind not in SKIP else r
 
-    def verifie(self, g, p, kind, opts, it, r):
+    def verifie(self, g, p, kind, opts, it, r, N, L=None):
         """Compare le coup choisi aux autres en jouant la partie jusqu'au bout dans des mondes tirés au hasard. Un autre coup doit
         gagner nettement plus souvent, sur des mondes neufs, pour le remplacer."""
-        n = len(opts); L = [i for i in range(n) if i == r or not self.interdit(g, p, kind, opts[i], it)]
+        n = len(opts); L = [i for i in range(n) if i == r or (L is None or i in L) and not self.interdit(g, p, kind, opts[i], it)]
         if self.plan > 1 and kind == 'discard' and self.util > 1:
             L = [i for i in L if i == r or not garder_cle(g, p, opts[i]) and g.cdef[opts[i]].name not in RANIME]
         if len(L) < 2:
             return r
+        bruit = self.eps if N == self.loin else 0.0
         since = [(-1, 0) if q != p and k == 'mulligan' else (i, m) for i, m, q, k in g.since]; self.cnt += 1
 
         def joue(i, sd):
             c = g.safe.clone(); c.determinize(p, sd, g.kn); c.choices = None; c.log = None; c.keep = False
-            x = Simple(sd, self.eps); y = Simple(sd + 1, self.eps); x.soi = y.soi = self.soi; x.plan = y.plan = min(self.plan, 2); x.im = y.im = self.im
+            x = Simple(sd, bruit); y = Simple(sd + 1, bruit); x.soi = y.soi = self.soi; x.plan = y.plan = min(self.plan, 2); x.im = y.im = self.im
             c.agents = [x, y]; c.script = since + [(i, n)]; c.run()
             return int(c.winner == p)
 
@@ -227,7 +234,7 @@ class Search:
                 for i, x in zip(L, v):
                     V[i].append(x)
             return V
-        N = self.loin; V = serie(L, 0, N)
+        V = serie(L, 0, N)
         if not V[r]:
             return r
         b = max((i for i in L if i != r), key=lambda i: sum(V[i])); m = len(V[r])
@@ -247,6 +254,8 @@ class Search:
         """Coup que les consignes excluent : sort sans effet, ou sort de force sur le mauvais camp."""
         if self.util < 2:
             return False
+        if kind == 'target' and it.kind == 'card' and o in g.objs and it.d.typ == 'S' and FX.get(it.d.name, ('',))[0] == 'dmg':
+            return g.objs[o].ctl == p
         if kind == 'target' and it.kind == 'card' and o in g.objs and it.d.name in ('Discipline', 'Stupefy', 'Smoke Screen'):
             return (g.objs[o].ctl == p) != (it.d.name == 'Discipline')
         return kind in ('main', 'focus', 'react') and self.vain(g, p, kind, o)
@@ -300,6 +309,10 @@ class Search:
                 FX.get(it.d.name, ('',))[0] in ('pump', 'atk') or it.d.name in ('Stupefy', 'Smoke Screen')):
             moi = FX[it.d.name][0] != 'weak'       # renforcer : mes unités ; affaiblir : celles de l'adversaire
             k = [i for i, u in enumerate(opts) if u is None or u not in g.objs or (g.objs[u].ctl == p) == moi]
+            if k and len(k) < len(opts):
+                return self.trie(g, p, kind, opts, it, k)
+        if self.util > 1 and kind == 'target' and it.kind == 'card' and it.d.typ == 'S' and FX.get(it.d.name, ('',))[0] == 'dmg':
+            k = [i for i, u in enumerate(opts) if u is None or u not in g.objs or g.objs[u].ctl != p]      # jamais mes unités s'il y a mieux
             if k and len(k) < len(opts):
                 return self.trie(g, p, kind, opts, it, k)
         if self.cible and kind == 'target' and it.kind == 'card' and it.d.typ == 'S':
@@ -369,6 +382,9 @@ class Search:
             l = next((l for l in g.bfl() if g.bf[l].fd and g.bf[l].fd[0] == o[1]), -1)     # dévoilé loin du combat, sans effet
             return l >= 0 and g.sd is not None and g.sd.loc != l and not g.has(l, 1 - p)
         fam = FX.get(g.cdef[o[1]].name, ('',))[0] if o[0] == 'play' else ''
+        if self.util > 1 and fam == 'dmg' and g.cdef[o[1]].typ == 'S':
+            # dégâts sans cible adverse : ils ne toucheraient que mes propres unités
+            return not any(x.ctl != p and (x.loc >= 2 or g.cdef[o[1]].name not in ('Hextech Ray', 'Get Excited!', 'Sky Splitter', 'Smite')) for x in g.units())
         if self.util > 1 and fam and (fam in ('pump', 'atk') or g.cdef[o[1]].name in ('Stupefy', 'Smoke Screen')) and g.leg[p].name != 'Grand Duelist':
             return not decisif(g, p, g.cdef[o[1]])      # Fiora aime renforcer ses unités hors combat : règle plus souple
         if fam not in ('pump', 'atk'):

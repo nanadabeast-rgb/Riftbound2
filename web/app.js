@@ -8,7 +8,7 @@ const lire = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { 
 const ecrire = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const DECKS = { Draven: 'Glorious Executioner', Fiora: 'Grand Duelist', "Kai'Sa": 'Daughter of the Void', "Rek'Sai": 'Void Burrower', Azir: 'Emperor of the Sands', Diana: 'Scorn of the Moon', Vex: 'Gloomist', Kennen: 'Heart of the Tempest' };
 let cat = null, conf = Object.assign({ moi: 'Draven', lui: 'Fiora', niveau: 'fort', premier: '-1', vitesse: 900 }, lire('rb-conf')), cote = 'moi';
-let E = null, Q = null, file = [], anim = false, attend = false, sel = null, vuLog = 0, sauve = null, notes = [], pid = null, db = null, fini = false;
+let E = null, Q = null, file = [], anim = false, attend = false, sel = null, vuLog = 0, sauve = null, notes = [], pid = null, db = null, fini = false, relu = null;
 
 /* ---------- accueil */
 function accueil() {
@@ -42,9 +42,10 @@ W.onmessage = ({ data: d }) => {
   else if (d.t === 'etape') { file.push(d.e); defile(); }
   else if (d.t === 'etat') {
     sauve = JSON.parse(d.sauve); file.push(d.e); file[file.length - 1].bout = true; defile();
-    if (sauve.fini) { ecrire('rb-partie', null); if (!fini) { fini = true; ecrire('rb-bilan', [...(lire('rb-bilan') || []), { g: d.e.gagne, moi: conf.moi, lui: conf.lui }].slice(-200)); garder(); } }
+    if (sauve.fini) { ecrire('rb-partie', null); if (!fini) { fini = true; ecrire('rb-bilan', [...(lire('rb-bilan') || []), { g: d.e.gagne, moi: conf.moi, lui: conf.lui }].slice(-200)); garder(); relu = { part: 0 }; W.postMessage({ t: 'relire', txt: d.sauve }); } }
     else ecrire('rb-partie', sauve);
-  } else if (d.t === 'erreur') { attend = false; if (d.sauve) sauve = JSON.parse(d.sauve); erreur(d.msg); }
+  } else if (d.t === 'relu') { relu = d; montreRelu(); }
+  else if (d.t === 'erreur') { attend = false; if (d.sauve) sauve = JSON.parse(d.sauve); erreur(d.msg); }
 };
 function erreur(m) { feuille(`<h2>Le jeu a rencontré un problème</h2><p class="det">${esc(m)}</p><div class="act">${sauve ? '<button data-f="signaler" class="fort">Signaler à Claude</button>' : ''}<button data-f="fermer">Fermer</button></div>`); }
 let garde = Promise.resolve();
@@ -54,7 +55,7 @@ function garder() {       // copie lisible par Claude, pour corriger ses erreurs
 }
 
 /* ---------- déroulement animé */
-const IGNORE = /^(Déclencheur|=====|.* canalise|Tu |-- Affrontement| *\S.* se résout|Dégâts)|pioche une carte|recycle|regarde| → [^[]*\.$/;
+const IGNORE = /^(Déclencheur|=====|.* canalise (?!.*épuisée)|Tu |-- Affrontement| *\S.* se résout|Dégâts)|pioche une carte|recycle|regarde| → [^[]*\.$/;
 async function defile() {
   if (anim) return; anim = true;
   while (file.length) {
@@ -109,7 +110,7 @@ function dessine(e) {
 function demande() {
   if (E) dessine(E);
   const t = $('titre'), c = $('choix');
-  if (!Q) { t.innerHTML = E && E.fini ? 'Partie finie' : '<span class="pense"><i></i><i></i><i></i></span><span>Claude réfléchit…</span>'; c.innerHTML = E && E.fini ? '<button data-f="accueil" class="fort">Nouvelle partie</button><button data-f="journal">Journal</button>' : ''; return; }
+  if (!Q) { t.innerHTML = E && E.fini ? 'Partie finie' : '<span class="pense"><i></i><i></i><i></i></span><span>Claude réfléchit…</span>'; c.innerHTML = E && E.fini ? '<button data-f="accueil" class="fort">Nouvelle partie</button><button data-f="tournants">Mon bilan</button><button data-f="journal">Journal</button>' : ''; return; }
   const ch = E.chaine.slice(-1)[0], sous = Q.src ? `pour ${Q.src}` : ch ? `${ch.nom} (${ch.moi ? 'à toi' : 'Claude'})` : E.lieux.find(l => l.combat)?.nom || (Q.type === 'main' ? `tour ${E.tour}` : '');
   if (sel) {
     t.innerHTML = `Qui va à ${esc(E.lieux[sel.o.loc].nom || 'ta base')} ?`; const us = E.lieux.flatMap(l => l.objs).filter(o => sel.o.uids.includes(o.uid));
@@ -136,9 +137,16 @@ function fiche(nom, acts = [], det = '', uid = 0) {
   feuille(`${!url(nom) ? `<h2>${esc(nom)}</h2><p class="det">${SANS.has(nom) ? 'Jeton' : ''}${c.M ? ` force ${c.M}` : ''}</p>` : `<img src="${url(nom)}" alt="${esc(nom)}">`}${det ? `<p class="det">${det}</p>` : ''}
   <div class="act">${acts.map(o => `<button class="fort" data-i="${o.i}" data-uid="${uid}">${esc(lab(o))}</button>`).join('')}<button data-f="fermer">Fermer</button></div>${c.txt ? `<details><summary>Texte de la carte</summary><p class="txc">${esc(c.txt)}</p></details>` : ''}`);
 }
-function bilan(e) { feuille(`<h2>${e.gagne ? 'Tu as gagné' : 'Claude a gagné'} ${e.joueurs[0].pts}-${e.joueurs[1].pts}</h2><p>${e.gagne ? 'Bien joué.' : 'Ce sera pour la prochaine.'} La partie est gardée : tu peux me dire ce que j’ai mal joué.</p><div class="act"><button data-f="accueil" class="fort">Nouvelle partie</button><button data-f="signaler">Dire à Claude ce qu’il a mal joué</button><button data-f="journal">Relire le journal</button><button data-f="fermer">Voir le plateau</button></div>`); }
+function bilan(e) { feuille(`<h2>${e.gagne ? 'Tu as gagné' : 'Claude a gagné'} ${e.joueurs[0].pts}-${e.joueurs[1].pts}</h2><p>${e.gagne ? 'Bien joué.' : 'Ce sera pour la prochaine.'} La partie est gardée : tu peux me dire ce que j’ai mal joué.</p><div id="relu"></div><div class="act"><button data-f="accueil" class="fort">Nouvelle partie</button><button data-f="signaler">Dire à Claude ce qu’il a mal joué</button><button data-f="journal">Relire le journal</button><button data-f="fermer">Voir le plateau</button></div>`); montreRelu(); }
+function montreRelu() {
+  const z = $('relu'); if (!z || !relu) return;
+  if (!relu.res) { z.innerHTML = `<h3>Tes tournants</h3><p class="det">Je rejoue tes choix pour trouver tes erreurs et tes meilleurs coups : ${Math.round(100 * relu.part)} %. Cela peut prendre quelques minutes. Laisse la page ouverte.</p>`; return; }
+  const l = (r, b) => `<li class="${b ? 'bon' : 'faux'}"><b>Tour ${r.tour}, à ${r.pts[0]}-${r.pts[1]}</b>${r.contre ? ` <span>contre ${esc(r.contre)}</span>` : ''}<br>Tu as choisi : ${esc(r.joue)} <em>${r.a} %</em><br>${b ? 'Sinon' : 'Mieux'} : ${esc(r.autre)} <em>${r.b} %</em></li>`;
+  const f = relu.res.filter(r => !r.bon), b = relu.res.filter(r => r.bon);
+  z.innerHTML = `<h3>À revoir</h3>${f.length ? `<ul>${f.map(r => l(r, 0)).join('')}</ul>` : '<p class="det">Aucune erreur nette trouvée.</p>'}${b.length ? `<h3>Tes meilleurs coups</h3><ul>${b.map(r => l(r, 1)).join('')}</ul>` : ''}<p class="det">Le pourcentage est ta chance de gagner après ce choix, estimée par un joueur rapide. Regarde surtout les gros écarts.</p>`;
+}
 const F = {
-  fermer, accueil() { fermer(); accueil(); }, retour() { if (!anim && Q) { vuLog = -1; envoi({ t: 'retour' }); } }, nonsel() { sel = null; demande(); }, aller() { choisir(sel.o.i, sel.uids); },
+  fermer, tournants() { bilan(E); }, accueil() { W.postMessage({ t: 'arret' }); fermer(); accueil(); }, retour() { if (!anim && Q) { vuLog = -1; envoi({ t: 'retour' }); } }, nonsel() { sel = null; demande(); }, aller() { choisir(sel.o.i, sel.uids); },
   menu() { feuille(`<h2>Menu</h2><div class="act"><button data-f="journal">Journal de la partie</button><button data-f="signaler">Signaler une erreur de Claude</button><button data-f="vitesse">Vitesse : ${{ 1500: 'lente', 900: 'normale', 350: 'rapide' }[conf.vitesse]}</button><button data-f="accueil">Quitter (la partie est gardée)</button><button data-f="fermer" class="fort">Continuer</button></div>`); },
   vitesse() { conf.vitesse = { 1500: 900, 900: 350, 350: 1500 }[conf.vitesse]; ecrire('rb-conf', conf); F.menu(); },
   journal() { feuille(`<h2>Journal</h2><ol>${(E?.journal || []).map(l => `<li class="${l.startsWith('=====') ? 't' : /^Claude/.test(l) ? 'l' : ''}">${esc(l.replace(/=====/g, '').trim())}</li>`).join('')}</ol><button data-f="fermer" class="fort">Fermer</button>`); $('feuille').scrollTop = 1e6; },

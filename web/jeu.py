@@ -7,7 +7,7 @@ from riftbound.agents import make
 from riftbound.cards import CARDS, DECKS, FR
 from riftbound.engine import Game
 
-NIVEAUX = {'fort': 'mc:n=12,rep=2,deep=4,plus=4,plan=2,fin=600,util=2,im=1,wf=1',
+NIVEAUX = {'fort': 'mc:n=12,rep=2,deep=4,plus=4,plan=2,fin=600,util=2,im=1,wf=1,dev=4',
            'normal': 'mc:n=5,rep=1,deep=4,plan=2,fin=150,util=2,im=1,wf=1',
            'rapide': 'imite'}
 MOI, LUI = 'Toi', 'Claude'
@@ -239,6 +239,95 @@ class Jeu:
                 else:
                     add(str(a), act='non')
         return dict(type=kind, titre=T, src=src, n=len(opts), opts=O)
+
+
+class Relecture:
+    """Relit une partie finie : à chaque choix important de l'humain, essaie les autres coups en finissant la partie avec le joueur rapide,
+    la main adverse et les pioches étant tirées au hasard. Un coup n'est montré que si l'écart se confirme sur des tirages neufs."""
+    N1, N2, NEUF, MAXI = 3, 7, 40, 6
+
+    def __init__(self, txt):
+        d = json.loads(txt); c = d['conf']; self.moi, self.lui = c['moi'], c['lui']; it = iter(d['ch']); self.D = []
+        j = Jeu.__new__(Jeu); j.conf = c
+
+        def note(g, p, kind, opts, x):
+            r = next(it)
+            if p == 0 and len(opts) > 1 and (kind in ('main', 'focus') or kind == 'react' and any(z.ctl for z in g.chain)):
+                j.g = g; q = j.question(g, kind, opts, x)
+                self.D.append(dict(safe=g.safe.clone(), kn=g.kn[:], since=[(-1, 0) if w and y == 'mulligan' else (a, m) for a, m, w, y in g.since], n=len(opts), r=r, tour=g.turn, kind=kind,
+                                   pts=list(g.pts), lab=[self.lab(o) for o in q['opts']], contre=g.chain[-1].d.name if kind == 'react' and g.chain[-1].d else ''))
+            return r
+        g = Game.new(store.lists(store.job(self.moi, self.lui, d['seed'], d['first'])), d['seed'], first=d['first'], agents=[note, note]); g.keep = True; g.run()
+        self.fini = list(g.pts) == list(d['pts']); self.it = self.travail()
+
+    @staticmethod
+    def lab(o):
+        if o['act'] == 'move':
+            return 'Aller à ' + o['lab'][8:].replace('Ta base', 'ta base')
+        return o['lab'].replace('Jouer le champion', 'Jouer') + (' ' + o['nom'] if o['act'] in ('play', 'obj') else '') if o['act'] != 'hide' else f"Cacher {o['nom']} {o['lab'][7:]}"
+
+    def joue(self, x, i, s):
+        g = x['safe'].clone(); g.determinize(0, s * 7919 + 13, x['kn']); g.choices = None; g.log = None; g.keep = False
+        g.script = x['since'] + [(i, x['n'])]; g.agents = [make('imite', s * 2 + 1), make('imite', s * 2 + 2)]
+        try:
+            g.run()
+        except Exception as e:
+            if str(e) != 'replay':
+                raise
+            return None
+        return int(g.winner == 0)
+
+    def serie(self, x, L, a, b):
+        V = {i: [] for i in L}
+        for s in range(a, b):
+            v = [self.joue(x, i, s) for i in L]
+            if None not in v:
+                for i, k in zip(L, v):
+                    V[i].append(k)
+        return V
+
+    def travail(self):
+        D = self.D; C = []; m = lambda v: sum(v) / max(1, len(v))
+        for k, x in enumerate(D):
+            V = self.serie(x, range(x['n']), 0, self.N1)
+            L = [x['r']] + sorted((i for i in V if i != x['r']), key=lambda i: -m(V[i]))[:2]
+            for i, v in self.serie(x, L, self.N1, self.N1 + self.N2).items():
+                V[i] += v
+            o = max(L[1:], key=lambda i: m(V[i])); C.append((m(V[o]) - m(V[x['r']]), k, o))
+            x['vu'] = m(V[x['r']]); yield .7 * (k + 1) / len(D)
+        E = []; B = []; T = set()
+        for e, k, o in sorted(C, reverse=True):          # un seul moment par tour : la suite du tour répète souvent la même erreur
+            if e >= .15 and len(E) < self.MAXI and sum(D[z[0]]['tour'] == D[k]['tour'] for z in E) < 2:
+                E.append((k, o))
+        for e, k, o in sorted(C):
+            if e <= -.2 and D[k]['r'] < D[k]['n'] - 1 and len(B) < 4 and D[k]['tour'] not in T:
+                B.append((k, o)); T.add(D[k]['tour'])
+        R = []
+        for z, (k, o) in enumerate(E + B):
+            x = D[k]; V = self.serie(x, [x['r'], o], 100, 100 + self.NEUF); d = [a - b for a, b in zip(V[o], V[x['r']])]
+            if z >= len(E):
+                d = [-a for a in d]
+            pa = m(V[x['r']]); apres = [y for y in D[k + 1:] if y['tour'] == x['tour'] and x['kind'] == y['kind'] == 'main']
+            if z < len(E) and apres:            # la suite réelle du tour peut valoir mieux que celle du joueur rapide : pas de fausse erreur
+                y = max(apres, key=lambda y: y['vu']); pa = max(pa, m(self.serie(y, [y['r']], 200, 200 + self.NEUF)[y['r']]))
+                if m(V[o]) - pa < .1:
+                    yield .7 + .3 * (z + 1) / len(E + B)
+                    continue
+            n = len(d); a = m(d); se = (sum((y - a) ** 2 for y in d)) ** .5 / max(1, n)
+            if n >= 20 and a >= .1 and a > 2 * se:
+                R.append(dict(bon=int(z >= len(E)), tour=x['tour'], pts=x['pts'], joue=x['lab'][x['r']], autre=x['lab'][o], contre=x['contre'], a=round(100 * pa), b=round(100 * m(V[o]))))
+            yield .7 + .3 * (z + 1) / len(E + B)
+        out = []
+        for b, n in ((0, 3), (1, 2)):
+            vus = set()
+            for r in sorted((r for r in R if r['bon'] == b), key=lambda r: -abs(r['a'] - r['b'])):
+                if r['tour'] not in vus and len(vus) < n:
+                    vus.add(r['tour']); out.append(r)
+        self.res = sorted(out, key=lambda r: (r['bon'], r['tour'])); yield 1
+
+    def pas(self):
+        """Un petit bout de travail ; rend l'avancement, puis le résultat."""
+        a = next(self.it); return json.dumps(dict(part=a, res=self.res if a == 1 and hasattr(self, 'res') else None))
 
 
 MODES = {('innovator', 0): 'Créer un jeton Gold', ('innovator', 1): 'Payer 1 puissance pour piocher'}

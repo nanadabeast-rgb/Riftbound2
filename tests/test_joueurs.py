@@ -427,3 +427,11 @@ def test_plan_draven_axe():
     """Spinning Axe va sur une unité de 4 de Might, pas sur une petite."""
     L, g, s = plan('Draven'); L.put('Evelynn, Entrancing', 0, 0, 1); k = L.put("Kai'Sa, Survivor", 0, 0, 1)
     L.play('Spinning Axe', settle=0); L.g.agents[0] = s; L.settle(); assert L.find('Spinning Axe').att == k.uid
+
+
+def test_sort_de_degats_sur_les_miens():
+    """Hextech Ray contre Azir, tour 14 (partie de l'utilisateur) : sans cible adverse, ne pas le jouer sur mon propre Poro."""
+    from riftbound.agents import make
+    L, g, s = plan("Kai'Sa"); u = L.put('Plundering Poro', 0, 2); L.put('Sand Soldier', 1); L.hand('Hextech Ray'); m = make('mc:n=2,rep=1,util=2,plan=2', 1)
+    o = next(a for a in g.acts(0) if a[0] == 'play' and g.cdef[a[1]].name == 'Hextech Ray'); assert m.interdit(g, 0, 'main', o, None)
+    L.put('Sand Soldier', 1, 2); assert not m.interdit(g, 0, 'main', o, None) and L.alive(u)

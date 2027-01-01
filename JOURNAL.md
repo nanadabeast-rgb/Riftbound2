@@ -103,3 +103,9 @@ Fautes corrigées : carte cachée perdue avec son champ (Cull the Weak, puis rec
 
 Page web privée : le moteur et le joueur fort tournent dans le navigateur, compilés en WebAssembly, environ deux fois plus lents qu'ici.
 Essais : 490 parties avec un humain qui joue au hasard, sans erreur ni secret montré ; parties entières dans la page sur un petit écran.
+
+### 1er janvier 2027, après les 4 premières parties de l'utilisateur
+- Hextech Ray lancé sur mon propre Plundering Poro : sorts de dégâts interdits sans cible adverse (0 fois sur 12 à cette position, test ajouté).
+- Légende de Fiora avec Kayle : l'effet avait bien été utilisé au tour 6, mais le récit cachait les runes canalisées épuisées. Elles sont affichées.
+- Bilan de fin de partie dans la page (`web/jeu.py`, `Relecture`) : choix de l'humain rejoués avec des mains et pioches tirées au hasard ;
+  un écart n'est montré que s'il se confirme sur 40 tirages neufs. Il retrouve les erreurs d'Azir (tour 12) et de Vex (tour 9).

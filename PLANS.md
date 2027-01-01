@@ -24,6 +24,17 @@ Contre Kennen, le plan fait moins bien dans les deux essais (60 -> 43 %, 55 -> 4
 et tout le rapport portent sur l'ancienne liste (bsweitz, `data/anciens.json`). À refaire quand tous les plans seront reçus :
 réglages du joueur, mulligan mesuré (retiré : une règle générale le remplace) et plans de side (vidés).
 
+### Partie modèle : Vex - Rek'Sai, 8-3 (1er janvier 2027, `parties/humain/parties.jsonl`, 4e partie)
+Jouée par l'utilisateur, qui la donne comme la bonne façon de jouer le deck (matchup facile pour Vex, dit-il).
+- Tour 2 : Steel Paws et Tideturner à la base. Tour 4 : elles prennent chacune un champ, puis Vex arrive sur un champ déjà pris, Switcheroo est
+  caché sous Vex, une deuxième Steel Paws rejoint l'autre champ et Bedeviling Stranger y est caché (2 unités).
+- Tour 6 : deux champs tenus, puis repli sur celui de Vex et développement à la base. Tour 7 : Switcheroo caché gagne le combat.
+- Tour 8 : Astral Heron, puis Switcheroo gratuit avec Scuttle Crab pour prendre l'autre champ.
+- Seule erreur, reconnue : tour 9, Switcheroo dévoilé en réponse à Hidden Blade (idée : profiter de la réduction du Heron avant sa mort) ;
+  le garder pour le combat était meilleur (100 contre 70 %, 200 essais).
+- Le simulateur, lui, finissait son tour 4 après Vex. Réglage `dev=4` : avant de finir avec une unité jouable, comparer par des parties entières.
+  Il continue alors 15 fois sur 24 au lieu de 5. Parties entières (36 paires, réglage plus lourd) : 16 -> 14 victoires, 3 parties touchées : rien de prouvé.
+
 ## Kennen
 - Développer beaucoup de petites unités (Hunting Dog, Traveling Merchant, tentacules d'Up from the Deep).
 - Mettre Baron Nashor à la défausse (champs, Merchant, Lightning Rush), puis le rejouer avec The Harrowing ou, mieux, Soulgorger.
