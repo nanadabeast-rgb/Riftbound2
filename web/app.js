@@ -6,7 +6,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const IMG = {}, url = n => IMG[slug(n)] || '', bg = n => url(n) ? `background-image:url(${url(n)})` : '';
 const lire = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const ecrire = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const DECKS = { Draven: 'Glorious Executioner', Fiora: 'Grand Duelist', "Kai'Sa": 'Daughter of the Void', "Rek'Sai": 'Void Burrower', Azir: 'Emperor of the Sands', Diana: 'Scorn of the Moon', Vex: 'Gloomist', Kennen: 'Heart of the Tempest' };
+const DECKS = { Draven: 'Glorious Executioner', Fiora: 'Grand Duelist', "Kai'Sa": 'Daughter of the Void', "Rek'Sai": 'Void Burrower', Azir: 'Emperor of the Sands', Diana: 'Scorn of the Moon', Vex: 'Gloomist', Kennen: 'Heart of the Tempest', Riven: 'The Exile' };
+let CONS = {};
 let cat = null, conf = Object.assign({ moi: 'Draven', lui: 'Fiora', niveau: 'fort', premier: '-1', vitesse: 900 }, lire('rb-conf')), cote = 'moi';
 let E = null, Q = null, file = [], anim = false, attend = false, sel = null, vuLog = 0, sauve = null, notes = [], pid = null, db = null, fini = false, relu = null;
 
@@ -16,6 +17,7 @@ function accueil() {
   $('duel').innerHTML = ['moi', 'lui'].map(c => `<button data-c="${c}" class="${cote === c ? 'on' : ''}" style="${bg(DECKS[conf[c]])}"><span><small>${c === 'moi' ? 'Toi' : 'Claude'}</small>${esc(conf[c])}</span></button>`).join('');
   $('quoi').textContent = cote === 'moi' ? 'Choisis ton deck' : 'Choisis le deck de Claude';
   $('decks').innerHTML = Object.keys(DECKS).map(d => `<button data-d="${esc(d)}" class="${conf[cote] === d ? 'on' : ''}" style="${bg(DECKS[d])}"><span>${esc(d)}</span></button>`).join('');
+  const k = CONS[conf.moi]?.[conf.lui]; $('conseil').hidden = !k; $('conseil').textContent = `Conseils : ${conf.moi} contre ${conf.lui}`;
   $('niveau').value = conf.niveau; $('premier').value = conf.premier;
   const s = lire('rb-partie'); $('reprise').hidden = !s; $('reprise').disabled = !cat;
   if (s) $('reprise').textContent = `Reprendre (${s.pts.join('-')})`;
@@ -145,9 +147,19 @@ function montreRelu() {
   const f = relu.res.filter(r => !r.bon), b = relu.res.filter(r => r.bon);
   z.innerHTML = `<h3>À revoir</h3>${f.length ? `<ul>${f.map(r => l(r, 0)).join('')}</ul>` : '<p class="det">Aucune erreur nette trouvée.</p>'}${b.length ? `<h3>Tes meilleurs coups</h3><ul>${b.map(r => l(r, 1)).join('')}</ul>` : ''}<p class="det">Le pourcentage est ta chance de gagner après ce choix, estimée par un joueur rapide. Regarde surtout les gros écarts.</p>`;
 }
+function conseils() {
+  const c = CONS[conf.moi]?.[conf.lui]; if (!c) return;
+  const ul = l => `<ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`, im = l => `<div class="pile">${l.map(n => `<figure><i style="${bg(n)}"></i><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div>`;
+  const bloc = (t, x) => x && x.length ? `<h3>${t}</h3>${typeof x === 'string' ? `<p>${esc(x)}</p>` : ul(x)}` : '';
+  feuille(`<div id="cons"><h2>${esc(conf.moi)} contre ${esc(conf.lui)}</h2><p>${esc(c.taux)}</p>${bloc('Comment gagner', c.gagner)}
+  <h3>Cartes clés</h3>${im(c.cles.map(x => x[0]))}${ul(c.cles.map(x => `${x[0]} : ${x[1]}`))}
+  <h3>Mulligan si tu commences</h3><p>${esc(c.premier)}</p><h3>Mulligan si tu joues en second</h3><p>${esc(c.second)}</p>
+  ${bloc('Champ de bataille', c.champ)}${bloc('Ses cartes dangereuses', c.menaces)}${bloc('Erreurs à éviter', c.erreurs)}${bloc('Side (manches 2 et 3)', c.side)}<p class="det">${esc(CONS.source || '')}</p></div><button data-f="fermer" class="fort">Fermer</button>`);
+}
 const F = {
+  conseils,
   fermer, tournants() { bilan(E); }, accueil() { W.postMessage({ t: 'arret' }); fermer(); accueil(); }, retour() { if (!anim && Q) { vuLog = -1; envoi({ t: 'retour' }); } }, nonsel() { sel = null; demande(); }, aller() { choisir(sel.o.i, sel.uids); },
-  menu() { feuille(`<h2>Menu</h2><div class="act"><button data-f="journal">Journal de la partie</button><button data-f="signaler">Signaler une erreur de Claude</button><button data-f="vitesse">Vitesse : ${{ 1500: 'lente', 900: 'normale', 350: 'rapide' }[conf.vitesse]}</button><button data-f="accueil">Quitter (la partie est gardée)</button><button data-f="fermer" class="fort">Continuer</button></div>`); },
+  menu() { feuille(`<h2>Menu</h2><div class="act">${CONS[conf.moi]?.[conf.lui] ? '<button data-f="conseils">Conseils pour ce matchup</button>' : ''}<button data-f="journal">Journal de la partie</button><button data-f="signaler">Signaler une erreur de Claude</button><button data-f="vitesse">Vitesse : ${{ 1500: 'lente', 900: 'normale', 350: 'rapide' }[conf.vitesse]}</button><button data-f="accueil">Quitter (la partie est gardée)</button><button data-f="fermer" class="fort">Continuer</button></div>`); },
   vitesse() { conf.vitesse = { 1500: 900, 900: 350, 350: 1500 }[conf.vitesse]; ecrire('rb-conf', conf); F.menu(); },
   journal() { feuille(`<h2>Journal</h2><ol>${(E?.journal || []).map(l => `<li class="${l.startsWith('=====') ? 't' : /^Claude/.test(l) ? 'l' : ''}">${esc(l.replace(/=====/g, '').trim())}</li>`).join('')}</ol><button data-f="fermer" class="fort">Fermer</button>`); $('feuille').scrollTop = 1e6; },
   signaler() { feuille(`<h2>Qu’est-ce que j’ai mal joué ?</h2><p class="det">Tour ${E?.tour ?? 0}. Ta remarque est gardée avec la partie. Dis-moi ensuite dans notre conversation de la lire.</p><textarea id="note" placeholder="Exemple : il aurait dû cacher Stranger sur son champ"></textarea><div class="act"><button data-f="noter" class="fort">Garder ma remarque</button><button data-f="fermer">Annuler</button></div>`); },
@@ -189,6 +201,7 @@ document.addEventListener('click', e => {
   if (d.c) return fiche(d.c, d.leg === '0' ? peut(x => x.act === 'leg') : []);
 });
 accueil();
+fetch('conseils.json').then(r => r.json()).then(c => { CONS = c; if (!$('accueil').hidden) accueil(); }).catch(() => {});
 for (let k = 0; k < 6; k++) fetch(`images${k}.json`).then(r => r.json()).then(l => {
   for (const [n, d] of l) { const b = atob(d.slice(d.indexOf(',') + 1)), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); IMG[n] = URL.createObjectURL(new Blob([a], { type: 'image/webp' })); }
   if (!$('accueil').hidden) { if (!k) accueil(); } else if (E) dessine(E);

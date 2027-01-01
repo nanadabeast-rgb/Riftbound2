@@ -70,6 +70,11 @@ def le_plan(g, p):
     return PLAN.get(g.names[p] + '/' + g.names[1 - p]) or PLAN.get(g.names[p])
 
 
+def mull(g, p):
+    """Table du mulligan : celle de ce matchup (« Draven/Vex ») si elle est mesurée, sinon celle du deck."""
+    return (MULL.get(g.names[p] + '/' + g.names[1 - p]) or MULL.get(g.names[p])) if g.names else None
+
+
 TOUR1 = [1]          # règle du premier tour au mulligan ; [0] pour mesurer sans elle
 RANIME = ('Soulgorger', 'The Harrowing')
 GROS = {'Baron Nashor': 20, 'The Empyrean': 12}               # à défausser pour les ramener ensuite
@@ -1112,7 +1117,7 @@ class Simple:
 
     def c_mulligan(self, g, p, opts, back):
         if TOUR1[0]:                               # sans unité au premier tour : changer 2 cartes ; sinon garder celle qu'on a
-            T = MULL.get(g.names[p]) if g.names else None
+            T = mull(g, p)
             T = T[str(int(g.first == p))] if T else {}
             une = [i for i in g.hand[p] if i not in back and self.premier(g, p, i)]
             if not une:
@@ -1124,7 +1129,7 @@ class Simple:
 
     def mull1(self, g, p, opts, back):
         sc = []
-        T = MULL.get(g.names[p]) if self.w.table and g.names else None
+        T = mull(g, p) if self.w.table else None
         if T:                                      # table mesurée par simulation (tools/mulligan.py)
             T = T[str(int(g.first == p))]
             sc = [0.0 if i is None else -self.w.seuil - T.get(g.cdef[i].name, (0, 9))[0] for i in opts]

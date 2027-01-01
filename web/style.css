@@ -17,8 +17,8 @@ p{margin:0}
 #duel button span{position:absolute;inset:auto 0 0;padding:26px 12px 9px;background:linear-gradient(transparent,#04110ff0);font-size:18px}
 #duel small{display:block;font-size:13px;font-weight:700;color:var(--doux)}
 #duel .on{border-color:var(--moi)}#duel .on+.x,#duel button:nth-child(2).on{border-color:var(--lui)}
-#decks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#decks button{height:78px;padding:0;position:relative;overflow:hidden;background-size:150%;background-position:50% 14%}
+#decks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#decks button{height:66px;padding:0;position:relative;overflow:hidden;background-size:150%;background-position:50% 14%}
 #decks span{position:absolute;inset:auto 0 0;background:#04110fcc;font-size:13px;padding:3px}
 #decks .on{outline:3px solid var(--vif)}
 #regl{display:grid;grid-template-columns:1fr 1fr;gap:10px}#regl label{display:grid;gap:4px;font-size:14px;color:var(--doux)}
@@ -80,3 +80,10 @@ p{margin:0}
 #relu li.faux { border: 1px solid #ff8a70; }
 #relu li.bon { border: 1px solid #40e0c8; }
 #relu em { font-style: normal; font-weight: 700; white-space: nowrap; }
+
+#conseil { border-color: var(--moi); color: var(--moi); background: none; flex: none; }
+#cons { display: grid; gap: 8px; line-height: 1.5; }
+#cons h3 { margin: 10px 0 0; font-size: 1.05rem; color: var(--moi); }
+#cons ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+#cons figure { margin: 0; width: 76px; } #cons figure i { display: block; height: 106px; border-radius: 6px; background: #234 50% 0/100% auto no-repeat; }
+#cons figcaption { font-size: 12px; line-height: 1.2; text-align: center; padding-top: 3px; }
