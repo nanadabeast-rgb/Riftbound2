@@ -76,5 +76,15 @@
  },
  "Azir/Kai'Sa": {
   "finir": 2
+ },
+ "Riven": {
+  "baron": 1,
+  "attend": 4,
+  "garde": 2,
+  "marche": 3,
+  "e_pret": 0.6,
+  "e_baron": 0.4,
+  "e_jetons": 0.08,
+  "prudent": 2.5
  }
 }

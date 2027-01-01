@@ -35,6 +35,9 @@ class T:
         s.run = run; s.slots = slots; s.may = may or cost is not None; s.cost = cost; s.modes = modes
 
 
+ACTIVE = {'Steel Paws': 'empower7', 'Kharox': 'kharox', 'Riven, Deserter': 'riven'}       # capacité activée de chaque unité
+
+
 class Obj:
     """Un permanent sur le plateau."""
     __slots__ = ('uid', 'id', 'd', 'own', 'ctl', 'loc', 'ex', 'dmg', 'dby', 'buff', 'stun', 'emp', 'att', 'eq',
@@ -479,7 +482,7 @@ class Game:
 
     def gank(self, o):
         d = o.d
-        if d.ganking or (o.eq and self.eqs(o, 'Boots of Swiftness')):
+        if d.ganking or (o.eq and (self.eqs(o, 'Boots of Swiftness') or self.eqs(o, 'Blade of the Exile'))):
             return True
         if d.name == 'Kayle, Justified':
             return o.emp >= 3
@@ -540,6 +543,8 @@ class Game:
             self.flags |= 2
         elif n == 'Vilemaw':
             self.flags |= 4
+        elif n == 'Riven, Deserter':
+            self.flags |= 8
         self.objs[o.uid] = o
         if d.typ == 'U':
             o.mighty = d.M >= 5
@@ -640,6 +645,10 @@ class Game:
     def exhaust(self, o):
         if not o.ex:
             o.ex = 1; self.fire(o, 'exhaust')
+            if self.flags & 8 and o.d.typ == 'U':
+                for x in list(self.objs.values()):
+                    if x.d.name == 'Riven, Deserter' and x.ctl == o.ctl and x is not o:
+                        self.trig('riven', x.ctl, x.d, x.uid, x.loc)
 
     def stun(self, o):
         if not o.stun:
@@ -703,6 +712,7 @@ class Game:
             return o
         if self.isbf(loc, 'Rockfall Path'):
             return None
+        ready = ready or self.exile(p, loc)
         if not ready and self.nrek[p] and self.payable(p, 1, 0, 0, 1) and self.yes(p, 'accel', ('tok', name)):
             self.pay(p, 1, 0, 0, 1); ready = 1
         o = self.enter(d, -1, p, loc, ready)
@@ -710,8 +720,19 @@ class Game:
         self.unit_played(o, None)
         return o
 
+    def exile(self, p, loc):
+        """Légende de Riven : mes unités jouées sur un champ que je contrôle arrivent prêtes."""
+        return int(loc >= 2 and self.leg[p].name == 'The Exile' and self.bf[loc].ctl == p)
+
+    def rakel(self, o):
+        """Rakelstake : la première unité ou le premier objet joué ici par chaque joueur, à chaque tour."""
+        if o.loc >= 2 and self.bf[o.loc].d.name == 'Rakelstake' and not self.bf[o.loc].hc >> 2 + o.ctl & 1:
+            self.bf[o.loc].hc |= 4 << o.ctl
+            self.trig('rakel', o.ctl, self.bf[o.loc].d, 0, o.loc)
+
     def unit_played(self, o, it):
         self.ev += 1
+        self.rakel(o)
         x = None
         if it is not None:
             x = (it.opt, None if it.show is None else it.show[0], it.frm)
@@ -859,12 +880,16 @@ class Game:
             return max(0, E), pc, pa
         t = (TRIG if it.kind == 'trig' else ABIL)[it.key]
         c = t.cost
-        if it.x == 'nocost' or not isinstance(c, tuple):
+        if it.x == 'nocost' or it.x == 'unite' or not isinstance(c, tuple):
             c = (0, 0, 0)
+        elif it.key == 'equip' and it.d.name == 'Blade of the Exile':
+            c = (0, 0, 1)
         if it.key == 'empower' and self.isbf(it.loc, 'Risen Altar'):
             c = (2, 0, 0)
         elif it.key == 'empower7' and self.isbf(it.loc, 'Risen Altar'):
             c = (6, 0, 0)
+        elif it.key == 'kharox' and self.isbf(it.loc, 'Risen Altar'):
+            c = (5, 2, 0)
         if it.kind == 'trig' and it.x is not None and isinstance(it.x, tuple) and it.x and it.x[0] == 'mode' \
                 and it.x[1] == 1:
             c = (0, 1, 0)
@@ -1172,13 +1197,14 @@ class Game:
 
     def resolve_perm(self, it):
         d = it.d; p = it.ctl
-        rdy = it.acc or (d.name == 'Lingering Animus' and self.died[p])
+        rdy = it.acc or (d.name == 'Lingering Animus' and self.died[p]) or (d.typ == 'U' and self.exile(p, it.loc))
         o = self.enter(d, it.id, p, it.loc, rdy)
         self.unit_played(o, it) if d.typ == 'U' else self.gear_played(o, it)
         self.card_played(it, o)
 
     def gear_played(self, o, it):
         self.ev += 1
+        self.rakel(o)
         self.fire(o, 'play', None, it.hloc)
         if o.d.quick or (o.d.name == 'Edge of Night' and it.frm == 'fd'):
             self.trig('quick', o.ctl, o.d, o.uid, o.loc, None, it.hloc)
@@ -1287,6 +1313,9 @@ class Game:
             self.objs[u].buff = 0
         elif t.cost == 'disc':
             self.discard(p, it)
+        elif t.cost == 'unite' or it.x == 'unite':       # « épuiser une unité alliée »
+            u = self.objs[self.ask(p, 'fatigue', [o.uid for o in self.units(ctl=p) if not o.ex], it)]
+            self.say(f'{u.d.name} est épuisée pour payer le coût.'); self.ev += 1; self.exhaust(u)
         return True
 
     def resolve(self):
@@ -1357,11 +1386,19 @@ class Game:
                 elif o.d.name == 'Steel Paws' and not o.emp:
                     if self.payable(p, 6 if self.isbf(o.loc, 'Risen Altar') else 7, 0, 0, 0):
                         out.append(('emp', o.uid))
+                elif o.d.name == 'Kharox' and not o.emp:
+                    if self.payable(p, 5 if self.isbf(o.loc, 'Risen Altar') else 6, 2, o.d.dom, 0):
+                        out.append(('emp', o.uid))
+                elif o.d.name == 'Riven, Deserter' and not o.once and self.prete(p):
+                    out.append(('emp', o.uid))
             elif o.d.equipment and not o.att:
                 if self.eqcost(p, o) and self.has_unit(p):
                     out.append(('equip', o.uid))
         out += [('move', l) for l in sorted(ds)]
         return out
+
+    def prete(self, p):
+        return any(o.ctl == p and not o.ex and o.d.typ == 'U' for o in self.objs.values())
 
     def has_unit(self, p):
         return any(o.ctl == p and o.d.typ == 'U' for o in self.objs.values())
@@ -1370,6 +1407,8 @@ class Game:
         """Le coût d'Equip est-il payable ?"""
         if e.d.name == "Shepherd's Heirloom":
             return self.xp[p] >= 1
+        if e.d.name == 'Blade of the Exile':
+            return self.prete(p) or self.payable(p, 0, 0, 0, 1 - less)
         return self.payable(p, 0, 1 - less, e.d.dom, 0)
 
     def dests(self, o):
@@ -1465,7 +1504,9 @@ class Game:
                 it = Item(self.nuid, 'abil', 'equip', e.d, -1, p); it.src = e.uid
             elif k == 'emp':
                 o = self.objs[a[1]]
-                it = Item(self.nuid, 'abil', 'empower7' if o.d.name == 'Steel Paws' else 'empower', o.d, -1, p); it.src = o.uid; it.loc = o.loc
+                it = Item(self.nuid, 'abil', ACTIVE.get(o.d.name, 'empower'), o.d, -1, p); it.src = o.uid; it.loc = o.loc
+                if o.d.name == 'Riven, Deserter':
+                    o.once = 1
             else:
                 it = Item(self.nuid, 'abil', a[1], self.leg[p], -1, p)
                 self.lex[p] = 1
@@ -1473,6 +1514,9 @@ class Game:
                     self.lemp[p] = 0
             if k == 'equip' and it.d.name == "Shepherd's Heirloom":
                 self.xp[p] -= 1; it.x = 'nocost'
+            if k == 'equip' and it.d.name == 'Blade of the Exile' and self.prete(p):
+                if not self.payable(p, 0, 0, 0, 1) or self.ask(p, 'coutequip', (0, 1), it):
+                    it.x = 'unite'
             self.fin_abil(it); it.fin = 1
             self.say(f'{self.nm(p)} active {it.d.name}{self.describe(it)}.')
             self.add(it); self.prio = p; self.passes = 0

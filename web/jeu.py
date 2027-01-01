@@ -200,7 +200,7 @@ class Jeu:
                 elif k == 'equip':
                     add('Équiper', act='obj', uid=a[1], nom=g.objs[a[1]].d.name)
                 elif k == 'emp':
-                    add('Renforcer (Empower)', act='obj', uid=a[1], nom=g.objs[a[1]].d.name)
+                    add('Épuiser une unité, en redresser une' if g.objs[a[1]].d.name == 'Riven, Deserter' else 'Renforcer (Empower)', act='obj', uid=a[1], nom=g.objs[a[1]].d.name)
                 elif k == 'leg':
                     add('Utiliser la Forge' if a[1] == 'forge' else 'Utiliser ta légende', act='leg', nom=g.leg[0].name)
                 else:
@@ -215,7 +215,7 @@ class Jeu:
             T = {'mulligan': 'Mulligan : quelle carte remettre ?', 'target': 'Choisis une cible', 'mover': 'Déplacer aussi ?', 'discard': 'Défausse une carte', 'order': 'Quelle carte piocher en premier ?',
                  'pick': 'Choisis une carte', 'snatch': 'Choisis une carte de sa main', 'cull': 'Quelle unité sacrifier ?', 'assign': f'Dégâts à répartir ({it}) : qui d’abord ?', 'loc': 'Où la jouer ?', 'tokloc': 'Où créer le jeton ?',
                  'showdown': 'Quel affrontement d’abord ?', 'trigorder': 'Quel effet d’abord ?', 'mode': 'Choisis un effet', 'spendbuff': 'Quel buff dépenser ?', 'source': 'Payer la puissance avec ?',
-                 'showoff': 'Montrer une carte ?', 'sacrifice': 'Quelle unité sacrifier ?', 'fatigue': 'Quelle unité épuiser ?'}.get(kind, 'Choisis')
+                 'showoff': 'Montrer une carte ?', 'sacrifice': 'Quelle unité sacrifier ?', 'fatigue': 'Quelle unité épuiser ?', 'coutequip': 'Équiper : payer comment ?'}.get(kind, 'Choisis')
             sk = ''
             if kind == 'target':
                 k = len(it.tg) - 1; sk = g.tslots(it)[k].k
@@ -228,6 +228,8 @@ class Jeu:
                     add(it[a].d.name, act='carte', nom=it[a].d.name)
                 elif kind == 'mode':
                     add(MODES.get((it.key, a), f'Effet {a}'), act='non')
+                elif kind == 'coutequip':
+                    add(('Recycler une rune (1 puissance)', 'Épuiser une unité')[a], act='non')
                 elif kind == 'source':
                     add({'or': 'Un jeton Gold', 'rune': 'Recycler une rune', 'legende': 'Épuiser ta légende'}[a], act='non')
                 elif kind == 'showoff':

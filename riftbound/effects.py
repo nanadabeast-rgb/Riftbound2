@@ -994,15 +994,15 @@ def _(g, it):
 
 
 def renforcable(g, it, o, tg):
-    """Parmi nos cartes, seules Steel Paws et Kayle changent quand elles sont renforcées."""
-    return o.loc == g.here(it) and (o.d.name == 'Steel Paws' and not o.emp or o.d.name == 'Kayle, Justified' and o.emp < 3)
+    """Parmi nos cartes, seules Steel Paws, Kharox et Kayle changent quand elles sont renforcées."""
+    return o.loc == g.here(it) and (o.d.name in ('Steel Paws', 'Kharox') and not o.emp or o.d.name == 'Kayle, Justified' and o.emp < 3)
 
 
 @trig('tornado', S('o', renforcable), may=1, cond=lambda g, o, x: x and x[2] == 'fd')
 def _(g, it):
     o = one(g, it, 0)
     if o:
-        o.emp += 1; o.tor = 1; g.say(f"{o.d.name} est renforcé jusqu'à la fin du tour ({g.mt(o)}).")
+        o.emp += 1; o.tor = 1; g.say(f"{o.d.name} est renforcé jusqu'à la fin du tour ({g.mt(o)})."); g.ev += 1; g.fire(o, 'emp')
 
 
 @trig('barbara', S('g', en), cond=lambda g, o, x: sum(g.rdy[o.ctl]) + sum(g.exh[o.ctl]) >= 7)
@@ -1030,6 +1030,23 @@ def _(g, it):
 @trig('goodstuff')
 def _(g, it):
     g.discard(it.ctl, it); g.draw(it.ctl, 3)
+
+
+@trig('faefolk')
+def _(g, it):
+    g.channel(it.ctl, 2, 1); g.draw(it.ctl)
+
+
+@trig('riven')
+def _(g, it):
+    o = src(g, it)
+    if o:
+        g.pump(o, 1)
+
+
+@trig('rakel')
+def _(g, it):
+    g.predict(it.ctl, 1, it)
 
 
 @trig('returnself')
@@ -1161,6 +1178,28 @@ def _(g, it):
         o.emp = 1; g.say(f'{o.d.name} est renforcé ({g.mt(o)}).')
 
 
+@abil('riven', U, cost='unite')
+def _(g, it):
+    o = one(g, it, 0)
+    if o:
+        o.ex = 0; g.say(f'{o.d.name} est redressé.')
+
+
+@abil('kharox', cost=(6, 2, 0))
+def _(g, it):
+    o = src(g, it)
+    if o and not o.emp:
+        o.emp = 1; g.say('Kharox est renforcé.'); g.ev += 1; g.fire(o, 'emp')
+
+
+@trig('kharox')
+def _(g, it):
+    p = it.ctl; q = 1 - p; g.mill(q, 3)
+    i = g.ask(p, 'pick', [i for i in g.uniq(g.trash[q]) if g.cdef[i].typ == 'U'] + [None], it)
+    if i is not None:
+        g.trash[q].remove(i); g.qplay(p, i, 'trash', 2)
+
+
 @abil('azir', cost=(1, 0, 0))
 def _(g, it):
     g.token(it.ctl, 'Sand Soldier', it.ctl)
@@ -1205,6 +1244,7 @@ on('Janna, Savior', play='janna')
 on("Kai'Sa, Survivor", conquer='draw1')
 on('Kennen, Keeper of Balance', play='kennen', attack='kennen')
 on("Kha'Zix, Mutating Horror", attack='khazix', defend='khazix')
+on('Kharox', emp='kharox')
 on('Lecturing Yordle', play='draw1')
 on('Maddened Marauder', play='marauder')
 on('Mischievous Marai', play='marai')
@@ -1227,6 +1267,7 @@ on('Sprite Fountain', play='fountain', die='fountain')
 on('Stalwart Goatherd', play='goatherd')
 on('The Empyrean', play='empyrean')
 on('The Good Stuff', play='goodstuff', hold='returnself')
+on('Tasty Faefolk', die='faefolk')
 on('Thousand-Tailed Watcher', play='watcher')
 on('Tideturner', play='tide')
 on('Traveling Merchant', move='merchant')

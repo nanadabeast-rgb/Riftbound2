@@ -364,6 +364,31 @@
   "hasErrata": false,
   "effectText": null
  },
+ "Blade of the Exile": {
+  "cardCode": "rad-150-167",
+  "name": "Blade of the Exile",
+  "subtitle": null,
+  "fullName": "Blade of the Exile",
+  "domains": [
+   "Calm",
+   "Chaos"
+  ],
+  "cardType": "Gear",
+  "cardTypeLabels": [
+   "Gear",
+   "Signature"
+  ],
+  "tags": [
+   "Equipment",
+   "Riven"
+  ],
+  "energy": 3,
+  "power": 1,
+  "might": 3,
+  "abilityEffective": "[Equip] — [A] or exhaust a friendly unit. (Pay the cost: Attach this to a unit you control.)",
+  "hasErrata": false,
+  "effectText": "[Ganking]"
+ },
  "Blood Rush": {
   "cardCode": "sfd-003-221",
   "name": "Blood Rush",
@@ -1832,6 +1857,29 @@
   "hasErrata": false,
   "effectText": null
  },
+ "Kharox": {
+  "cardCode": "ven-114-166",
+  "name": "Kharox",
+  "subtitle": null,
+  "fullName": "Kharox",
+  "domains": [
+   "Chaos"
+  ],
+  "cardType": "Unit",
+  "cardTypeLabels": [
+   "Unit"
+  ],
+  "tags": [
+   "Spirit",
+   "Shadow Isles"
+  ],
+  "energy": 6,
+  "power": null,
+  "might": 5,
+  "abilityEffective": "[Empower] [6][C][C] ([6][C][C]: Empower me. Use only if not Empowered.)\nWhen I become [Empowered], choose an opponent. They [Burn 3]. Then you may do this: Choose a unit in their trash and play it, ignoring its cost. (To Burn 3, they put the top 3 cards of their Main Deck into their trash.)",
+  "hasErrata": false,
+  "effectText": null
+ },
  "Lecturing Yordle": {
   "cardCode": "ogn-087-298",
   "name": "Lecturing Yordle",
@@ -2366,6 +2414,26 @@
   "hasErrata": false,
   "effectText": null
  },
+ "Rakelstake": {
+  "cardCode": "rad-165-167",
+  "name": "Rakelstake",
+  "subtitle": null,
+  "fullName": "Rakelstake",
+  "domains": [
+   "Colorless"
+  ],
+  "cardType": "Battlefield",
+  "cardTypeLabels": [
+   "Battlefield"
+  ],
+  "tags": null,
+  "energy": null,
+  "power": null,
+  "might": null,
+  "abilityEffective": "For each player, the first time they play a unit or gear here each turn, they [Predict]. (They look at the top card of their Main Deck. They may recycle it.)",
+  "hasErrata": false,
+  "effectText": null
+ },
  "Rampage": {
   "cardCode": "ven-083-166",
   "name": "Rampage",
@@ -2618,6 +2686,29 @@
   "power": null,
   "might": null,
   "abilityEffective": "[Empower] costs of your units here cost [1] or [A] less.",
+  "hasErrata": false,
+  "effectText": null
+ },
+ "Riven, Deserter": {
+  "cardCode": "rad-114-167",
+  "name": "Riven",
+  "subtitle": "Deserter",
+  "fullName": "Riven, Deserter",
+  "domains": [
+   "Chaos"
+  ],
+  "cardType": "Unit",
+  "cardTypeLabels": [
+   "Unit",
+   "Champion"
+  ],
+  "tags": [
+   "Riven"
+  ],
+  "energy": 5,
+  "power": 1,
+  "might": 5,
+  "abilityEffective": "When another friendly unit becomes exhausted, give me +1 [S] this turn.\nExhaust a friendly unit: Ready a unit. Use this ability only once each turn.",
   "hasErrata": false,
   "effectText": null
  },
@@ -3124,6 +3215,29 @@
   "hasErrata": false,
   "effectText": null
  },
+ "Tasty Faefolk": {
+  "cardCode": "ogn-075-298",
+  "name": "Tasty Faefolk",
+  "subtitle": null,
+  "fullName": "Tasty Faefolk",
+  "domains": [
+   "Calm"
+  ],
+  "cardType": "Unit",
+  "cardTypeLabels": [
+   "Unit"
+  ],
+  "tags": [
+   "Fae",
+   "Bandle City"
+  ],
+  "energy": 7,
+  "power": null,
+  "might": 6,
+  "abilityEffective": "[Accelerate] (You may pay [1][C] as an additional cost to have me enter ready.)\n[Deathknell] — Channel 2 runes exhausted and draw 1. (When I die, get the effect.)",
+  "hasErrata": false,
+  "effectText": null
+ },
  "Temporal Breach": {
   "cardCode": "ven-066-166",
   "name": "Temporal Breach",
@@ -3183,6 +3297,29 @@
   "power": null,
   "might": 8,
   "abilityEffective": "[Show Off] a card. (As you play me, you may reveal a card from hand or pick another friendly one.)\nWhen you play me, if you showed off a card, [Predict] equal to its Power cost, then draw 2. (Look at that many cards from your Main Deck. Recycle any of them and put the rest back in any order.)",
+  "hasErrata": false,
+  "effectText": null
+ },
+ "The Exile": {
+  "cardCode": "rad-149-167",
+  "name": "The Exile",
+  "subtitle": null,
+  "fullName": "The Exile",
+  "domains": [
+   "Calm",
+   "Chaos"
+  ],
+  "cardType": "Legend",
+  "cardTypeLabels": [
+   "Legend"
+  ],
+  "tags": [
+   "Riven"
+  ],
+  "energy": null,
+  "power": null,
+  "might": null,
+  "abilityEffective": "Units you play to battlefields you control enter ready.",
   "hasErrata": false,
   "effectText": null
  },

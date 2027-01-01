@@ -560,7 +560,7 @@ def flip(g, p, d):
             and not (o.unt or o.d.nochoose)]
     if d.typ == 'U':
         m = d.M + (d.assault if atk else d.shield); r = outcome(a + m, b, ha + m, hb, atk)
-        if d.name == 'Tornado Warrior' and any(o.d.name == 'Steel Paws' and not o.emp for o in g.units(sd.loc, p)):
+        if d.name == 'Tornado Warrior' and any(o.d.name in ('Steel Paws', 'Kharox') and not o.emp for o in g.units(sd.loc, p)):
             r = outcome(a + m + 7, b, ha + m + 7, hb, atk)      # Steel Paws passe à 7
         if g.plan and d.name == 'Tideturner':         # échange de place avec ma plus forte unité d'ailleurs
             x = max([0] + [g.mt(o) for o in g.units(ctl=p) if o.loc != sd.loc])
@@ -871,13 +871,25 @@ class Simple:
             return self.w.leg if a[1] == 'azir' else 2 if a[1] == 'forge' else .5 if any(
                 o.ctl == p and not o.ex and o.d.typ == 'U' for o in g.objs.values()) else BAD
         if k == 'emp':
-            return self.w.emp
+            return self.redresse(g, p) if g.objs[a[1]].d.name == 'Riven, Deserter' else self.w.emp
         if k == 'hide':
             d = g.cdef[a[1]]
             if a[1] == g.champ[p]:
                 return -1
             return self.w.cache + self.w.c.get('h:' + d.name, 0) + (self.w.caches if d.typ == 'S' else 0) if sum(g.rdy[p]) + sum(g.exh[p]) > 2 else -1
         return 0
+
+    def redresse(self, g, p):
+        """Riven : épuiser une petite unité prête (Innovator d'abord, qui rapporte) pour redresser ma plus grosse unité épuisée."""
+        P = [o for o in g.units(ctl=p) if not o.ex]; F = [g.mt(o) for o in g.units(ctl=p) if o.ex]
+        inno = any(o.d.name == 'Reckless Innovator' for o in P)
+        if F and P and max(F) > min(g.mt(o) for o in P):
+            return .4 * (max(F) - min(g.mt(o) for o in P)) + inno
+        return .8 if inno else BAD
+
+    def c_coutequip(self, g, p, opts, it):
+        """Blade of the Exile : 0 payer une rune, 1 épuiser une unité (petite, ou Innovator)."""
+        return int(any(o.d.name == 'Reckless Innovator' or g.mt(o) <= 2 for o in g.units(ctl=p) if not o.ex))
 
     der = 1               # 0 : ancien joueur, qui laissait perdre ses cartes cachées avec leur champ (pour mesurer)
     im = None             # poids appris sur les parties du joueur avancé (imite.py)
@@ -1035,7 +1047,7 @@ class Simple:
                 h = g.mt(o) - o.dmg
                 sc.append(val(g, o) * .9 if o.ctl != p and 3 < h <= 6 else tval(g, p, it, fam, v, o))
             elif fam == 'own':
-                if n in ('mate', 'portal', 'arise2'):
+                if n in ('mate', 'portal', 'arise2', 'riven'):
                     sc.append((g.mt(o) * .2 + (1 if o.ex else 0)) * (1 if o.ctl == p else -1))
                 elif o.d.typ == 'U':
                     m = g.objs[it.src].d.mb if n in ('equip', 'quick') and it.src in g.objs else 2
@@ -1204,7 +1216,7 @@ class Simple:
 
     def c_fatigue(self, g, p, opts, it):
         """Unité à épuiser (Life from Stone) : une qui n'attaquera pas, sur un champ de préférence."""
-        return min(range(len(opts)), key=lambda i: (g.objs[opts[i]].loc < 2, g.mt(g.objs[opts[i]])))
+        return min(range(len(opts)), key=lambda i: (g.objs[opts[i]].d.name != 'Reckless Innovator', g.objs[opts[i]].loc < 2, g.mt(g.objs[opts[i]])))
 
     def c_assign(self, g, p, opts, n):
         def s(u):
@@ -1289,5 +1301,5 @@ TF = {'kennen': ('stun', 0), 'vi': ('stun', 0), 'tracker': ('dmg', 1), 'marai': 
       'bedevil': ('bounce', 0), 'marauder': ('shove', 0), 'janna': ('shove', 0), 'evelynn': ('shove', 0),
       'blind': ('shove', 0), 'morde': ('kill', 0), 'akshan': ('gear', 0), 'goatherd': ('gear', 0),
       'azir': ('own', 0), 'mate': ('own', 0), 'rookie': ('own', 0), 'armory': ('own', 0), 'portal': ('own', 0),
-      'quick': ('own', 0), 'equip': ('own', 0), 'weapon': ('own', 0), 'forge': ('own', 0), 'arise2': ('own', 0),
+      'quick': ('own', 0), 'equip': ('own', 0), 'weapon': ('own', 0), 'forge': ('own', 0), 'arise2': ('own', 0), 'riven': ('own', 0),
       'fortified': ('own', 2), 'tide': ('own', 0), 'tornado': ('own', 0), 'barbara': ('gear', 0)}

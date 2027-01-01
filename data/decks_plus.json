@@ -1,0 +1,40 @@
+{
+ "Riven": {
+  "legend": "The Exile",
+  "source": "Ritualo, Undefeated Riven Deck Profile",
+  "champion": "Riven, Deserter",
+  "runes": {
+   "Chaos": 9,
+   "Calm": 3
+  },
+  "battlefields": [
+   "Zaun Warrens",
+   "Hunters' Circle",
+   "Rakelstake"
+  ],
+  "main": {
+   "Life from Stone": 3,
+   "Defy": 3,
+   "Abandon": 1,
+   "Bedeviling Stranger": 2,
+   "Scuttle Crab": 2,
+   "Tideturner": 2,
+   "Traveling Merchant": 2,
+   "Switcheroo": 3,
+   "Reckless Innovator": 3,
+   "Up from the Deep": 3,
+   "Blade of the Exile": 3,
+   "The Good Stuff": 3,
+   "Astral Heron": 3,
+   "Soulgorger": 3,
+   "Baron Nashor": 3
+  },
+  "side": {
+   "Gust": 2,
+   "Tornado Warrior": 2,
+   "Star-Crossed": 2,
+   "Kharox": 2,
+   "Tasty Faefolk": 2
+  }
+ }
+}

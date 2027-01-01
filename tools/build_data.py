@@ -30,6 +30,10 @@ for b in re.split(r'\n### ',sec)[1:]:
       runes={r.split(' ')[1]:int(r.split(' ')[0]) for r in runes.split(', ')},
       battlefields=[get(x) for x in re.search(r'Terrains : (.+)\.',body)[1].split(', ')],
       main=lst(re.search(r'Deck : (.+)',body)[1]),side=lst(re.search(r'Side : (.+)',body)[1]))
+# decks ajoutés depuis par le joueur (même forme que decks.json)
+for k,d in json.load(open(R+'/data/decks_plus.json',encoding='utf8')).items():
+    for n in [d['legend'],d['champion']]+d['battlefields']+list(d['main'])+list(d['side']): assert get(n)==n,n
+    decks[k]=d
 # les cartes des anciennes listes restent connues, pour relire les parties déjà sauvegardées
 for v in json.load(open(R+'/data/anciens.json',encoding='utf8')).values():
     for d in v.values():
