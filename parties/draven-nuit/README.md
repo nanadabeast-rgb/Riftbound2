@@ -38,6 +38,7 @@ Tous les chiffres sont dans `chiffres.txt`. Ces liens ne prouvent pas une cause 
 | Vex, Diana | rien | rien | aucun plan utile trouvé |
 
 Contre Fiora, entre deux joueurs forts et sur les mêmes 233 parties : 42 % → 52 % (+10 ± 8).
+Contre Rek'Sai, même contrôle : 77 % → 82 % (+5 ± 7) : même sens que le joueur rapide, mais pas prouvé seul.
 Ne pas retirer Edge of Night de la liste de base : −1,9 ± 1,6 contre Vex, rien de net contre Diana, Azir, Kennen et Kai'Sa.
 Détail dans `side-controle.txt`.
 
@@ -47,3 +48,4 @@ Détail dans `side-controle.txt`.
 - `fortes-ancienne-regle.jsonl.gz` : 400 parties jouées avant la correction des runes, non comptées dans le tableau.
 - `side-rapides.jsonl.gz` : 40 000 parties rapides avec des échanges au hasard.
 - `fortes-side-fiora.jsonl.gz` : 233 parties fortes avec le side contre Fiora.
+- `fortes-side-reksai.jsonl.gz` : 233 parties fortes avec le side contre Rek'Sai.
