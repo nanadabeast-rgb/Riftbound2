@@ -31,10 +31,19 @@ Tous les chiffres sont dans `chiffres.txt`. Ces liens ne prouvent pas une cause 
 
 ## Side
 
-Mesuré avec le joueur rapide seulement, sur des graines nouvelles. Voir `side-controle.txt`.
+| Contre | Retirer | Mettre | Gain (joueur rapide) |
+|---|---|---|---|
+| Fiora | 2 Edge of Night | Ferrous Forerunner, Bedeviling Stranger | +4,9 ± 1,6 |
+| Rek'Sai | 2 Spinning Axe, Long Sword, Kha'Zix | 2 Gust, Reckless Innovator, Ferrous Forerunner | +5,8 ± 1,1 |
+| Vex, Diana | rien | rien | aucun plan utile trouvé |
+
+Contre Fiora, entre deux joueurs forts et sur les mêmes 233 parties : 42 % → 52 % (+10 ± 8).
+Ne pas retirer Edge of Night de la liste de base : −1,9 ± 1,6 contre Vex, rien de net contre Diana, Azir, Kennen et Kai'Sa.
+Détail dans `side-controle.txt`.
 
 ## Fichiers
 
 - `fortes.jsonl.gz` : 935 parties, nouvelle règle. `fortes-sans-reglages.jsonl.gz` : 468 parties de contrôle.
 - `fortes-ancienne-regle.jsonl.gz` : 400 parties jouées avant la correction des runes, non comptées dans le tableau.
 - `side-rapides.jsonl.gz` : 40 000 parties rapides avec des échanges au hasard.
+- `fortes-side-fiora.jsonl.gz` : 233 parties fortes avec le side contre Fiora.
