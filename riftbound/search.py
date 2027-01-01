@@ -256,6 +256,8 @@ class Search:
             return False
         if kind == 'target' and it.kind == 'card' and o in g.objs and it.d.typ == 'S' and FX.get(it.d.name, ('',))[0] == 'dmg':
             return g.objs[o].ctl == p
+        if kind == 'target' and it.kind == 'card' and FX.get(it.d.name, ('',))[0] == 'counter' and any(c.uid == o and c.ctl == p for c in g.chain):
+            return True
         if kind == 'target' and it.kind == 'card' and o in g.objs and it.d.name in ('Discipline', 'Stupefy', 'Smoke Screen'):
             return (g.objs[o].ctl == p) != (it.d.name == 'Discipline')
         return kind in ('main', 'focus', 'react') and self.vain(g, p, kind, o)
@@ -382,6 +384,8 @@ class Search:
             l = next((l for l in g.bfl() if g.bf[l].fd and g.bf[l].fd[0] == o[1]), -1)     # dévoilé loin du combat, sans effet
             return l >= 0 and g.sd is not None and g.sd.loc != l and not g.has(l, 1 - p)
         fam = FX.get(g.cdef[o[1]].name, ('',))[0] if o[0] == 'play' else ''
+        if self.util > 1 and fam == 'counter' and g.cdef[o[1]].typ == 'S':
+            return not any(c.ctl != p and c.kind == 'card' and c.d.typ == 'S' for c in g.chain)       # ne jamais contrer son propre sort
         if self.util > 1 and fam == 'dmg' and g.cdef[o[1]].typ == 'S':
             # dégâts sans cible adverse : ils ne toucheraient que mes propres unités
             return not any(x.ctl != p and (x.loc >= 2 or g.cdef[o[1]].name not in ('Hextech Ray', 'Get Excited!', 'Sky Splitter', 'Smite')) for x in g.units())

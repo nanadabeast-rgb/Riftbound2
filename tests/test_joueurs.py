@@ -435,3 +435,15 @@ def test_sort_de_degats_sur_les_miens():
     L, g, s = plan("Kai'Sa"); u = L.put('Plundering Poro', 0, 2); L.put('Sand Soldier', 1); L.hand('Hextech Ray'); m = make('mc:n=2,rep=1,util=2,plan=2', 1)
     o = next(a for a in g.acts(0) if a[0] == 'play' and g.cdef[a[1]].name == 'Hextech Ray'); assert m.interdit(g, 0, 'main', o, None)
     L.put('Sand Soldier', 1, 2); assert not m.interdit(g, 0, 'main', o, None) and L.alive(u)
+
+
+def test_contrer_son_propre_sort():
+    """Vex, tour 13 (partie de l'utilisateur, 1er janvier) : Claude avait joué Defy sur sa propre Discipline."""
+    from types import SimpleNamespace as N
+    from riftbound.agents import make
+    L, g, s = plan('Vex'); u = L.put('Mega-Mech', 0, 2); h = L.hand('Defy'); m = make('mc:n=2,rep=1,util=2,plan=2', 1)
+    for q in (0, 1):
+        i = g.mk(q, L.new('Discipline', q), 'hand'); g.chain = [i]
+        assert m.interdit(g, 0, 'react', ('play', h, 'hand'), None) == (q == 0)
+        assert bool(m.interdit(g, 0, 'target', i.uid, N(kind='card', d=CARDS['Defy']))) == (q == 0)
+    g.chain = []
