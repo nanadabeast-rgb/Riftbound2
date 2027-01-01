@@ -353,6 +353,10 @@ class Search:
         """Sort de force joué depuis la main alors que rien ne menace : il servirait mieux plus tard."""
         if self.util > 1 and kind == 'main' and o[0] == 'hide':
             return cache_vaine(g, p, o[1], o[2])
+        if self.util > 1 and kind == 'main' and o[0] == 'move' and o[1] < 2:
+            # reculer ma seule unité d'un champ où ma carte est cachée : le champ et la carte seraient perdus pour rien
+            u = [x for x in g.units(ctl=p) if x.loc >= 2 and not x.ex]
+            return bool(u) and all(len(g.units(x.loc, p)) == 1 and g.bf[x.loc].fd and g.bf[x.loc].fd[1] == p for x in u)
         if kind == 'react' and o[0] == 'play' and o[2] == 'fd' and offrande(g, p, o[1]) > 0:
             return False
         if kind in ('focus', 'react') and o[0] == 'play' and o[2] == 'fd' and any(

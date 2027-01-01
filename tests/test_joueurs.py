@@ -340,6 +340,15 @@ def test_carte_cachee_devoilee_avant_de_perdre_le_champ():
     e.stun = 1; assert derniere(g, 0, 'focus', o) == -1
 
 
+def test_ne_pas_abandonner_sa_carte_cachee():
+    """Reculer la seule unité d'un champ où ma carte est cachée la perdrait pour rien. Permis s'il y a une deuxième unité."""
+    L, g, s = plan('Draven'); r = Search(1, util=2); L.put('Noxus Hopeful', 0, 2); g.bf[2].ctl = 0
+    assert not r.interdit(g, 0, 'main', ('move', 0), None)
+    g.bf[2].fd = (L.new('Edge of Night', 0), 0, 0); assert r.interdit(g, 0, 'main', ('move', 0), None)
+    assert not r.interdit(g, 0, 'main', ('move', 3), None)
+    L.put('Vex, Apathetic', 0, 2); assert not r.interdit(g, 0, 'main', ('move', 0), None)
+
+
 def test_joueur_appris():
     """im=1,wf=1 : la partie se joue jusqu'au bout avec des coups légaux, et l'estimation change avec le score et la carte cachée."""
     from riftbound import store, value as V

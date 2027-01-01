@@ -92,3 +92,9 @@
 - Horizon de deux tours : moins bon (43,6 % ± 5,7). Interdire de reculer d'un champ tenu : -7,5 ± 11,2, donc pas une erreur démontrée.
 - Joueur fort : `mc:n=12,rep=2,deep=4,plus=4,plan=2,fin=600,util=2,im=1,wf=1`.
 - Parties : `parties/entrainement/` (2439 parties d'entraînement, 24 finales rejugées, une partie lisible).
+
+## Réflexion maximale (`tools/reflexion.py`)
+
+Chaque décision importante est jouée jusqu'à la fin par deux joueurs avancés, 16 à 64 fois par coup. Environ 40 minutes par partie.
+Draven contre Fiora, graine 20270101 : 8-3, voir `parties/entrainement/draven-fiora.md`. Le gain de niveau n'est pas mesuré (une seule partie).
+Fautes corrigées : carte cachée perdue avec son champ (Cull the Weak, puis recul de la dernière unité).
