@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Riftbound contre Claude</title>
+<meta name="claude:search" content="Un jeu de cartes Riftbound à un contre un, à jouer sur téléphone contre l'ordinateur. On choisit un des huit decks, on joue ses cartes, on prend les champs de bataille et on vise huit points. Plateau sombre avec les images des cartes, journal, retour en arrière et signalement des erreurs de l'adversaire.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="accueil">
+  <header><h1>Riftbound contre Claude</h1><p>Premier à 8 points. Claude ne voit ni ta main, ni ta pioche.</p></header>
+  <section id="duel"></section>
+  <p id="quoi">Ton deck</p>
+  <section id="decks"></section>
+  <section id="regl">
+    <label for="niveau">Niveau<select id="niveau"><option value="fort">Fort</option><option value="normal">Normal</option><option value="rapide">Rapide (plus faible)</option></select></label>
+    <label for="premier">Qui commence<select id="premier"><option value="-1">Au hasard</option><option value="0">Toi</option><option value="1">Claude</option></select></label>
+  </section>
+  <div id="charge"><i></i><span>Chargement du jeu…</span></div>
+  <div id="lancer"><button id="reprise" hidden>Reprendre</button><button id="jouer" class="fort" disabled>Jouer</button></div>
+  <p id="bilan"></p>
+</main>
+<main id="table" hidden>
+  <section id="lui" class="camp"></section>
+  <section id="b1" class="base"></section>
+  <section id="champs"></section>
+  <section id="b0" class="base"></section>
+  <section id="moi" class="camp"></section>
+  <section id="ask" aria-live="polite"><div id="titre"></div><div id="choix"></div></section>
+  <section id="main"></section>
+  <div id="bandeau" hidden></div>
+</main>
+<div id="voile" hidden><div id="feuille" role="dialog" aria-modal="true"></div></div>
+<script src="app.js"></script></body></html>

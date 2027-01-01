@@ -98,3 +98,8 @@
 Chaque décision importante est jouée jusqu'à la fin par deux joueurs avancés, 16 à 64 fois par coup. Environ 40 minutes par partie.
 Draven contre Fiora, graine 20270101 : 8-3, voir `parties/entrainement/draven-fiora.md`. Le gain de niveau n'est pas mesuré (une seule partie).
 Fautes corrigées : carte cachée perdue avec son champ (Cull the Weak, puis recul de la dernière unité).
+
+## Jouer contre Claude sur téléphone (`web/`)
+
+Page web privée : le moteur et le joueur fort tournent dans le navigateur, compilés en WebAssembly, environ deux fois plus lents qu'ici.
+Essais : 490 parties avec un humain qui joue au hasard, sans erreur ni secret montré ; parties entières dans la page sur un petit écran.
