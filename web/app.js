@@ -6,7 +6,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const IMG = {}, url = n => IMG[slug(n)] || '', bg = n => url(n) ? `background-image:url(${url(n)})` : '';
 const lire = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const ecrire = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const DECKS = { Draven: 'Glorious Executioner', Fiora: 'Grand Duelist', "Kai'Sa": 'Daughter of the Void', "Rek'Sai": 'Void Burrower', Azir: 'Emperor of the Sands', Diana: 'Scorn of the Moon', Vex: 'Gloomist', Kennen: 'Heart of the Tempest', Riven: 'The Exile', 'Kennen Mid Range': 'Heart of the Tempest' };
+const DECKS = { Draven: 'Glorious Executioner', Fiora: 'Grand Duelist', "Kai'Sa": 'Daughter of the Void', "Rek'Sai": 'Void Burrower', Azir: 'Emperor of the Sands', Diana: 'Scorn of the Moon', Vex: 'Gloomist', Kennen: 'Heart of the Tempest', 'Kennen Mid Range': 'Heart of the Tempest', Riven: 'The Exile' };
 const nomDeck = d => d === 'Kennen' ? 'Kennen Nashor' : d;
 let CONS = {};
 let cat = null, conf = Object.assign({ moi: 'Draven', lui: 'Fiora', niveau: 'fort', premier: '-1', vitesse: 900 }, lire('rb-conf')), cote = 'moi';
@@ -20,7 +20,7 @@ function accueil() {
   $('decks').innerHTML = Object.keys(DECKS).map(d => `<button data-d="${esc(d)}" class="${conf[cote] === d ? 'on' : ''}" style="${bg(DECKS[d])}"><span>${esc(nomDeck(d))}</span></button>`).join('');
   const k = CONS[conf.moi]?.[conf.lui]; $('conseil').hidden = !k; $('conseil').textContent = `Conseils : ${nomDeck(conf.moi)} contre ${nomDeck(conf.lui)}`;
   $('niveau').value = conf.niveau; $('premier').value = conf.premier;
-  const s = lire('rb-partie'); $('reprise').hidden = !s; $('reprise').disabled = !cat;
+  const s = lire('rb-partie3'); $('reprise').hidden = !s; $('reprise').disabled = !cat;
   if (s) $('reprise').textContent = `Reprendre (${s.pts.join('-')})`;
   const b = lire('rb-bilan') || []; $('bilan').textContent = b.length ? `Tes parties finies : ${b.filter(x => x.g).length} victoire(s) sur ${b.length}.` : '';
 }
@@ -32,7 +32,7 @@ $('jouer').onclick = () => {
   debut(); pid = 'p' + Date.now(); ecrire('rb-suivi', { pid, notes });
   envoi({ t: 'neuve', moi: conf.moi, lui: conf.lui, niveau: conf.niveau, graine, premier });
 };
-$('reprise').onclick = () => { const s = lire('rb-partie'), v = lire('rb-suivi') || {}; debut(); pid = v.pid || 'p' + Date.now(); notes = v.notes || []; envoi({ t: 'reprendre', txt: JSON.stringify(s) }); };
+$('reprise').onclick = () => { const s = lire('rb-partie3'), v = lire('rb-suivi') || {}; debut(); pid = v.pid || 'p' + Date.now(); notes = v.notes || []; envoi({ t: 'reprendre', txt: JSON.stringify(s) }); };
 function debut() { E = Q = sel = null; file = []; vuLog = -1; notes = []; fini = false; $('accueil').hidden = true; $('table').hidden = false; for (const i of ['lui', 'b1', 'champs', 'b0', 'moi', 'main']) $(i).innerHTML = ''; }
 
 /* ---------- moteur */
@@ -45,8 +45,8 @@ W.onmessage = ({ data: d }) => {
   else if (d.t === 'etape') { file.push(d.e); defile(); }
   else if (d.t === 'etat') {
     sauve = JSON.parse(d.sauve); file.push(d.e); file[file.length - 1].bout = true; defile();
-    if (sauve.fini) { ecrire('rb-partie', null); if (!fini) { fini = true; ecrire('rb-bilan', [...(lire('rb-bilan') || []), { g: d.e.gagne, moi: conf.moi, lui: conf.lui }].slice(-200)); garder(); relu = { part: 0 }; W.postMessage({ t: 'relire', txt: d.sauve }); } }
-    else ecrire('rb-partie', sauve);
+    if (sauve.fini) { ecrire('rb-partie3', null); if (!fini) { fini = true; ecrire('rb-bilan', [...(lire('rb-bilan') || []), { g: d.e.gagne, moi: conf.moi, lui: conf.lui }].slice(-200)); garder(); relu = { part: 0 }; W.postMessage({ t: 'relire', txt: d.sauve }); } }
+    else ecrire('rb-partie3', sauve);
   } else if (d.t === 'relu') { relu = d; montreRelu(); }
   else if (d.t === 'erreur') { attend = false; if (d.sauve) sauve = JSON.parse(d.sauve); erreur(d.msg); }
 };
@@ -88,7 +88,7 @@ function camp(j, p) {
   const r = DOM.map((c, i) => `<i style="--d:${c}"></i>`.repeat(j.pret[i]) + `<i class="e" style="--d:${c}"></i>`.repeat(j.epuise[i])).join(''), lg = peut(x => x.act === 'leg').length && !p;
   return `<button class="leg ${j.lex ? 'ex' : ''} ${lg ? 'peut' : ''}" data-c="${esc(j.legende)}" data-leg="${p}" style="${bg(j.legende)}" aria-label="Légende ${esc(j.legende)}"></button>
   <div class="pts"><b>${j.pts}</b><span class="pts">${Array.from({ length: 8 }, (_, i) => `<i class="${i < j.pts ? 'p' : ''}"></i>`).join('')}</span></div>
-  <div class="inf"><span class="runes" aria-label="Runes">${r}</span>${j.xp ? `<span>XP <b>${j.xp}</b></span>` : ''}${p ? `<span>Main <b>${j.main}</b></span>` : ''}</div>
+  <div class="inf"><span class="runes" aria-label="Runes">${r}</span>${j.energie ? `<span class="flot" aria-label="Énergie flottante">+${j.energie} énergie</span>` : ''}${j.xp ? `<span>XP <b>${j.xp}</b></span>` : ''}${p ? `<span>Main <b>${j.main}</b></span>` : ''}</div>
   ${p && j.champion ? `<button class="leg" style="border-radius:8px;${bg(j.champion)}" data-c="${esc(j.champion)}" aria-label="Champion ${esc(j.champion)}"></button>` : ''}
   <button class="mini" data-pile="${p}">${p ? 'Cartes' : 'Cartes'}</button>${p ? '<button class="mini" data-menu>Menu</button>' : ''}`;
 }

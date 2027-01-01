@@ -843,19 +843,22 @@ class Game:
                     b = max(ru, key=lambda i: (min(1, x[i] - rec.count(i) > 0), r[i] + x[i] - rec.count(i)))
                     rec.append(b)
         ex = []
-        for i in rec:          # runes à recycler : les épuisées d'abord, sinon on les épuise pour l'énergie
+        flot = 0
+        for i in rec:          # runes à recycler : les épuisées d'abord, sinon on les épuise pour l'énergie (règle 164.2)
             if x[i]:
                 x[i] -= 1
             else:
                 r[i] -= 1
                 if E:
                     E -= 1; ex.append(i)
+                else:          # énergie flottante : elle reste disponible jusqu'à la fin du tour (règle 167)
+                    self.pen[p] += 1; flot += 1
         while E:
             m = max(r); i = r.index(m); r[i] -= 1; x[i] += 1; E -= 1; ex.append(i)
         for i in rec:
             self.rdeck[p].insert(0, i)
         if rec:
-            self.say(f"{self.nm(p)} recycle {', '.join(FR[i] for i in rec)}.")
+            self.say(f"{self.nm(p)} recycle {', '.join(FR[i] for i in rec)}" + (f' et garde {flot} énergie flottante.' if flot else '.'))
         return True
 
     def cost(self, it):

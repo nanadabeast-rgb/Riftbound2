@@ -1,0 +1,179 @@
+{
+ "source": "Chiffres mesurés dans la nuit du 1er janvier : 400 parties entre deux joueurs forts et 80 000 parties rapides, toutes jouées par le programme. Ce sont des tendances, pas des certitudes.",
+ "Draven": {
+  "Fiora": {
+   "taux": "Match difficile : environ 42 % de victoires pour Draven (55 % en commençant, 28 % en second ; marge de 10 points).",
+   "gagner": [
+    "L'empêcher de tenir ses champs. Si elle marque 2 fois ou moins en tenant, Draven gagne presque toujours. À partir de 3 fois, il tombe vers 10 %.",
+    "Tenir toi-même au moins 3 fois : environ 3 victoires sur 4.",
+    "Gagner vite. Les parties de 16 tours ou plus sont très mauvaises pour toi (environ 1 sur 5).",
+    "Être devant en force sur la table au tour 6. C'est le meilleur signe de victoire."
+   ],
+   "cles": [
+    [
+     "Ferrous Forerunner",
+     "ta meilleure carte ici : même mort, il laisse deux Mech"
+    ],
+    [
+     "Reckless Innovator",
+     "donne un Gold ou une carte, surtout en second"
+    ],
+    [
+     "Rebuke",
+     "renvoie Kayle avant qu'elle soit au maximum, ou Fiora"
+    ],
+    [
+     "Bedeviling Stranger",
+     "casse un groupe de trois unités"
+    ]
+   ],
+   "premier": "Garde Rebuke, Ferrous Forerunner, Bedeviling Stranger, Pyke (Returned) et une unité pour le tour 1. Rends Edge of Night, Long Sword, Spinning Axe et Vex.",
+   "second": "Garde surtout Reckless Innovator, puis Ferrous Forerunner, Rebuke et Rek'Sai (Breacher). Rends Gust, Spinning Axe et Kha'Zix.",
+   "champ": "Black Rose Sanctum, nettement (environ 6 points de mieux que les deux autres).",
+   "menaces": [
+    "Repulse et Riposte : elles annulent ton gros combat. Attaque quand elle a peu de runes.",
+    "Elder Dragon au tour 11 ou 12 : ne mets pas toutes tes unités fortes en jeu juste avant.",
+    "Rift Herald : sa mort fait venir une autre grosse unité.",
+    "Kayle, Justified se renforce pour 3 énergies, jusqu'à trois fois ; ensuite la cibler coûte 3 puissances de plus. Règle-la tôt."
+   ],
+   "erreurs": [
+    "Jouer Edge of Night ou Long Sword trop tôt au lieu de poser une unité.",
+    "Cacher Evelynn dès le tour 2 : cela coûte une rune pour peu d'effet.",
+    "À 7 points pour elle, oublier qu'elle gagne au début de son tour si elle tient un champ."
+   ],
+   "side": [
+    "Retire Dockside Butcher, mets Ferrous Forerunner.",
+    "Retire Rek'Sai (Breacher), mets Bedeviling Stranger.",
+    "Retire Rengar et Kha'Zix, mets deux Star-Crossed."
+   ]
+  },
+  "Vex": {
+   "taux": "Match serré : environ 46 % pour Draven (52 % en commençant, 41 % en second ; marge de 10 points).",
+   "gagner": [
+    "Tenir un champ au moins 3 ou 4 fois. Avec 2 fois ou moins, tu gagnes moins d'une partie sur dix.",
+    "Gagner 4 combats ou plus : tu l'emportes dans au moins 2 parties sur 3.",
+    "Avoir 2 points d'avance au tour 8 : environ 3 victoires sur 4.",
+    "Garder une réponse pour Astral Heron : Switcheroo ou Gust."
+   ],
+   "cles": [
+    [
+     "Switcheroo",
+     "ta meilleure carte : renverse un combat contre Astral Heron"
+    ],
+    [
+     "Noxus Hopeful",
+     "de la force pour presque rien"
+    ],
+    [
+     "Rek'Sai, Breacher",
+     "bonne pression de début de partie"
+    ],
+    [
+     "Gust",
+     "renvoie une petite unité qui tient un champ"
+    ]
+   ],
+   "premier": "Garde Gust, Tideturner, Noxus Hopeful, Bedeviling Stranger, Vex et Switcheroo. Rends Dockside Butcher, Pyke (Returned) et Kai'Sa.",
+   "second": "Garde Reckless Innovator, Rek'Sai (Breacher) et Noxus Hopeful. Rends Kha'Zix, Evelynn, Kai'Sa et Vex.",
+   "champ": "Pas de réponse sûre : mes deux mesures se contredisent entre Forge of the Fluft et Black Rose Sanctum.",
+   "menaces": [
+    "Star-Crossed et Rebuke renvoient ton unité équipée : ne mets pas tout sur une seule.",
+    "Discipline gagne les combats serrés.",
+    "Ses cartes cachées : à partir du tour suivant, elles sont gratuites."
+   ],
+   "erreurs": [
+    "Finir le tour sans cacher Switcheroo quand une rune est libre.",
+    "Jouer Pyke (Returned) ou Kai'Sa trop tôt.",
+    "Laisser durer : la partie longue est pour Vex."
+   ],
+   "side": [
+    "Aucun échange mesuré comme utile : garde la liste de départ."
+   ]
+  },
+  "Diana": {
+   "taux": "Bon match : environ 69 % pour Draven (76 % en commençant, 62 % en second ; marge de 9 points).",
+   "gagner": [
+    "Gagner 3 combats suffit presque : environ 4 victoires sur 5.",
+    "Être rapide. Tu gagnes environ 78 % des parties courtes, mais seulement 39 % des longues.",
+    "Avoir nettement plus de force en jeu au tour 8, avant ses grosses unités."
+   ],
+   "cles": [
+    [
+     "Noxus Hopeful",
+     "la meilleure carte pour prendre de l'avance"
+    ],
+    [
+     "Rebuke",
+     "renvoie une unité chère qu'elle a mis longtemps à poser"
+    ],
+    [
+     "Vex, Apathetic",
+     "étourdit l'unité qu'elle joue"
+    ],
+    [
+     "Bedeviling Stranger",
+     "bon en défense"
+    ]
+   ],
+   "premier": "Garde Noxus Hopeful, Tideturner, Evelynn et Bedeviling Stranger. Rends Rek'Sai (Breacher), Pyke (Returned) et Reckless Innovator.",
+   "second": "Garde Rebuke, Dockside Butcher, Rek'Sai (Breacher) et Noxus Hopeful. Rends Kai'Sa.",
+   "champ": "Black Rose Sanctum de préférence, mais l'écart est petit.",
+   "menaces": [
+    "Moonfall : évite de mettre toutes tes unités au même endroit.",
+    "Baron Nashor : essaie de finir avant.",
+    "Ride the Wind et Stupefy changent un combat au dernier moment."
+   ],
+   "erreurs": [
+    "Garder Kai'Sa en main de départ.",
+    "Attendre : chaque tour de plus l'aide.",
+    "Attaquer avec trop peu d'écart quand elle a des runes libres."
+   ],
+   "side": [
+    "Aucun échange mesuré comme utile : garde la liste de départ."
+   ]
+  },
+  "Rek'Sai": {
+   "taux": "Très bon match : environ 78 % pour Draven (82 % en commençant, 74 % en second ; marge de 8 points).",
+   "gagner": [
+    "Poser des unités solides et gagner les combats : avec 4 combats gagnés, tu l'emportes presque toujours.",
+    "Marquer au moins 2 fois en tenant : environ 9 victoires sur 10.",
+    "Ne jamais lui laisser les deux champs au tour 8."
+   ],
+   "cles": [
+    [
+     "Ferrous Forerunner",
+     "de loin ta meilleure carte ici"
+    ],
+    [
+     "Noxus Hopeful",
+     "force rapide et pas chère"
+    ],
+    [
+     "Vex, Apathetic",
+     "bloque son unité fraîchement jouée"
+    ],
+    [
+     "Gust",
+     "bonne réponse à ses petites unités"
+    ]
+   ],
+   "premier": "Garde Ferrous Forerunner, Vex, Noxus Hopeful et Gust. Rends Dockside Butcher, Rengar, Long Sword et Spinning Axe.",
+   "second": "Garde Reckless Innovator, Ferrous Forerunner, Gust, Rek'Sai (Breacher) et Noxus Hopeful. Rends Kha'Zix, Spinning Axe et Kai'Sa.",
+   "champ": "Black Rose Sanctum ou Forge of the Fluft. Évite Hunters' Circle.",
+   "menaces": [
+    "Cull the Weak : garde une petite unité à sacrifier.",
+    "Imperial Decree : attention aux gros combats.",
+    "La double conquête dans le même tour."
+   ],
+   "erreurs": [
+    "Garder des équipements au lieu d'unités.",
+    "Laisser un champ vide : elle conquiert très vite."
+   ],
+   "side": [
+    "Retire Kha'Zix, mets Ferrous Forerunner.",
+    "Retire Rek'Sai (Breacher), mets Bedeviling Stranger.",
+    "Retire Edge of Night, mets Reckless Innovator."
+   ]
+  }
+ }
+}

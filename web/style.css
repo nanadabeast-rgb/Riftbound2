@@ -87,3 +87,5 @@ p{margin:0}
 #cons ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
 #cons figure { margin: 0; width: 76px; } #cons figure i { display: block; height: 106px; border-radius: 6px; background: #234 50% 0/100% auto no-repeat; }
 #cons figcaption { font-size: 12px; line-height: 1.2; text-align: center; padding-top: 3px; }
+.flot{color:var(--vif);font-weight:700}
+#cons+button{position:sticky;bottom:0}

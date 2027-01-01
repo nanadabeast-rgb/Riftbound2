@@ -146,7 +146,7 @@ def test_views():
                         assert v.cdef[i] is g.cdef[i]
                     for b, w in zip(g.bf[2:], v.bf[2:]):
                         if b.fd and b.fd[1] == q:
-                            assert v.cdef[b.fd[0]] is HIDDEN
+                            assert v.cdef[b.fd[0]] is (g.cdef[b.fd[0]] if g.kn[b.fd[0]] >> p & 1 else HIDDEN)      # Scuttle Crab la montre
                     assert v.rs == 0 and v.log is None and v.choices is None and v.agents is None
                     assert v.rdeck[p] == sorted(g.rdeck[p]) and v.rdeck[q] == sorted(g.rdeck[q])
 

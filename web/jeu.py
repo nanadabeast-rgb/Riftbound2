@@ -44,7 +44,7 @@ class Humain:
         if kind == 'react' and self.j.auto and g.chain[-1].ctl == p and not any(c.ctl != p for c in g.chain):
             return n - 1
         if kind == 'source':
-            return opts.index('rune') if 'rune' in opts and 'legende' not in opts else 0
+            return 0                                      # la légende (elle se redresse), puis un Gold, et une rune en dernier
         if kind == 'mover' and self.plan is not None:
             for i, o in enumerate(opts):
                 if o in self.plan:
