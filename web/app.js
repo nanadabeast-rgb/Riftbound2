@@ -6,7 +6,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const IMG = {}, url = n => IMG[slug(n)] || '', bg = n => url(n) ? `background-image:url(${url(n)})` : '';
 const lire = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const ecrire = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-const DECKS = { Draven: 'Glorious Executioner', Fiora: 'Grand Duelist', "Kai'Sa": 'Daughter of the Void', "Rek'Sai": 'Void Burrower', Azir: 'Emperor of the Sands', Diana: 'Scorn of the Moon', Vex: 'Gloomist', Kennen: 'Heart of the Tempest', Riven: 'The Exile' };
+const DECKS = { Draven: 'Glorious Executioner', Fiora: 'Grand Duelist', "Kai'Sa": 'Daughter of the Void', "Rek'Sai": 'Void Burrower', Azir: 'Emperor of the Sands', Diana: 'Scorn of the Moon', Vex: 'Gloomist', Kennen: 'Heart of the Tempest', Riven: 'The Exile', 'Kennen Mid Range': 'Heart of the Tempest' };
+const nomDeck = d => d === 'Kennen' ? 'Kennen Nashor' : d;
 let CONS = {};
 let cat = null, conf = Object.assign({ moi: 'Draven', lui: 'Fiora', niveau: 'fort', premier: '-1', vitesse: 900 }, lire('rb-conf')), cote = 'moi';
 let E = null, Q = null, file = [], anim = false, attend = false, sel = null, vuLog = 0, sauve = null, notes = [], pid = null, db = null, fini = false, relu = null;
@@ -14,10 +15,10 @@ let E = null, Q = null, file = [], anim = false, attend = false, sel = null, vuL
 /* ---------- accueil */
 function accueil() {
   $('accueil').hidden = false; $('table').hidden = true;
-  $('duel').innerHTML = ['moi', 'lui'].map(c => `<button data-c="${c}" class="${cote === c ? 'on' : ''}" style="${bg(DECKS[conf[c]])}"><span><small>${c === 'moi' ? 'Toi' : 'Claude'}</small>${esc(conf[c])}</span></button>`).join('');
+  $('duel').innerHTML = ['moi', 'lui'].map(c => `<button data-c="${c}" class="${cote === c ? 'on' : ''}" style="${bg(DECKS[conf[c]])}"><span><small>${c === 'moi' ? 'Toi' : 'Claude'}</small>${esc(nomDeck(conf[c]))}</span></button>`).join('');
   $('quoi').textContent = cote === 'moi' ? 'Choisis ton deck' : 'Choisis le deck de Claude';
-  $('decks').innerHTML = Object.keys(DECKS).map(d => `<button data-d="${esc(d)}" class="${conf[cote] === d ? 'on' : ''}" style="${bg(DECKS[d])}"><span>${esc(d)}</span></button>`).join('');
-  const k = CONS[conf.moi]?.[conf.lui]; $('conseil').hidden = !k; $('conseil').textContent = `Conseils : ${conf.moi} contre ${conf.lui}`;
+  $('decks').innerHTML = Object.keys(DECKS).map(d => `<button data-d="${esc(d)}" class="${conf[cote] === d ? 'on' : ''}" style="${bg(DECKS[d])}"><span>${esc(nomDeck(d))}</span></button>`).join('');
+  const k = CONS[conf.moi]?.[conf.lui]; $('conseil').hidden = !k; $('conseil').textContent = `Conseils : ${nomDeck(conf.moi)} contre ${nomDeck(conf.lui)}`;
   $('niveau').value = conf.niveau; $('premier').value = conf.premier;
   const s = lire('rb-partie'); $('reprise').hidden = !s; $('reprise').disabled = !cat;
   if (s) $('reprise').textContent = `Reprendre (${s.pts.join('-')})`;
@@ -151,7 +152,7 @@ function conseils() {
   const c = CONS[conf.moi]?.[conf.lui]; if (!c) return;
   const ul = l => `<ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`, im = l => `<div class="pile">${l.map(n => `<figure><i style="${bg(n)}"></i><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div>`;
   const bloc = (t, x) => x && x.length ? `<h3>${t}</h3>${typeof x === 'string' ? `<p>${esc(x)}</p>` : ul(x)}` : '';
-  feuille(`<div id="cons"><h2>${esc(conf.moi)} contre ${esc(conf.lui)}</h2><p>${esc(c.taux)}</p>${bloc('Comment gagner', c.gagner)}
+  feuille(`<div id="cons"><h2>${esc(nomDeck(conf.moi))} contre ${esc(nomDeck(conf.lui))}</h2><p>${esc(c.taux)}</p>${bloc('Comment gagner', c.gagner)}
   <h3>Cartes clés</h3>${im(c.cles.map(x => x[0]))}${ul(c.cles.map(x => `${x[0]} : ${x[1]}`))}
   <h3>Mulligan si tu commences</h3><p>${esc(c.premier)}</p><h3>Mulligan si tu joues en second</h3><p>${esc(c.second)}</p>
   ${bloc('Champ de bataille', c.champ)}${bloc('Ses cartes dangereuses', c.menaces)}${bloc('Erreurs à éviter', c.erreurs)}${bloc('Side (manches 2 et 3)', c.side)}<p class="det">${esc(CONS.source || '')}</p></div><button data-f="fermer" class="fort">Fermer</button>`);

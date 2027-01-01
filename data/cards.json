@@ -1438,6 +1438,29 @@
   "hasErrata": false,
   "effectText": null
  },
+ "Gust Monk": {
+  "cardCode": "ven-101-166",
+  "name": "Gust Monk",
+  "subtitle": null,
+  "fullName": "Gust Monk",
+  "domains": [
+   "Chaos"
+  ],
+  "cardType": "Unit",
+  "cardTypeLabels": [
+   "Unit"
+  ],
+  "tags": [
+   "Yordle",
+   "Bandle City"
+  ],
+  "energy": 2,
+  "power": null,
+  "might": 2,
+  "abilityEffective": "You may pay [1] as an additional cost to play me.\nWhen you play me, if you paid the additional cost, banish a card from any trash to give a unit [Assault 2] this turn. (+2 [S] while it's an attacker.)",
+  "hasErrata": false,
+  "effectText": null
+ },
  "Gutter Guardian": {
   "cardCode": "rad-103-167",
   "name": "Gutter Guardian",
@@ -1499,6 +1522,26 @@
   "abilityEffective": "[Equip] [C] ([C]: Attach this to a unit you control.)",
   "hasErrata": false,
   "effectText": "I have +2 [M] while I'm at a battlefield with exactly one other unit you control."
+ },
+ "Hard Bargain": {
+  "cardCode": "sfd-136-221",
+  "name": "Hard Bargain",
+  "subtitle": null,
+  "fullName": "Hard Bargain",
+  "domains": [
+   "Chaos"
+  ],
+  "cardType": "Spell",
+  "cardTypeLabels": [
+   "Spell"
+  ],
+  "tags": null,
+  "energy": 2,
+  "power": null,
+  "might": null,
+  "abilityEffective": "[Reaction] (Play any time, even before spells and abilities resolve.)\n[Repeat] [2] (You may pay the additional cost to repeat this spell's effect.)\nCounter a spell unless its controller pays [2].",
+  "hasErrata": false,
+  "effectText": null
  },
  "Heart of the Tempest": {
   "cardCode": "ven-155-166",
@@ -1830,6 +1873,30 @@
   "power": null,
   "might": 2,
   "abilityEffective": "[Hidden] (Hide now for [A] to react with later for [0].)\nWhen you play me or I attack, you may pay [2] to [Stun] a unit. (It doesn't deal combat damage this turn.)\nWhile there's a stunned enemy unit here, I have +2 [S].",
+  "hasErrata": false,
+  "effectText": null
+ },
+ "Kennen, Storm of Shuriken": {
+  "cardCode": "ven-113-166",
+  "name": "Kennen",
+  "subtitle": "Storm of Shuriken",
+  "fullName": "Kennen, Storm of Shuriken",
+  "domains": [
+   "Chaos"
+  ],
+  "cardType": "Unit",
+  "cardTypeLabels": [
+   "Unit",
+   "Champion"
+  ],
+  "tags": [
+   "Yordle",
+   "Kennen"
+  ],
+  "energy": 3,
+  "power": 1,
+  "might": 4,
+  "abilityEffective": "When you play me, [Burn 2]. (Put the top 2 cards of your Main Deck into your trash.)\nWhen I conquer, give a spell in your trash [Flow] equal to its cost this turn. (You may play it from your trash for its Flow cost. Then banish it.)",
   "hasErrata": false,
   "effectText": null
  },
@@ -2857,6 +2924,26 @@
   "hasErrata": false,
   "effectText": null
  },
+ "Seal of Discord": {
+  "cardCode": "ogn-204-298",
+  "name": "Seal of Discord",
+  "subtitle": null,
+  "fullName": "Seal of Discord",
+  "domains": [
+   "Chaos"
+  ],
+  "cardType": "Gear",
+  "cardTypeLabels": [
+   "Gear"
+  ],
+  "tags": null,
+  "energy": 0,
+  "power": 1,
+  "might": null,
+  "abilityEffective": "[T]: [Reaction] — [Add] [C]. (Abilities that add resources can't be reacted to.)",
+  "hasErrata": false,
+  "effectText": null
+ },
  "Seat of Power": {
   "cardCode": "sfd-217-221",
   "name": "Seat of Power",
@@ -3212,6 +3299,28 @@
   "power": 2,
   "might": null,
   "abilityEffective": "[Hidden] (Hide now for [A] to react with later for [0].)\n[Action] (Play on your turn or in showdowns.)\nSwap the Mights of two units at the same battlefield this turn.",
+  "hasErrata": false,
+  "effectText": null
+ },
+ "Tail-Cloaked Matriarch": {
+  "cardCode": "ven-104-166",
+  "name": "Tail-Cloaked Matriarch",
+  "subtitle": null,
+  "fullName": "Tail-Cloaked Matriarch",
+  "domains": [
+   "Chaos"
+  ],
+  "cardType": "Unit",
+  "cardTypeLabels": [
+   "Unit"
+  ],
+  "tags": [
+   "Ionia"
+  ],
+  "energy": 4,
+  "power": null,
+  "might": 4,
+  "abilityEffective": "[Empower] [2][C] ([2][C]: Empower me. Use only if not Empowered.)\nWhen I become [Empowered], you may choose a unit in your trash with Energy cost no more than [3] and Power cost no more than [A]. Play it to your base, ignoring its cost.",
   "hasErrata": false,
   "effectText": null
  },

@@ -35,7 +35,10 @@ class T:
         s.run = run; s.slots = slots; s.may = may or cost is not None; s.cost = cost; s.modes = modes
 
 
-ACTIVE = {'Steel Paws': 'empower7', 'Kharox': 'kharox', 'Riven, Deserter': 'riven'}       # capacité activée de chaque unité
+ACTIVE = {'Steel Paws': 'empower7', 'Kharox': 'kharox', 'Riven, Deserter': 'riven',
+          'Tail-Cloaked Matriarch': 'matriarche'}       # capacité activée de chaque unité
+
+RENFORT = {'Kharox': (6, 2), 'Tail-Cloaked Matriarch': (2, 1)}      # coût d'Empower : énergie, puissance du domaine
 
 
 class Obj:
@@ -124,7 +127,7 @@ ABIL = {}    # clé -> T            (capacités activées)
 
 COPY2 = ('hand', 'deck', 'trash', 'ban', 'rdeck', 'rdy', 'exh')
 COPY1 = ('champ', 'pts', 'xp', 'pen', 'lex', 'lemp', 'tcount', 'np', 'eqp', 'died', 'disc', 'nbaron', 'nelder',
-         'nrek', 'nez', 'extra', 'ashe', 'cdef', 'kn', 'newtr')
+         'nrek', 'nez', 'fl', 'extra', 'ashe', 'cdef', 'kn', 'newtr')
 COPY0 = ('own', 'leg', 'over', 'winner', 'turn', 'tp', 'first', 'ph', 'prio', 'passes', 'chst', 'nuid', 'ev', 'rs',
          'decree', 'flags', 'names', 'endreason', 'mull', 'soi', 'plan')
 
@@ -174,7 +177,7 @@ class Game:
         g.tcount = [0, 0]                    # tours joués par chaque joueur
         g.np = [0, 0]                        # cartes finalisées ce tour
         g.eqp = [0, 0]; g.died = [0, 0]; g.disc = [0, 0]
-        g.nbaron = [0, 0]; g.nelder = [0, 0]; g.nrek = [0, 0]; g.nez = [0, 0]
+        g.nbaron = [0, 0]; g.nelder = [0, 0]; g.nrek = [0, 0]; g.nez = [0, 0]; g.fl = []
         g.objs = {}; g.chain = []; g.newtr = []; g.extra = []; g.ashe = []
         g.over = 0; g.winner = -1; g.endreason = ''
         g.turn = 0; g.ph = -1; g.prio = 0; g.passes = 0; g.chst = 0; g.decree = -1; g.flags = 0
@@ -545,6 +548,8 @@ class Game:
             self.flags |= 4
         elif n == 'Riven, Deserter':
             self.flags |= 8
+        elif n == 'Seal of Discord':
+            self.flags |= 16
         self.objs[o.uid] = o
         if d.typ == 'U':
             o.mighty = d.M >= 5
@@ -763,6 +768,10 @@ class Game:
     def golds(self, p):
         return [o for o in self.objs.values() if o.ctl == p and o.d.name == 'Gold' and not o.ex]
 
+    def sceaux(self, p):
+        """Seal of Discord prêts : chacun donne 1 puissance Chaos, sans se sacrifier."""
+        return [o for o in self.objs.values() if o.ctl == p and o.d.name == 'Seal of Discord' and not o.ex]
+
     def payable(self, p, E, pc, mask, pa, spell=0):
         r = self.rdy[p]; x = self.exh[p]; w = self.ppw[p]
         if E > 0:
@@ -774,15 +783,17 @@ class Game:
         n = pc + pa
         if n <= 0:
             return True
-        uni = w[6]
+        uni = w[6]; chaos = 0
         for o in self.objs.values():
             if o.ctl == p and o.d.name == 'Gold' and not o.ex:
                 uni += 1
+            elif self.flags & 16 and o.ctl == p and o.d.name == 'Seal of Discord' and not o.ex:
+                chaos += 1
         if spell and self.leg[p].name == 'Daughter of the Void' and not self.lex[p]:
             uni += 1
         good = other = 0
         for i in range(6):
-            q = r[i] + x[i] + w[i]
+            q = r[i] + x[i] + w[i] + (chaos if i == 4 else 0)
             if mask >> i & 1:
                 good += q
             else:
@@ -807,6 +818,10 @@ class Game:
                     w[f[0]] -= 1; continue
                 if w[6]:
                     w[6] -= 1; continue
+                if self.flags & 16 and msk >> 4 & 1:       # un sceau revient à chaque tour : toujours avant une rune
+                    se = self.sceaux(p)
+                    if se:
+                        se[0].ex = 1; self.say(f'{self.nm(p)} épuise Seal of Discord (1 puissance).'); continue
                 src = []
                 if spell and self.leg[p].name == 'Daughter of the Void' and not self.lex[p]:
                     src.append('legende')
@@ -848,7 +863,7 @@ class Game:
         d = it.d; p = it.ctl
         if it.kind == 'card':
             if it.mode == 3:
-                E, pc, pa = d.flow
+                E, pc, pa = (d.E, d.P, 0) if it.id in self.fl else d.flow
             elif it.frm == 'fd' or it.mode == 2:
                 E = pc = pa = 0
             else:
@@ -890,6 +905,8 @@ class Game:
             c = (6, 0, 0)
         elif it.key == 'kharox' and self.isbf(it.loc, 'Risen Altar'):
             c = (5, 2, 0)
+        elif it.key == 'matriarche' and it.kind == 'abil' and self.isbf(it.loc, 'Risen Altar'):
+            c = (1, 1, 0)
         if it.kind == 'trig' and it.x is not None and isinstance(it.x, tuple) and it.x and it.x[0] == 'mode' \
                 and it.x[1] == 1:
             c = (0, 1, 0)
@@ -1340,7 +1357,7 @@ class Game:
     def acts(self, p):
         """Toutes les actions légales du joueur p (sans « passer »)."""
         out = []; np = self.neutral(p); cd = self.cdef; h = self.hand[p]
-        c = self.champ[p]; f = [i for i in self.trash[p] if cd[i].flow]
+        c = self.champ[p]; f = [i for i in self.trash[p] if cd[i].flow or i in self.fl]
         if not np:               # hors de ma phase libre : seules certaines cartes ont le bon moment
             if self.chain:
                 h = [i for i in h if cd[i].reaction or cd[i].ambush]
@@ -1386,8 +1403,9 @@ class Game:
                 elif o.d.name == 'Steel Paws' and not o.emp:
                     if self.payable(p, 6 if self.isbf(o.loc, 'Risen Altar') else 7, 0, 0, 0):
                         out.append(('emp', o.uid))
-                elif o.d.name == 'Kharox' and not o.emp:
-                    if self.payable(p, 5 if self.isbf(o.loc, 'Risen Altar') else 6, 2, o.d.dom, 0):
+                elif not o.emp and o.d.name in RENFORT:
+                    e, q = RENFORT[o.d.name]
+                    if self.payable(p, e - int(self.isbf(o.loc, 'Risen Altar')), q, o.d.dom, 0):
                         out.append(('emp', o.uid))
                 elif o.d.name == 'Riven, Deserter' and not o.once and self.prete(p):
                     out.append(('emp', o.uid))
@@ -1886,7 +1904,7 @@ class Game:
                     o.emp = max(0, o.emp - 1); o.tor = 0
                 o.dmg = o.dby = o.stun = o.tm = o.ta = o.unt = o.smite = o.fresh = o.once = 0
                 o.base = -1; o.nomove = -1
-            self.decree = -1
+            self.decree = -1; self.fl = []
             self.empty()
             self.start_turn(self.extra.pop() if self.extra else 1 - p)
 

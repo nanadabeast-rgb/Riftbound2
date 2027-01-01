@@ -383,5 +383,48 @@
    "Kharox": 2,
    "Tasty Faefolk": 2
   }
+ },
+ "Kennen Mid Range": {
+  "legend": "Heart of the Tempest",
+  "source": "Liste envoyée par le joueur, 1er janvier 2027",
+  "champion": "Kennen, Storm of Shuriken",
+  "runes": {
+   "Chaos": 12
+  },
+  "battlefields": [
+   "Minefield",
+   "Trifarian War Camp",
+   "Zaun Warrens"
+  ],
+  "main": {
+   "Gust": 2,
+   "Hard Bargain": 1,
+   "Lightning Rush": 3,
+   "Bedeviling Stranger": 3,
+   "Ride the Wind": 2,
+   "Seal of Discord": 3,
+   "Star-Crossed": 2,
+   "Switcheroo": 2,
+   "Tideturner": 3,
+   "Traveling Merchant": 2,
+   "Boots of Swiftness": 2,
+   "Edge of Night": 2,
+   "Ezreal, Prodigy": 1,
+   "Fizz, Trickster": 2,
+   "Tornado Warrior": 3,
+   "Kha'Zix, Mutating Horror": 1,
+   "Tail-Cloaked Matriarch": 3,
+   "Vex, Apathetic": 2
+  },
+  "side": {
+   "Gust": 1,
+   "Abandon": 1,
+   "An Offer You Can't Refuse": 2,
+   "Gust Monk": 2,
+   "Hard Bargain": 1,
+   "Rebuke": 1,
+   "Star-Crossed": 1,
+   "Vex, Apathetic": 1
+  }
  }
 }

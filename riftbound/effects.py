@@ -259,6 +259,17 @@ def _(g, it, b):
         g.counter(c)
 
 
+@spell('Hard Bargain', S('s'), repeat=(2, 0))
+def _(g, it, b):
+    c = one(g, it, b)
+    if c:
+        q = c.ctl
+        if g.payable(q, 2, 0, 0, 0) and g.yes(q, 'rancon', c):
+            g.pay(q, 2, 0, 0, 0); g.say(f'{g.nm(q)} paie 2 énergies pour garder {c.d.name}.')
+        else:
+            g.counter(c)
+
+
 @spell('Discipline', U)
 def _(g, it, b):
     o = one(g, it, b)
@@ -994,8 +1005,8 @@ def _(g, it):
 
 
 def renforcable(g, it, o, tg):
-    """Parmi nos cartes, seules Steel Paws, Kharox et Kayle changent quand elles sont renforcées."""
-    return o.loc == g.here(it) and (o.d.name in ('Steel Paws', 'Kharox') and not o.emp or o.d.name == 'Kayle, Justified' and o.emp < 3)
+    """Parmi nos cartes, seules Steel Paws, Kharox, Tail-Cloaked Matriarch et Kayle changent quand elles sont renforcées."""
+    return o.loc == g.here(it) and (o.d.name in ('Steel Paws', 'Kharox', 'Tail-Cloaked Matriarch') and not o.emp or o.d.name == 'Kayle, Justified' and o.emp < 3)
 
 
 @trig('tornado', S('o', renforcable), may=1, cond=lambda g, o, x: x and x[2] == 'fd')
@@ -1192,12 +1203,48 @@ def _(g, it):
         o.emp = 1; g.say('Kharox est renforcé.'); g.ev += 1; g.fire(o, 'emp')
 
 
+@trig('matriarche', S('t', lambda g, it, i, tg: g.cdef[i].typ == 'U' and g.cdef[i].E <= 3 and g.cdef[i].P <= 1), may=1)
+def _(g, it):
+    i = one(g, it, 0); p = it.ctl
+    if i is not None:
+        g.trash[p].remove(i); x = g.qplay(p, i, 'trash', 2); x.floc = p
+
+
+@trig('burn2')
+def _(g, it):
+    g.mill(it.ctl, 2)
+
+
+@trig('fluxkennen', S('t', lambda g, it, i, tg: g.cdef[i].typ == 'S'))
+def _(g, it):
+    i = one(g, it, 0)
+    if i is not None:
+        g.fl.append(i); g.say(f'{g.cdef[i].name} gagne Flow ce tour, pour son coût.')
+
+
+@trig('moine', U, cond=lambda g, o, x: x and x[0])
+def _(g, it):
+    p = it.ctl; c = g.uniq(g.trash[0] + g.trash[1]); o = one(g, it, 0)
+    if c and o:
+        i = g.ask(p, 'pick', c + [None], it)
+        if i is not None:
+            q = g.own[i]; g.trash[q].remove(i); g.ban[q].append(i); o.ta += 2
+            g.say(f'{g.cdef[i].name} est banni de la défausse ; {o.d.name} gagne Assault 2.')
+
+
 @trig('kharox')
 def _(g, it):
     p = it.ctl; q = 1 - p; g.mill(q, 3)
     i = g.ask(p, 'pick', [i for i in g.uniq(g.trash[q]) if g.cdef[i].typ == 'U'] + [None], it)
     if i is not None:
         g.trash[q].remove(i); g.qplay(p, i, 'trash', 2)
+
+
+@abil('matriarche', cost=(2, 1, 0))
+def _(g, it):
+    o = src(g, it)
+    if o and not o.emp:
+        o.emp = 1; g.say(f'{o.d.name} est renforcée.'); g.ev += 1; g.fire(o, 'emp')
 
 
 @abil('azir', cost=(1, 0, 0))
@@ -1244,6 +1291,9 @@ on('Janna, Savior', play='janna')
 on("Kai'Sa, Survivor", conquer='draw1')
 on('Kennen, Keeper of Balance', play='kennen', attack='kennen')
 on("Kha'Zix, Mutating Horror", attack='khazix', defend='khazix')
+on('Gust Monk', play='moine')
+on('Kennen, Storm of Shuriken', play='burn2', conquer='fluxkennen')
+on('Tail-Cloaked Matriarch', emp='matriarche')
 on('Kharox', emp='kharox')
 on('Lecturing Yordle', play='draw1')
 on('Maddened Marauder', play='marauder')
@@ -1285,6 +1335,7 @@ on('Zaun Warrens', conquer='merchant')
 
 CARDS['Akshan, Mischievous'].optcost = (0, 2)
 CARDS['Pyke, Dockside Butcher'].optcost = (0, 1)
+CARDS['Gust Monk'].optcost = (1, 0)
 CARDS['The Empyrean'].show = lambda d, tok: not tok
 CARDS['Gutter Guardian'].show = lambda d, tok: d.hidden
 CARDS['Baron Nashor'].nochoose = 1

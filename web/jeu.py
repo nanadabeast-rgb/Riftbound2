@@ -205,11 +205,11 @@ class Jeu:
                     add('Utiliser la Forge' if a[1] == 'forge' else 'Utiliser ta légende', act='leg', nom=g.leg[0].name)
                 else:
                     add('Finir le tour' if k == 'end' else 'Passer', act='fin')
-        elif kind in ('predict', 'accel', 'opt', 'repeat', 'may'):
+        elif kind in ('predict', 'accel', 'opt', 'repeat', 'may', 'rancon'):
             if kind == 'predict':
                 T = 'Garder cette carte sur ta pioche ?'; add('Garder'); add('Recycler')
             else:
-                T = {'accel': 'Payer Accelerate pour entrer prête ?', 'opt': 'Payer le coût optionnel ?', 'repeat': 'Payer Repeat ?', 'may': 'Utiliser cet effet ?'}[kind]
+                T = {'accel': 'Payer Accelerate pour entrer prête ?', 'opt': 'Payer le coût optionnel ?', 'repeat': 'Payer Repeat ?', 'may': 'Utiliser cet effet ?', 'rancon': 'Hard Bargain : payer 2 énergies pour garder ton sort ?'}[kind]
                 add('Non'); add('Oui')
         else:
             T = {'mulligan': 'Mulligan : quelle carte remettre ?', 'target': 'Choisis une cible', 'mover': 'Déplacer aussi ?', 'discard': 'Défausse une carte', 'order': 'Quelle carte piocher en premier ?',

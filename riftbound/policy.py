@@ -92,7 +92,7 @@ FX = {
     'Decree of Unity': ('kill', 0), 'Defy': ('counter', 0), 'Discipline': ('pump', 2), 'Dredge Up': ('dev', 2),
     'En Garde': ('pump', 1), 'Falling Star': ('dmg', 3), 'Flash': ('save', 0), 'Get Excited!': ('dmg', 3),
     'Guards!': ('dev', 3), 'Gust': ('bounce', 0), 'Hextech Ray': ('dmg', 3), 'Hidden Blade': ('kill', 0),
-    'Hush': ('counter', 0), 'Imperial Decree': ('decree', 0), 'Lightning Rush': ('dev', 2.5), 'Moonfall': ('weak', 2),
+    'Hard Bargain': ('counter', 0), 'Hush': ('counter', 0), 'Imperial Decree': ('decree', 0), 'Lightning Rush': ('dev', 2.5), 'Moonfall': ('weak', 2),
     "Emperor's Divide": ('save', 0), 'Life from Stone': ('dev', 3), 'Not So Fast': ('counter', 0), 'Punch First': ('pump', 5), 'Rampage': ('fight', 0), 'Rebuke': ('bounce', 0),
     'Repulse': ('counter', 0), 'Retreat': ('save', 0), 'Ride the Wind': ('ride', 0), 'Riposte': ('counter', 0),
     'Sabotage': ('dev', 2), 'Sacrifice': ('sac', 0), 'Salvage': ('gear', 1), 'Sky Splitter': ('dmg', 5),
@@ -733,7 +733,7 @@ class Simple:
 
     def __call__(self, g, p, kind, opts, it):
         if not self.fix:
-            self.w = PAR.get(g.names[p], NAIF); self.fix = True
+            self.w = PAR.get(g.names[p] + '/' + g.names[1 - p]) or PAR.get(g.names[p], NAIF); self.fix = True
         if not self.su:
             self.su = 1; self.pl = le_plan(g, p) if self.plan and g.names else None
             if self.pl and self.plan == 1:
@@ -876,7 +876,8 @@ class Simple:
             return self.w.leg if a[1] == 'azir' else 2 if a[1] == 'forge' else .5 if any(
                 o.ctl == p and not o.ex and o.d.typ == 'U' for o in g.objs.values()) else BAD
         if k == 'emp':
-            return self.redresse(g, p) if g.objs[a[1]].d.name == 'Riven, Deserter' else self.w.emp
+            return self.redresse(g, p) if g.objs[a[1]].d.name == 'Riven, Deserter' else self.w.emp if g.objs[a[1]].d.name != 'Tail-Cloaked Matriarch' \
+                else max([BAD] + [g.cdef[i].M for i in g.trash[p] if g.cdef[i].typ == 'U' and g.cdef[i].E <= 3 and g.cdef[i].P <= 1])
         if k == 'hide':
             d = g.cdef[a[1]]
             if a[1] == g.champ[p]:
@@ -1285,6 +1286,8 @@ class Simple:
     def other(self, g, p, kind, opts, it):
         if kind in ('opt', 'repeat'):
             return 1 if it.d.name != 'Pyke, Dockside Butcher' else self.c_accel(g, p, opts, it)
+        if kind == 'rancon':                       # Hard Bargain : payer 2 pour garder mon sort
+            return 1
         if kind == 'spendbuff':
             return 0
         if kind == 'mode':
@@ -1306,5 +1309,5 @@ TF = {'kennen': ('stun', 0), 'vi': ('stun', 0), 'tracker': ('dmg', 1), 'marai': 
       'bedevil': ('bounce', 0), 'marauder': ('shove', 0), 'janna': ('shove', 0), 'evelynn': ('shove', 0),
       'blind': ('shove', 0), 'morde': ('kill', 0), 'akshan': ('gear', 0), 'goatherd': ('gear', 0),
       'azir': ('own', 0), 'mate': ('own', 0), 'rookie': ('own', 0), 'armory': ('own', 0), 'portal': ('own', 0),
-      'quick': ('own', 0), 'equip': ('own', 0), 'weapon': ('own', 0), 'forge': ('own', 0), 'arise2': ('own', 0), 'riven': ('own', 0),
+      'quick': ('own', 0), 'equip': ('own', 0), 'weapon': ('own', 0), 'forge': ('own', 0), 'arise2': ('own', 0), 'riven': ('own', 0), 'moine': ('own', 0),
       'fortified': ('own', 2), 'tide': ('own', 0), 'tornado': ('own', 0), 'barbara': ('gear', 0)}

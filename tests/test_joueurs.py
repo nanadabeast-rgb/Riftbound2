@@ -78,7 +78,7 @@ def test_deux_manches():
 
 
 def test_poids():
-    assert set(W) >= {'tous', *(k for k in DECKS if k != 'Riven')} and all(len(w.g) == len(NAMES) for w in W.values())
+    assert set(W) >= {'tous', *(k for k in DECKS if k not in ('Riven', 'Kennen Mid Range'))} and all(len(w.g) == len(NAMES) for w in W.values())
     L = Lab(runes=1); assert len(feats(L.g, 0)) == len(NAMES)
     a = value(L.g, 0); L.g.pts = [6, 0]; b = value(L.g, 0); assert 0 < a < b < 1
 
