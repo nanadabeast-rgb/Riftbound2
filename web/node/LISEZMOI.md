@@ -26,7 +26,7 @@ Les autres fichiers de `source/data/` servent aux outils : `side.json` (plans de
 
 **Decks.** Les huit decks d'origine sont Azir, Kennen (« Kennen Nashor » dans la page), Draven, Diana, Vex, Fiora, Kai'Sa et Rek'Sai. Deux decks plus récents sont aussi là : Riven et Kennen Mid Range. Dans `decks.json`, chaque deck contient `legend`, `champion`, `runes` (12), `battlefields` (3), `main` (39 cartes, plus le champion choisi) et `side` (réserve de 10 cartes).
 
-**Images.** Elles ne sont pas fournies : les fichiers `page/images0.json` à `images5.json` sont des listes vides. La page marche, mais sans illustrations.
+**Images.** Elles ne sont pas fournies : les fichiers `page/images0.json` à `images5.json` sont des listes vides. La page marche, mais les cartes de la main sont des cadres vides : toucher une carte pour voir son nom et son texte.
 
 ## Lancer une partie sans affichage
 
